@@ -125,6 +125,10 @@ test('the header nav fits in one row on a narrow phone, in every language', asyn
   await page.setViewportSize({ width: 360, height: 700 })
   for (const lang of ['es', 'en', 'ja']) {
     await page.goto(`/${lang}/bio`)
+    // The widest system font a phone is likely to have.
+    await page.addStyleTag({
+      content: ':root { --font-sans: Verdana, "DejaVu Sans", sans-serif }',
+    })
     const tops = await page
       .locator('.site-nav__link:visible')
       .evaluateAll((links) => links.map((a) => a.getBoundingClientRect().top))

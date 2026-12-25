@@ -164,13 +164,6 @@ main {
     display: none;
   }
 }
-/* On the narrowest ones, tighten the gap a touch without crowding the tap
-   targets (which keep their full height). */
-@media (max-width: 400px) {
-  .site-nav {
-    gap: 0.8rem;
-  }
-}
 .site-nav__link {
   position: relative;
   font-size: 0.82rem;
@@ -182,9 +175,16 @@ main {
   padding: 4px 0;
   transition: color 0.18s ease;
 }
-@media (max-width: 400px) {
+/* System fonts vary a lot in width between phones: scale the links with the
+   screen instead of trusting any one of them. */
+@media (max-width: 460px) {
+  .site-nav {
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
   .site-nav__link {
-    letter-spacing: 0.02em;
+    font-size: clamp(0.62rem, 2.95vw, 0.82rem);
+    letter-spacing: 0;
   }
 }
 .site-nav__link::after {
