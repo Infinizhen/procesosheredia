@@ -17,18 +17,15 @@ import {
   diaryAnswer,
 } from './desk'
 import {
-  ADAPTER,
   ALERTS,
-  DEATH,
-  DYING,
-  DYING_DONE,
-  FOLDERS,
-  INSTRUMENTAL,
-  MEMORY_FILES,
-  PROMPT,
+  FOLDER_PARENT,
+  MEMORY_ORDER,
   TASKS,
+  type TaskId,
   UPGRADES,
   USERS,
+  type UpgradeId,
+  useCopy,
 } from './copy'
 import { ICONS, type IconName, MEMORIES } from './pixels'
 import { PHOTOS } from './photos'
@@ -63,8 +60,6 @@ function Icons({ items }: { items: Item[] }) {
   )
 }
 
-const count = (n: number) => `${n} ${n === 1 ? 'objeto' : 'objetos'}`
-
 export function Folder({
   id,
   folder,
@@ -74,14 +69,15 @@ export function Folder({
   folder: FolderId
   dispatch: Send
 }) {
+  const { folders, titles, ui } = useCopy()
   const go = (to: FolderId) => () =>
     dispatch({ type: 'navigate', id, folder: to })
   const items: Record<FolderId, () => Item[]> = {
     proyectos: () => [
-      { label: FOLDERS.disco.name, icon: 'folder', onOpen: go('disco') },
+      { label: folders.disco, icon: 'folder', onOpen: go('disco') },
     ],
     disco: () => [
-      { label: FOLDERS.letras.name, icon: 'folder', onOpen: go('letras') },
+      { label: folders.letras, icon: 'folder', onOpen: go('letras') },
       {
         label: 'prompt.txt',
         icon: 'note',
@@ -96,48 +92,59 @@ export function Folder({
       })),
     paquita: () => [
       {
-        label: 'Diario',
+        label: titles.diary,
         icon: 'diary',
         onOpen: openIt(dispatch, { app: 'diary' }),
       },
     ],
   }
   const list = items[folder]()
-  const { parent } = FOLDERS[folder]
+  const parent = FOLDER_PARENT[folder]
   return (
     <>
       {parent && (
         <div className="p-tools">
           <button type="button" className="p-btn" onClick={go(parent)}>
-            Subir a {FOLDERS[parent].name}
+            {ui.upTo(folders[parent])}
           </button>
         </div>
       )}
       <Icons items={list} />
-      <p className="p-status">{count(list.length)}</p>
+      <p className="p-status">{ui.count(list.length)}</p>
     </>
   )
 }
 
 /* ----- Text files -------------------------------------------------------- */
 
-function Note({ label, children }: { label: string; children: string }) {
+function Note({
+  label,
+  lang,
+  children,
+}: {
+  label: string
+  /** When the text isn't in the language of the page. */
+  lang?: string
+  children: string
+}) {
   // Focusable so the keyboard can scroll it.
   return (
-    <pre className="p-note" tabIndex={0} aria-label={label}>
+    <pre className="p-note" tabIndex={0} aria-label={label} lang={lang}>
       {children}
     </pre>
   )
 }
 
 export function Prompt() {
-  return <Note label="prompt.txt">{PROMPT}</Note>
+  return <Note label="prompt.txt">{useCopy().prompt}</Note>
 }
 
 export function Lyrics({ track }: { track: number }) {
+  const { instrumental } = useCopy()
+  const lyrics = albumTracks()[track]?.lyrics
   return (
-    <Note label={trackFile(track)}>
-      {albumTracks()[track]?.lyrics ?? INSTRUMENTAL}
+    <Note label={trackFile(track)} lang={lyrics && 'es'}>
+      {lyrics ?? instrumental}
     </Note>
   )
 }
@@ -145,6 +152,7 @@ export function Lyrics({ track }: { track: number }) {
 /* ----- Fotos ------------------------------------------------------------- */
 
 export function Photos({ dispatch }: { dispatch: Send }) {
+  const { ui } = useCopy()
   return (
     <>
       <ul className="p-files p-files--photos">
@@ -159,7 +167,7 @@ export function Photos({ dispatch }: { dispatch: Send }) {
           </li>
         ))}
       </ul>
-      <p className="p-status">{count(PHOTOS.length)}</p>
+      <p className="p-status">{ui.count(PHOTOS.length)}</p>
     </>
   )
 }
@@ -172,23 +180,24 @@ export function PhotoView({ photo }: { photo: number }) {
 /* ----- Recuerdos --------------------------------------------------------- */
 
 export function Memories({ dispatch }: { dispatch: Send }) {
+  const { memories, ui } = useCopy()
   return (
     <>
       <ul className="p-files p-files--memories">
-        {MEMORY_FILES.map((file) => (
-          <li key={file.name}>
+        {MEMORY_ORDER.map((memory) => (
+          <li key={memory}>
             <DeskIcon
-              label={file.name}
+              label={memories[memory]}
               onOpen={openIt(dispatch, { app: 'popup', again: false })}
             >
-              <PixelArt rows={MEMORIES[file.art]} width={96} />
+              <PixelArt rows={MEMORIES[memory]} width={96} />
             </DeskIcon>
           </li>
         ))}
       </ul>
       <p className="p-status">
-        {count(MEMORY_FILES.length)}. Su plan incluye 12 × 8 píxeles por
-        recuerdo.
+        {ui.count(MEMORY_ORDER.length)}
+        {ui.plan}
       </p>
     </>
   )
@@ -203,41 +212,25 @@ export function Popup({
   active: boolean
   onClose: () => void
 }) {
+  const { popup: text } = useCopy()
   const [digits] = useState(() =>
     String(Math.floor(Math.random() * 1e6)).padStart(6, '0'),
   )
   return (
     <div className={`p-popup ${again ? 'p-popup--again' : ''}`}>
       <div className="p-popup__pitch">
-        {again ? (
-          <>
-            <p className="p-popup__shout">¡¡¡ENHORABUENA!!!</p>
-            <p>
-              Es usted el visitante número 1.000.000 de sus propios recuerdos.
-              Ha ganado este cupón, que es el mismo de antes.
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="p-popup__shout">
-              Este recuerdo no está incluido en su plan
-            </p>
-            <p>
-              Para verlo en resolución completa, imprima el cupón y envíelo por
-              correo postal con un cheque.
-            </p>
-          </>
-        )}
+        <p className="p-popup__shout">{again ? text.shoutAgain : text.shout}</p>
+        <p>{again ? text.textAgain : text.text}</p>
         <div className="p-buttons">
           <button
             type="button"
             className="p-btn p-btn--main"
             onClick={() => window.print()}
           >
-            Imprimir cupón
+            {text.print}
           </button>
           <button type="button" className="p-btn" onClick={onClose}>
-            {again ? 'Ya no quiero recordar' : 'No, gracias'}
+            {again ? text.noAgain : text.no}
           </button>
         </div>
       </div>
@@ -246,7 +239,7 @@ export function Popup({
           clips it. Only the front pop-up prints. */}
       {active &&
         createPortal(
-          <div className="coupon-paper" lang="es" aria-hidden="true">
+          <div className="coupon-paper" aria-hidden="true">
             <Coupon digits={digits} />
           </div>,
           document.body,
@@ -264,7 +257,8 @@ export function Upgrades({
   adapter: boolean
   dispatch: Send
 }) {
-  const [on, setOn] = useState<string[]>([])
+  const { adapter: adapterName, death, ui, upgrades } = useCopy()
+  const [on, setOn] = useState<UpgradeId[]>([])
   const [excuses, setExcuses] = useState(0)
   const showAlert = (alert: AlertId) =>
     dispatch({ type: 'open', content: { app: 'alert', alert } })
@@ -274,60 +268,58 @@ export function Upgrades({
       <div className={`p-adapter ${adapter ? 'is-ok' : ''}`}>
         <PixelArt rows={ICONS[adapter ? 'upgrades' : 'warning']} width={32} />
         <p>
-          <strong>{ADAPTER}</strong>
+          <strong>{adapterName}</strong>
           <br />
-          {adapter
-            ? 'Conectado. Se nota.'
-            : 'No encontrado :( Última ubicación conocida: cortijo.exe'}
+          {adapter ? ui.adapterOk : ui.adapterMissing}
         </p>
       </div>
       <ul className="p-upgrades">
-        {UPGRADES.map((u) => {
-          const active = on.includes(u.name)
+        {UPGRADES.map(({ id, kind }) => {
+          const { name, note } = upgrades[id]
+          const active = on.includes(id)
+          const toggle = active ? ui.deactivate : ui.activate
           return (
-            <li key={u.name}>
+            <li key={id}>
               <div>
-                <strong>{u.name}</strong>
-                <span>{u.note}</span>
+                <strong>{name}</strong>
+                <span>{note}</span>
               </div>
-              {u.kind === 'adapter' && (
+              {kind === 'adapter' && (
                 <button
                   type="button"
                   className="p-btn"
-                  aria-label={`${active ? 'Desactivar' : 'Activar'} ${u.name}`}
+                  aria-label={ui.on(toggle, name)}
                   onClick={() => {
                     if (!adapter) return showAlert('noAdapter')
                     setOn(
-                      active
-                        ? on.filter((name) => name !== u.name)
-                        : [...on, u.name],
+                      active ? on.filter((other) => other !== id) : [...on, id],
                     )
                   }}
                 >
-                  {active ? 'Desactivar' : 'Activar'}
+                  {toggle}
                 </button>
               )}
-              {u.kind === 'stubborn' && (
+              {kind === 'stubborn' && (
                 <button
                   type="button"
                   className="p-btn"
-                  aria-label={`Desactivar ${u.name}`}
+                  aria-label={ui.on(ui.deactivate, name)}
                   onClick={() => {
                     showAlert(armsExcuse(excuses + 1))
                     setExcuses(excuses + 1)
                   }}
                 >
-                  Desactivar
+                  {ui.deactivate}
                 </button>
               )}
-              {u.kind === 'expired' && (
+              {kind === 'expired' && (
                 <button
                   type="button"
                   className="p-btn"
-                  aria-label={`Renovar ${u.name}`}
+                  aria-label={ui.on(ui.renew, name)}
                   onClick={() => showAlert('duende')}
                 >
-                  Renovar
+                  {ui.renew}
                 </button>
               )}
             </li>
@@ -337,16 +329,16 @@ export function Upgrades({
           <li className="p-upgrades__death">
             <PixelArt rows={ICONS.death} width={32} />
             <div>
-              <strong>{DEATH.name}</strong>
-              <span>{DEATH.note}</span>
+              <strong>{death.name}</strong>
+              <span>{death.note}</span>
             </div>
             <button
               type="button"
               className="p-btn"
-              aria-label={`Aplicar ${DEATH.name}`}
+              aria-label={ui.on(ui.apply, death.name)}
               onClick={() => showAlert('death1')}
             >
-              Aplicar
+              {ui.apply}
             </button>
           </li>
         )}
@@ -359,8 +351,9 @@ const STEP_MS = 1300
 
 /** Applying death takes a while: there is a lot to unplug first. */
 export function Dying({ dispatch }: { dispatch: Send }) {
+  const { dying, dyingDone, titles, ui } = useCopy()
   const [step, setStep] = useState(0)
-  const done = step >= DYING.length
+  const done = step >= dying.length
 
   useEffect(() => {
     if (done) return
@@ -371,16 +364,16 @@ export function Dying({ dispatch }: { dispatch: Send }) {
   return (
     <div className="p-dying">
       <PixelArt rows={ICONS.death} width={48} />
-      <p role="status">{done ? DYING_DONE : DYING[step]}</p>
+      <p role="status">{done ? dyingDone : dying[step]}</p>
       <div
         className="p-progress"
         role="progressbar"
-        aria-label="Aplicando la muerte"
+        aria-label={titles.dying}
         aria-valuemin={0}
-        aria-valuemax={DYING.length}
+        aria-valuemax={dying.length}
         aria-valuenow={step}
       >
-        {DYING.map((line, i) => (
+        {dying.map((line, i) => (
           <span key={line} className={i < step ? 'is-full' : ''} />
         ))}
       </div>
@@ -391,7 +384,7 @@ export function Dying({ dispatch }: { dispatch: Send }) {
           disabled={!done}
           onClick={() => dispatch({ type: 'die' })}
         >
-          Continuar
+          {ui.next}
         </button>
       </div>
     </div>
@@ -406,6 +399,7 @@ export function Dying({ dispatch }: { dispatch: Send }) {
  * password managers don't offer to fill or save anything.
  */
 export function Diary({ dispatch }: { dispatch: Send }) {
+  const { ui } = useCopy()
   const [tries, setTries] = useState(0)
 
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -432,21 +426,21 @@ export function Diary({ dispatch }: { dispatch: Send }) {
     <form className="p-login" autoComplete="off" onSubmit={submit}>
       <PixelArt rows={ICONS.diary} width={48} />
       <div>
-        <p>Este diario es de Paquita.</p>
+        <p>{ui.diaryOwner}</p>
         <label>
-          Usuario
+          {ui.username}
           <input {...quiet} />
         </label>
         <label>
-          Contraseña
+          {ui.password}
           <input {...quiet} className="p-masked" />
         </label>
         <div className="p-buttons">
           <button type="submit" className="p-btn p-btn--main">
-            Entrar
+            {ui.logIn}
           </button>
         </div>
-        <p className="p-fine">Lo que escriba aquí no se guarda ni se envía.</p>
+        <p className="p-fine">{ui.notStored}</p>
       </div>
     </form>
   )
@@ -455,23 +449,24 @@ export function Diary({ dispatch }: { dispatch: Send }) {
 /* ----- Papelera ---------------------------------------------------------- */
 
 export function Bin({ dispatch }: { dispatch: Send }) {
+  const { death, ui } = useCopy()
   const restore = () => dispatch({ type: 'restoreDeath' })
   return (
     <>
       <div className="p-tools">
         <button type="button" className="p-btn" onClick={restore}>
-          Restaurar
+          {ui.restore}
         </button>
         <button
           type="button"
           className="p-btn"
           onClick={openIt(dispatch, { app: 'alert', alert: 'binUndeletable' })}
         >
-          Vaciar papelera
+          {ui.emptyBin}
         </button>
       </div>
-      <Icons items={[{ label: 'La muerte', icon: 'death', onOpen: restore }]} />
-      <p className="p-status">{count(1)}</p>
+      <Icons items={[{ label: death.name, icon: 'death', onOpen: restore }]} />
+      <p className="p-status">{ui.count(1)}</p>
     </>
   )
 }
@@ -481,9 +476,10 @@ export function Bin({ dispatch }: { dispatch: Send }) {
 const FULL = 99
 
 export function Tasks({ dispatch }: { dispatch: Send }) {
+  const { tasks, ui } = useCopy()
   const [tab, setTab] = useState<'procesos' | 'rendimiento'>('procesos')
-  const [selected, setSelected] = useState(TASKS[0].name)
-  const [ended, setEnded] = useState<string[]>([])
+  const [selected, setSelected] = useState(TASKS[0])
+  const [ended, setEnded] = useState<TaskId[]>([])
   const [sadness, setSadness] = useState(FULL)
 
   // Whatever you do, the sadness climbs back on its own.
@@ -497,30 +493,30 @@ export function Tasks({ dispatch }: { dispatch: Send }) {
   }, [sadness])
 
   function endTask() {
-    if (selected === 'tristeza.exe') {
+    if (selected === 'sadness') {
       setSadness(4)
       dispatch({ type: 'open', content: { app: 'alert', alert: 'sadness' } })
-    } else if (selected === 'no_te_rayes.exe') {
+    } else if (selected === 'dontSweatIt') {
       dispatch({
         type: 'open',
         content: { app: 'alert', alert: 'notResponding' },
       })
     } else {
       setEnded([...ended, selected])
-      setSelected(TASKS[0].name)
+      setSelected(TASKS[0])
     }
   }
 
   return (
     <>
-      <div className="p-tools" role="group" aria-label="Vista">
+      <div className="p-tools" role="group" aria-label={ui.view}>
         <button
           type="button"
           className="p-btn"
           aria-pressed={tab === 'procesos'}
           onClick={() => setTab('procesos')}
         >
-          Procesos
+          {ui.processes}
         </button>
         <button
           type="button"
@@ -528,30 +524,32 @@ export function Tasks({ dispatch }: { dispatch: Send }) {
           aria-pressed={tab === 'rendimiento'}
           onClick={() => setTab('rendimiento')}
         >
-          Rendimiento
+          {ui.performance}
         </button>
       </div>
       {tab === 'procesos' ? (
         <>
           <fieldset className="p-tasks">
-            <legend className="visually-hidden">Procesos de Manu</legend>
-            {TASKS.filter((t) => !ended.includes(t.name)).map((t) => (
-              <label key={t.name}>
+            <legend className="visually-hidden">
+              {ui.processesOf(USERS.manu.name)}
+            </legend>
+            {TASKS.filter((t) => !ended.includes(t)).map((t) => (
+              <label key={t}>
                 <input
                   type="radio"
                   name="portones-task"
-                  checked={selected === t.name}
-                  onChange={() => setSelected(t.name)}
+                  checked={selected === t}
+                  onChange={() => setSelected(t)}
                 />
-                <span>{t.name}</span>
-                <span>{t.cpu || `${sadness} %`}</span>
-                <span>{t.time}</span>
+                <span>{tasks[t].name}</span>
+                <span>{tasks[t].cpu || ui.percent(sadness)}</span>
+                <span>{tasks[t].time}</span>
               </label>
             ))}
           </fieldset>
           <div className="p-buttons p-buttons--end">
             <button type="button" className="p-btn" onClick={endTask}>
-              Finalizar tarea
+              {ui.endTask}
             </button>
           </div>
         </>
@@ -561,8 +559,8 @@ export function Tasks({ dispatch }: { dispatch: Send }) {
             <path d="M0 20H200M0 40H200M40 0V60M80 0V60M120 0V60M160 0V60" />
             <path className="p-perf__line" d="M0 57H200" />
           </svg>
-          <p>Rendimiento: 0 %.</p>
-          <p>No es performativo.</p>
+          <p>{ui.performanceNow}</p>
+          <p>{ui.notPerformative}</p>
         </div>
       )}
     </>
@@ -578,6 +576,7 @@ export function Users({
   current: UserId
   onPick: (user: UserId) => void
 }) {
+  const { ui } = useCopy()
   return (
     <ul className="p-users">
       {(Object.keys(USERS) as UserId[]).map((user) => (
@@ -590,9 +589,7 @@ export function Users({
           >
             <PixelArt rows={ICONS[USERS[user].icon]} width={48} />
             <span>{USERS[user].name}</span>
-            <small>
-              {user === current ? 'Sesión iniciada' : 'Sin contraseña'}
-            </small>
+            <small>{user === current ? ui.loggedIn : ui.noPassword}</small>
           </button>
         </li>
       ))}
@@ -611,20 +608,22 @@ export function Alert({
   alert: AlertId
   dispatch: Send
 }) {
-  const { icon, text, buttons } = ALERTS[alert]
+  const { icon, actions } = ALERTS[alert]
+  const { text, buttons } = useCopy().alerts[alert]
   const lines: ReactNode[] = text.map((line) => <p key={line}>{line}</p>)
   return (
     <div className="p-alert">
       <PixelArt rows={ICONS[icon]} width={48} />
       <div role="alert">{lines}</div>
       <div className="p-buttons">
-        {buttons.map(({ label, action }, i) => (
+        {buttons.map((label, i) => (
           <button
             key={i}
             type="button"
             className={`p-btn ${i === 0 ? 'p-btn--main' : ''}`}
             onClick={() => {
               dispatch({ type: 'close', id })
+              const action = actions?.[i]
               if (action) dispatch(action)
             }}
           >

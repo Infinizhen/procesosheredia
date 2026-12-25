@@ -1,7 +1,12 @@
 import { type ReactNode, useEffect, useReducer, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { DEFAULT_LOCALE, isLocale } from '../i18n/locales'
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  type LocaleCode,
+  isLocale,
+} from '../i18n/locales'
 import { ARTIST_NAME } from '../lib/seo'
 import {
   type Content,
@@ -10,7 +15,15 @@ import {
   createDesk,
   deskReducer,
 } from './desk'
-import { ALERTS, FOLDERS, OS_NAME, SWITCHING, USERS } from './copy'
+import {
+  ALERTS,
+  COPY,
+  type Copy,
+  CopyContext,
+  OS_NAME,
+  USERS,
+  useCopy,
+} from './copy'
 import { ICONS, type IconName } from './pixels'
 import { PHOTOS } from './photos'
 import {
@@ -45,11 +58,11 @@ interface Frame {
 }
 
 /** Title, icon and size of the window each kind of content lives in. */
-function frame(content: Content): Frame {
+function frame(content: Content, { alerts, folders, titles }: Copy): Frame {
   switch (content.app) {
     case 'folder':
       return {
-        title: FOLDERS[content.folder].name,
+        title: folders[content.folder],
         icon: content.folder === 'paquita' ? 'paquita' : 'folder',
         width: 460,
       }
@@ -58,41 +71,44 @@ function frame(content: Content): Frame {
     case 'lyrics':
       return { title: trackFile(content.track), icon: 'note', width: 520 }
     case 'photos':
-      return { title: 'Fotos', icon: 'photos', width: 560 }
+      return { title: titles.photos, icon: 'photos', width: 560 }
     case 'photo':
       return { title: PHOTOS[content.photo].name, icon: 'photos', width: 640 }
     case 'memories':
-      return { title: 'Recuerdos', icon: 'memories', width: 480 }
+      return { title: titles.memories, icon: 'memories', width: 480 }
     case 'popup':
       return {
-        title: content.again ? '¡¡¡ENHORABUENA!!!' : 'Recuerdos Premium',
+        title: content.again ? titles.popupAgain : titles.popup,
         icon: 'memories',
         width: 640,
         small: true,
       }
     case 'upgrades':
-      return { title: 'Gestor de mejoras', icon: 'upgrades', width: 500 }
+      return { title: titles.upgrades, icon: 'upgrades', width: 500 }
     case 'diary':
-      return { title: 'Diario', icon: 'diary', width: 400 }
+      return { title: titles.diary, icon: 'diary', width: 400 }
     case 'bin':
-      return { title: 'Papelera', icon: 'bin', width: 400 }
+      return { title: titles.bin, icon: 'bin', width: 400 }
     case 'tasks':
-      return { title: 'Administrador de tareas', icon: 'tasks', width: 460 }
+      return { title: titles.tasks, icon: 'tasks', width: 460 }
     case 'game':
       return { title: 'cortijo.exe', icon: 'game', width: 592 }
     case 'dying':
       return {
-        title: 'Aplicando la muerte',
+        title: titles.dying,
         icon: 'death',
         width: 400,
         small: true,
       }
     case 'users':
-      return { title: 'Cambiar usuario', icon: 'door', width: 360, small: true }
-    case 'alert': {
-      const { title, icon } = ALERTS[content.alert]
-      return { title, icon, width: 400, small: true }
-    }
+      return { title: titles.users, icon: 'door', width: 360, small: true }
+    case 'alert':
+      return {
+        title: alerts[content.alert].title,
+        icon: ALERTS[content.alert].icon,
+        width: 400,
+        small: true,
+      }
   }
 }
 
@@ -126,7 +142,9 @@ const startsWithAdapter = () =>
   import.meta.env.DEV &&
   new URLSearchParams(window.location.search).has('adaptador')
 
-function Desktop({ lang }: { lang: string }) {
+function Desktop({ lang }: { lang: LocaleCode }) {
+  const copy = useCopy()
+  const { folders, switching, titles, ui } = copy
   const [desk, dispatch] = useReducer(deskReducer, null, () =>
     createDesk({ adapter: startsWithAdapter() }),
   )
@@ -137,10 +155,9 @@ function Desktop({ lang }: { lang: string }) {
   const homeUrl = `/${lang}/releases/glutamato-el-mono-sodico`
   const top = activeWindow(desk)
 
-  // The page speaks Spanish whatever the locale (see copy.ts).
   useEffect(() => {
-    document.documentElement.lang = 'es-ES'
-  }, [])
+    document.documentElement.lang = LOCALES[lang].htmlLang
+  }, [lang])
 
   useEffect(() => {
     if (!desk.arriving) return
@@ -180,26 +197,26 @@ function Desktop({ lang }: { lang: string }) {
     desk.user === 'manu'
       ? [
           {
-            label: 'Administrador de tareas',
+            label: titles.tasks,
             icon: 'tasks',
             onOpen: open({ app: 'tasks' }),
           },
         ]
       : [
-          { label: 'Proyectos', icon: 'folder', onOpen: projects },
-          { label: 'Fotos', icon: 'photos', onOpen: photos },
+          { label: folders.proyectos, icon: 'folder', onOpen: projects },
+          { label: titles.photos, icon: 'photos', onOpen: photos },
           {
-            label: 'Recuerdos',
+            label: titles.memories,
             icon: 'memories',
             onOpen: open({ app: 'memories' }),
           },
           {
-            label: 'Gestor de mejoras',
+            label: titles.upgrades,
             icon: 'upgrades',
             onOpen: open({ app: 'upgrades' }),
           },
           {
-            label: 'Backup Paquita',
+            label: folders.paquita,
             icon: 'paquita',
             onOpen: open({ app: 'folder', folder: 'paquita' }),
           },
@@ -209,7 +226,7 @@ function Desktop({ lang }: { lang: string }) {
             onOpen: open({ app: 'game' }),
           },
           {
-            label: 'Papelera',
+            label: titles.bin,
             icon: 'binFull',
             onOpen: open({ app: 'bin' }),
           },
@@ -273,10 +290,10 @@ function Desktop({ lang }: { lang: string }) {
   }
 
   return (
-    <div className="portones-tube" lang="es">
+    <div className="portones-tube">
       {desk.arriving && (
         <div className="p-switch" role="status">
-          {SWITCHING[desk.arriving].map((line) => (
+          {switching[desk.arriving].map((line) => (
             <p key={line}>{line}</p>
           ))}
           <span className="p-switch__bar" aria-hidden="true" />
@@ -294,7 +311,7 @@ function Desktop({ lang }: { lang: string }) {
       >
         <main className="p-desk" ref={deskRef} tabIndex={-1}>
           <h1 className="visually-hidden">
-            {OS_NAME}: escritorio de {USERS[desk.user].name}
+            {OS_NAME}: {ui.heading(USERS[desk.user].name)}
           </h1>
           <ul className="p-icons">
             {icons.map((item) => (
@@ -311,7 +328,7 @@ function Desktop({ lang }: { lang: string }) {
               win={win}
               active={win.id === top?.id}
               dispatch={dispatch}
-              {...frame(win.content)}
+              {...frame(win.content, copy)}
             >
               {content(win)}
             </Window>
@@ -338,7 +355,7 @@ function Desktop({ lang }: { lang: string }) {
                   <li>
                     <button type="button" onClick={fromMenu(projects)}>
                       <PixelArt rows={ICONS.folder} width={24} />
-                      Proyectos
+                      {folders.proyectos}
                     </button>
                   </li>
                   <li>
@@ -347,7 +364,7 @@ function Desktop({ lang }: { lang: string }) {
                       onClick={fromMenu(open({ app: 'upgrades' }))}
                     >
                       <PixelArt rows={ICONS.upgrades} width={24} />
-                      Gestor de mejoras
+                      {titles.upgrades}
                     </button>
                   </li>
                 </>
@@ -355,7 +372,7 @@ function Desktop({ lang }: { lang: string }) {
               <li className="p-menu__rule">
                 <Link to={homeUrl}>
                   <PixelArt rows={ICONS.photos} width={24} />
-                  Volver al disco
+                  {ui.backToAlbum}
                 </Link>
               </li>
               <li>
@@ -364,7 +381,7 @@ function Desktop({ lang }: { lang: string }) {
                   onClick={fromMenu(open({ app: 'users' }))}
                 >
                   <PixelArt rows={ICONS[USERS[desk.user].icon]} width={24} />
-                  Cambiar usuario
+                  {titles.users}
                 </button>
               </li>
               <li>
@@ -373,7 +390,7 @@ function Desktop({ lang }: { lang: string }) {
                   onClick={fromMenu(() => dispatch({ type: 'askShutDown' }))}
                 >
                   <PixelArt rows={ICONS.door} width={24} />
-                  Apagar el cortijo
+                  {ui.shutDown}
                 </button>
               </li>
             </ul>
@@ -390,11 +407,11 @@ function Desktop({ lang }: { lang: string }) {
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <PixelArt rows={ICONS.door} width={24} />
-            Inicio
+            {ui.start}
           </button>
-          <ul className="p-bar__wins" aria-label="Ventanas abiertas">
+          <ul className="p-bar__wins" aria-label={ui.openWindows}>
             {desk.windows.map((win) => {
-              const { title, icon } = frame(win.content)
+              const { title, icon } = frame(win.content, copy)
               const isTop = win.id === top?.id
               return (
                 <li key={win.id}>
@@ -425,7 +442,7 @@ function Desktop({ lang }: { lang: string }) {
 /**
  * "Portones 4095" — the album as a computer: a retro-futurist desktop from a
  * cortijo two thousand years away. Full screen, outside the site's frame, and
- * noindex like the garden. State lives in desk.ts; the words, in copy.ts.
+ * noindex like the garden. State lives in desk.ts; the words, in copy.*.ts.
  */
 export default function Portones() {
   const { lang } = useParams()
@@ -435,7 +452,9 @@ export default function Portones() {
   return (
     <>
       <Seo title={`${OS_NAME} — ${ARTIST_NAME}`} noindex />
-      <Desktop lang={lang} />
+      <CopyContext value={COPY[lang]}>
+        <Desktop lang={lang} />
+      </CopyContext>
     </>
   )
 }

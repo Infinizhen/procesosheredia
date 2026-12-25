@@ -67,7 +67,7 @@ export default {
     presaveAll: 'Pre-save on all platforms',
     toy: {
       title: 'Boot up the cortijo’s computer',
-      text: 'A game against the god of time, a diary that won’t open and death in the recycle bin. In Spanish.',
+      text: 'A game against the god of time, a diary that won’t open and death in the recycle bin.',
       cta: 'Power on',
     },
     kind: { single: 'Single', ep: 'EP', album: 'Album' },

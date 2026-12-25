@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
 } from 'react'
+import { useCopy } from './copy'
 import type { Action, Win } from './desk'
 import { ICONS, type IconName } from './pixels'
 import PixelArt from './PixelArt'
@@ -33,6 +34,7 @@ export default function Window({
   dispatch,
   children,
 }: WindowProps) {
+  const { ui } = useCopy()
   const ref = useRef<HTMLElement>(null)
   const grab = useRef<{ dx: number; dy: number } | null>(null)
   const titleId = `portones-win-${win.id}`
@@ -125,7 +127,7 @@ export default function Window({
             <button
               type="button"
               className="p-win__btn"
-              aria-label={`Minimizar ${title}`}
+              aria-label={ui.minimize(title)}
               onClick={() => dispatch({ type: 'minimize', id: win.id })}
             >
               <span aria-hidden="true" className="p-glyph p-glyph--min" />
@@ -133,7 +135,9 @@ export default function Window({
             <button
               type="button"
               className="p-win__btn p-win__btn--max"
-              aria-label={`${win.maximized ? 'Restaurar' : 'Maximizar'} ${title}`}
+              aria-label={
+                win.maximized ? ui.restoreSize(title) : ui.maximize(title)
+              }
               onClick={() => dispatch({ type: 'toggleMaximize', id: win.id })}
             >
               <span aria-hidden="true" className="p-glyph p-glyph--max" />
@@ -143,7 +147,7 @@ export default function Window({
         <button
           type="button"
           className="p-win__btn"
-          aria-label={`Cerrar ${title}`}
+          aria-label={ui.close(title)}
           onClick={() => dispatch({ type: 'close', id: win.id })}
         >
           <span aria-hidden="true" className="p-glyph p-glyph--close" />

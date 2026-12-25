@@ -3,7 +3,8 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderAppAt } from '../test/renderApp'
 import { findA11yViolations } from '../test/axe'
-import { PROMPT } from './copy'
+import { COPY } from './copy'
+import { type LocaleCode, LOCALES } from '../i18n/locales'
 
 const icon = (name: string | RegExp) => screen.getByRole('button', { name })
 
@@ -18,11 +19,12 @@ const win = (name: string | RegExp) =>
   screen.findByRole('dialog', { name }, SLOW)
 
 /** Boot the desktop and dismiss the welcome tip. */
-async function boot(path = '/es/portones') {
+async function boot(lang: LocaleCode = 'es') {
   const user = userEvent.setup()
-  const view = renderAppAt(path)
-  const tip = await win(/Sabía usted/)
-  await user.click(within(tip).getByRole('button', { name: 'Aceptar' }))
+  const view = renderAppAt(`/${lang}/portones`)
+  const { alerts, ok } = COPY[lang]
+  const tip = await win(alerts.welcome.title)
+  await user.click(within(tip).getByRole('button', { name: ok }))
   return { user, ...view }
 }
 
@@ -76,10 +78,10 @@ describe('the desktop', () => {
   })
 
   it('has a way back to the album page', async () => {
-    const { user } = await boot('/en/portones')
-    await user.click(icon('Inicio'))
+    const { user } = await boot('en')
+    await user.click(icon('Start'))
     expect(
-      screen.getByRole('link', { name: 'Volver al disco' }),
+      screen.getByRole('link', { name: 'Back to the album' }),
     ).toHaveAttribute('href', '/en/releases/glutamato-el-mono-sodico')
   })
 
@@ -91,14 +93,55 @@ describe('the desktop', () => {
   })
 })
 
+describe.each(['en', 'ja'] as const)('in another language (%s)', (lang) => {
+  const { alerts, coupon, folders, memories, ok, titles, ui } = COPY[lang]
+
+  it('speaks it from the page down to the paper coupon', async () => {
+    const { user } = await boot(lang)
+    expect(document.documentElement.lang).toBe(LOCALES[lang].htmlLang)
+    await user.dblClick(icon(titles.memories))
+    await user.dblClick(icon(memories.jilguero))
+    await win(titles.popup)
+    const paper = document.querySelector('body > .coupon-paper')
+    expect(paper).toHaveTextContent(coupon.smallPrint)
+    expect(paper).not.toHaveTextContent('Plazo de entrega')
+  })
+
+  it('still has the lyrics in Spanish, and says so', async () => {
+    const { user } = await boot(lang)
+    await user.dblClick(icon(folders.proyectos))
+    await user.dblClick(icon(folders.disco))
+    await user.dblClick(icon(folders.letras))
+    await user.dblClick(icon(/^03 - Supernovas/))
+    expect(screen.getByText(/Supernovas vi al pasar/)).toHaveAttribute(
+      'lang',
+      'es',
+    )
+  })
+
+  it('refuses to die there too', async () => {
+    const { user, container } = await boot(lang)
+    await user.click(icon(ui.start))
+    await user.click(icon(ui.shutDown))
+    const alert = await win(alerts.noDeath.title)
+    expect(within(alert).getByRole('button', { name: ok })).toBeVisible()
+    await user.click(
+      within(alert).getByRole('button', { name: alerts.noDeath.buttons[1] }),
+    )
+    expect(await win(alerts.claim.title)).toBeInTheDocument()
+    expect(await findA11yViolations(container)).toEqual([])
+  })
+})
+
 describe('Proyectos', () => {
   it('keeps the prompt word for word, typos included', async () => {
     const { user } = await boot()
     await user.dblClick(icon('Proyectos'))
     await user.dblClick(icon('disco'))
     await user.dblClick(icon('prompt.txt'))
-    expect(within(await win('prompt.txt')).getByText(PROMPT)).toBeVisible()
-    expect(PROMPT).toBe(
+    const { prompt } = COPY.es
+    expect(within(await win('prompt.txt')).getByText(prompt)).toBeVisible()
+    expect(prompt).toBe(
       'disco de cortijo-punk oldschool tipo 2026 o asi. simula antiguos modelos generativos de la época. que parezca creíble, no cometas errores porfa',
     )
   })

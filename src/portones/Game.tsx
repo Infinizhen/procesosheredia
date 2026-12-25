@@ -13,6 +13,7 @@ import {
   createGame,
   step,
 } from './cortijo'
+import { useCopy } from './copy'
 import { VIEW, createScene } from './scene'
 import { createSounds } from './sounds'
 
@@ -83,10 +84,13 @@ export default function Game({
   active: boolean
   onWin: () => void
 }) {
+  const { game: text } = useCopy()
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
   const [hud, setHud] = useState<Hud>(() => readHud(createGame()))
-  const [result, setResult] = useState<string | null>(null)
+  const [result, setResult] = useState<{ verses: number; time: string } | null>(
+    null,
+  )
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const game = useRef<Sim | null>(null)
@@ -123,7 +127,7 @@ export default function Game({
         tapped.current = false
         for (const event of g.events) sounds.current?.play(event)
         if (g.events.includes('won')) {
-          setResult(`Versos: ${g.verse}. Tiempo: ${clock(g.total)}.`)
+          setResult({ verses: g.verse, time: clock(g.total) })
         }
       }
       if (g.mode === 'won') {
@@ -170,28 +174,32 @@ export default function Game({
     press(key, down)
   }
 
-  const action = hud.onTop ? 'Cagar' : 'Saltar'
+  const action = hud.onTop ? text.other : text.jump
   return (
     <div className="p-game">
       <div className="p-game__hud">
-        <span>Verso {hud.verse}</span>
-        <span className={hud.left <= 5 && !hud.onTop ? 'is-short' : ''}>
-          Tiempo {hud.left}
+        <span>
+          {text.verse} {hud.verse}
         </span>
-        <span>Huesos {hud.bones}</span>
+        <span className={hud.left <= 5 && !hud.onTop ? 'is-short' : ''}>
+          {text.time} {hud.left}
+        </span>
+        <span>
+          {text.bones} {hud.bones}
+        </span>
         <button
           type="button"
           aria-pressed={!muted}
           onClick={() => setMuted(!muted)}
         >
-          Sonido
+          {text.sound}
         </button>
       </div>
       <div
         ref={stage}
         className="p-game__stage"
         role="application"
-        aria-label="Juego: flechas para moverse, espacio para saltar"
+        aria-label={text.label}
         tabIndex={0}
         onKeyDown={(e) => onKey(e, true)}
         onKeyUp={(e) => onKey(e, false)}
@@ -199,51 +207,39 @@ export default function Game({
       >
         <canvas ref={canvas} width={VIEW.w} height={VIEW.h} />
         {playing && hud.mode === 'rewind' && (
-          <p className="p-game__shout">Otro verso en bucle</p>
+          <p className="p-game__shout">{text.loop}</p>
         )}
         {playing && hud.onTop && hud.mode === 'play' && (
-          <p className="p-game__shout p-mouse-only">Espacio: cagar</p>
+          <p className="p-game__shout p-mouse-only">{text.otherHint}</p>
         )}
         {!playing && (
           <div className="p-game__card">
-            <h3>Compases y contratiempos</h3>
-            <p>
-              El dios del tiempo te tiene metido en un verso que no se acaba.
-              Sube al cortijo antes de que lo rebobine.
-            </p>
-            <p>
-              Los relojes son sus muertos. Písalos: alargan el verso y dejan los
-              huesos para hacerte una escalera. Si los pisas a contratiempo,
-              cuando se encienden, valen el doble.
-            </p>
-            <p className="p-mouse-only">
-              Flechas para moverte, espacio para saltar.
-            </p>
+            <h3 lang="es">Compases y contratiempos</h3>
+            <p>{text.intro}</p>
+            <p>{text.clocks}</p>
+            <p className="p-mouse-only">{text.keys}</p>
             <button type="button" className="p-btn p-btn--main" onClick={start}>
-              Subir al cortijo
+              {text.start}
             </button>
           </div>
         )}
         {result && (
           <div className="p-game__card p-game__card--won">
-            <h3>El tiempo se ha parado</h3>
-            <p>{result}</p>
-            <p>
-              Detrás de la madre de todos los relojes hay un cable. Va a un
-              adaptador de cargado ortopédico-universal.
-            </p>
+            <h3>{text.wonTitle}</h3>
+            <p>{text.result(result.verses, result.time)}</p>
+            <p>{text.won}</p>
             <button type="button" className="p-btn p-btn--main" onClick={onWin}>
-              Desenchufarlo
+              {text.unplug}
             </button>
           </div>
         )}
       </div>
       {playing && !result && (
         <div className="p-game__pad">
-          <PadButton aria-label="Izquierda" onHold={(d) => press('left', d)}>
+          <PadButton aria-label={text.left} onHold={(d) => press('left', d)}>
             <span aria-hidden="true">◀</span>
           </PadButton>
-          <PadButton aria-label="Derecha" onHold={(d) => press('right', d)}>
+          <PadButton aria-label={text.right} onHold={(d) => press('right', d)}>
             <span aria-hidden="true">▶</span>
           </PadButton>
           <PadButton className="p-game__jump" onHold={(d) => press('jump', d)}>

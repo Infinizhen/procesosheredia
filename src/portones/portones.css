@@ -107,6 +107,11 @@
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+/* Long katakana names: smaller, and broken between words where it's supported. */
+.p-icon__label:lang(ja) {
+  font-size: 12px;
+  word-break: auto-phrase;
+}
 .p-icons .p-icon__label {
   color: #fff;
   background: rgb(7 10 46 / 0.72);
@@ -448,6 +453,9 @@
 }
 .p-upgrades li + li {
   border-top: 1px solid #d8d0bb;
+}
+.p-upgrades .p-btn {
+  flex: none;
 }
 .p-upgrades strong,
 .p-upgrades span {

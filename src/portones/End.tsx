@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useCopy } from './copy'
 
 const FADE_MS = 3000
 const TUBE_MS = 700
@@ -22,6 +23,7 @@ function dropVeil() {
  * turns the tube off for good and leaves you at the album's page.
  */
 export default function End({ to }: { to: string }) {
+  const { ui } = useCopy()
   const [stage, setStage] = useState<'fading' | 'thanks' | 'off'>('fading')
   const ref = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
@@ -51,7 +53,7 @@ export default function End({ to }: { to: string }) {
           onClick={() => setStage('off')}
           onKeyDown={() => setStage('off')}
         >
-          Gracias por tu tiempo
+          {ui.thanks}
         </button>
       )}
     </div>

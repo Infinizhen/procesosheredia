@@ -1,23 +1,5 @@
 import { ARTIST_NAME } from '../lib/seo'
-
-const CLAIMS: [string, string][] = [
-  ['Un recuerdo suelto, a elegir por la empresa', '9.995 pts.'],
-  ['Olor a jazmín (requiere nariz)', '14.995 pts.'],
-  ['El jilguero, light ad edition', '4.995 pts.'],
-  ['Duende, licencia mensual', 'consultar'],
-  ['La muerte', 'agotada'],
-]
-const FIELDS = [
-  'Nombre o número de serie',
-  'Cómo se llamaba antes de las mejoras',
-  'Último recuerdo del que está seguro',
-]
-const PARTS = [
-  'sensores',
-  'brazos tensores',
-  'válvulas en la frente',
-  'no me acuerdo',
-]
+import { useCopy } from './copy'
 
 /** Bars derived from the coupon number. They look official and mean nothing. */
 function bars(digits: string) {
@@ -37,34 +19,33 @@ function bars(digits: string) {
  * a form field, and the address is impossible on purpose.
  */
 export default function Coupon({ digits }: { digits: string }) {
+  const { coupon: text } = useCopy()
   return (
-    <section className="coupon" aria-label="Cupón de recuperación de recuerdos">
+    <section className="coupon" aria-label={text.label}>
       <span className="coupon__scissors" aria-hidden="true">
         ✂
       </span>
-      <span className="coupon__cut">Recórtese por la línea de puntos</span>
+      <span className="coupon__cut">{text.cut}</span>
 
       <div className="coupon__head">
         <div>
           <p className="coupon__title">
-            CUPÓN DE RECUPERACIÓN
+            {text.title[0]}
             <br />
-            DE RECUERDOS
+            {text.title[1]}
           </p>
-          <p className="coupon__sub">
-            Para estados y recuerdos perdidos por no poder pagar
-          </p>
+          <p className="coupon__sub">{text.subtitle}</p>
         </div>
         <p className="coupon__stamp">
           <span>
-            PEGUE AQUÍ SU SELLO <span>(si encuentra alguno)</span>
+            {text.stamp} <span>{text.stampNote}</span>
           </span>
         </p>
       </div>
 
-      <p className="coupon__yes">¡SÍ! Quiero que me devuelvan lo siguiente:</p>
+      <p className="coupon__yes">{text.yes}</p>
       <ul className="coupon__claims">
-        {CLAIMS.map(([what, price]) => (
+        {text.claims.map(([what, price]) => (
           <li key={what}>
             <span className="coupon__box" />
             {what}
@@ -74,15 +55,15 @@ export default function Coupon({ digits }: { digits: string }) {
         ))}
       </ul>
 
-      {FIELDS.map((field) => (
+      {text.fields.map((field) => (
         <p className="coupon__field" key={field}>
           {field}
           <span />
         </p>
       ))}
       <p className="coupon__parts">
-        Mejoras instaladas:{' '}
-        {PARTS.map((part) => (
+        {text.installed}{' '}
+        {text.parts.map((part) => (
           <span key={part}>
             <span className="coupon__box" /> {part}
           </span>
@@ -91,24 +72,18 @@ export default function Coupon({ digits }: { digits: string }) {
 
       <div className="coupon__foot">
         <p className="coupon__address">
-          Envíe este cupón y su cheque a:
+          {text.sendTo}
           <br />
           <strong>
-            Venta de Josete el humanoide, s/n
+            {text.address[0]}
             <br />
-            Tras la niebla
+            {text.address[1]}
           </strong>
         </p>
-        <p className="coupon__sign">
-          Firma del titular (o de quien quede dentro)
-        </p>
+        <p className="coupon__sign">{text.signature}</p>
       </div>
 
-      <p className="coupon__small">
-        Plazo de entrega: 28 siglos laborables. Los recuerdos se sirven en baja
-        resolución y no admiten devolución, aunque no sean suyos. No se acepta
-        efectivo, tarjeta ni pena. Oferta válida hasta el 31 de febrero de 4095.
-      </p>
+      <p className="coupon__small">{text.smallPrint}</p>
 
       <div className="coupon__end">
         <div>
@@ -117,17 +92,20 @@ export default function Coupon({ digits }: { digits: string }) {
               <rect key={b.x} x={b.x} width={b.w} height="34" />
             ))}
           </svg>
-          <p className="coupon__number">Cupón n.º 4095-{digits}</p>
+          <p className="coupon__number">
+            {text.number} 4095-{digits}
+          </p>
         </div>
         <p className="coupon__credit">
           <strong>{ARTIST_NAME}</strong>
           <br />
-          Glutamato, el mono sódico
+          <span lang="es">Glutamato, el mono sódico</span>
           <br />
           procesosheredia.com
           <br />
-          Esto es parte de un disco. No mande dinero a nadie.
-          <br />O sí, yo no soy quién para decirle lo que debe hacer.
+          {text.credit[0]}
+          <br />
+          {text.credit[1]}
         </p>
       </div>
     </section>

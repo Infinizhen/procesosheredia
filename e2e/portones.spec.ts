@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { COPY } from '../src/portones/copy'
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name, exact: true })
@@ -16,22 +17,26 @@ async function expectAccessible(page: Page) {
   expect(violations).toEqual([])
 }
 
-test('Portones: the coupon prints on exactly one page, and nothing else does', async ({
-  page,
-}) => {
-  await boot(page)
-  await button(page, 'Recuerdos').dblclick()
-  await button(page, 'el jilguero.avi').dblclick()
-  await expect(button(page, 'Imprimir cupón')).toBeVisible()
-  await expectAccessible(page)
+for (const lang of ['es', 'en', 'ja'] as const) {
+  test(`Portones: the coupon prints on exactly one page, and nothing else does (${lang})`, async ({
+    page,
+  }) => {
+    const { memories, ok, popup, titles } = COPY[lang]
+    await page.goto(`/${lang}/portones`)
+    await button(page, ok).click()
+    await button(page, titles.memories).dblclick()
+    await button(page, memories.jilguero).dblclick()
+    await expect(button(page, popup.print)).toBeVisible()
+    await expectAccessible(page)
 
-  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1')
-  expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1)
+    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1')
+    expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1)
 
-  await page.emulateMedia({ media: 'print' })
-  await expect(page.locator('.coupon-paper')).toBeVisible()
-  await expect(page.locator('.portones')).toBeHidden()
-})
+    await page.emulateMedia({ media: 'print' })
+    await expect(page.locator('.coupon-paper')).toBeVisible()
+    await expect(page.locator('.portones')).toBeHidden()
+  })
+}
 
 test('Portones: windows drag and never scroll the desktop', async ({
   page,
