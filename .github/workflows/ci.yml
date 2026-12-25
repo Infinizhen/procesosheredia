@@ -12,7 +12,9 @@ concurrency:
 jobs:
   quality:
     name: Lint · Typecheck · Test · Build · E2E
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.60 can't install Chromium on ubuntu-latest (26.04).
+    # Go back to ubuntu-latest when Playwright is upgraded.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
