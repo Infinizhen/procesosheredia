@@ -65,7 +65,11 @@ export default {
     playerTitle: 'Spotify プレーヤー：{{title}}',
     listenAll: '全プラットフォームで聴く',
     presaveAll: '全プラットフォームで予約保存',
-    toy: 'コルティホのパソコンを起動（スペイン語）',
+    toy: {
+      title: 'コルティホのパソコンを起動しよう',
+      text: '時の神と戦うゲーム、開かない日記、そしてゴミ箱の中の「死」。スペイン語版のみ。',
+      cta: '電源を入れる',
+    },
     kind: { single: 'シングル', ep: 'EP', album: 'アルバム' },
     featured: {
       eyebrow: {

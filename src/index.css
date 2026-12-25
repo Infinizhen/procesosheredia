@@ -1242,6 +1242,161 @@ main {
   box-shadow: 0 8px 24px -8px var(--accent-glow);
 }
 
+/* ----- Toy link (a release's own toy, as an old monitor) ----------------- */
+
+/* Deliberately the loudest thing on the page: whitewash plastic, an ochre power
+   button and a night with the lights on. Its look comes from Portones 4095. */
+.toy {
+  display: block;
+  width: min(100%, 440px);
+  padding: 14px 14px 12px;
+  color: #1c1412;
+  text-align: left;
+  text-decoration: none;
+  background: #ece5d3;
+  border-radius: 10px 10px 6px 6px;
+  box-shadow:
+    inset -3px -3px #a89f88,
+    inset 3px 3px #fffdf5,
+    0 18px 60px -18px rgb(91 119 242 / 0.55);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.toy__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 236px;
+  padding: 16px 18px 98px;
+  overflow: hidden;
+  color: #f6f1e4;
+  background: #05061c;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px #1c1412;
+}
+.toy__scene {
+  position: absolute;
+  inset: 0;
+  background: 55% 100% / auto 100% no-repeat;
+  image-rendering: pixelated;
+}
+/* Scanlines and the bulge of the glass. */
+.toy__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 120% at 50% 40%, transparent 55%, rgb(5 6 28 / 0.7)),
+    repeating-linear-gradient(transparent 0 2px, rgb(5 6 28 / 0.22) 2px 4px);
+}
+.toy__title,
+.toy__text {
+  position: relative;
+  text-wrap: balance;
+}
+.toy__title {
+  color: #f3cd63;
+  font: 400 clamp(1.35rem, 5vw, 1.7rem) / 1.2 var(--font-accent);
+  text-shadow: 2px 2px #05061c;
+}
+.toy__text {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  text-shadow: 1px 1px #05061c;
+}
+.toy__panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px 0;
+}
+.toy__led {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #cf3b28;
+  box-shadow: 0 0 10px 2px rgb(207 59 40 / 0.75);
+}
+.toy__brand {
+  flex: 1;
+  font: 400 0.8rem/1 var(--font-accent);
+}
+.toy__power {
+  padding: 11px 20px;
+  font-weight: 700;
+  background: #f3cd63;
+  border-radius: 4px;
+  box-shadow:
+    inset -2px -2px #a8781a,
+    inset 2px 2px #fff3c4,
+    0 0 0 2px #1c1412;
+}
+.toy:hover,
+.toy:focus-visible {
+  transform: translateY(-4px);
+  box-shadow:
+    inset -3px -3px #a89f88,
+    inset 3px 3px #fffdf5,
+    0 26px 80px -14px rgb(91 119 242 / 0.85);
+}
+.toy:hover .toy__led,
+.toy:focus-visible .toy__led {
+  background: #7fbf3a;
+  box-shadow: 0 0 12px 3px rgb(127 191 58 / 0.85);
+}
+.toy:hover .toy__power,
+.toy:focus-visible .toy__power {
+  background: #ffe08a;
+}
+.toy:active .toy__power {
+  box-shadow:
+    inset 2px 2px #a8781a,
+    inset -2px -2px #fff3c4,
+    0 0 0 2px #1c1412;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The tube warms up once, right after the page lands. */
+  .toy__scene {
+    animation: toy-on 0.7s linear 0.5s both;
+  }
+  .toy__title,
+  .toy__text {
+    animation: toy-text 0.5s ease-out 1.05s both;
+  }
+  .toy__led {
+    animation: toy-led 1.8s ease-in-out infinite;
+  }
+  .toy:hover .toy__led {
+    animation: none;
+  }
+}
+@keyframes toy-on {
+  0% {
+    scale: 0 0.006;
+    filter: brightness(8) grayscale(1);
+  }
+  40% {
+    scale: 1 0.006;
+    filter: brightness(5) grayscale(1);
+  }
+  100% {
+    scale: 1 1;
+    filter: none;
+  }
+}
+@keyframes toy-text {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes toy-led {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 /* ----- Garden (generative canvas game) ---------------------------------- */
 
 /* Wider than a normal page so the garden can stretch across the frame. */

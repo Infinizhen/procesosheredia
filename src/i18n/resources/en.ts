@@ -65,7 +65,11 @@ export default {
     playerTitle: 'Spotify player: {{title}}',
     listenAll: 'Listen on all platforms',
     presaveAll: 'Pre-save on all platforms',
-    toy: 'Boot up the cortijo’s computer (in Spanish)',
+    toy: {
+      title: 'Boot up the cortijo’s computer',
+      text: 'A game against the god of time, a diary that won’t open and death in the recycle bin. In Spanish.',
+      cta: 'Power on',
+    },
     kind: { single: 'Single', ep: 'EP', album: 'Album' },
     featured: {
       eyebrow: { single: 'New single', ep: 'New EP', album: 'New album' },

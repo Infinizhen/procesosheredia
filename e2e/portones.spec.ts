@@ -102,7 +102,7 @@ test('Portones: the nav and the album page lead there, and the game starts', asy
   await page.goto('/es/releases/glutamato-el-mono-sodico')
   await expect(page.getByText('Próximamente')).toBeVisible()
   await page
-    .getByRole('link', { name: 'Encender el ordenador del cortijo' })
+    .getByRole('link', { name: /Enciende el ordenador del cortijo/ })
     .click()
   await expect(page).toHaveURL(/\/es\/portones$/)
   await button(page, 'Aceptar').click()

@@ -5,6 +5,7 @@ import Seo from '../components/Seo'
 import SpotifyEmbed from '../components/SpotifyEmbed'
 import YouTubeEmbed from '../components/YouTubeEmbed'
 import TiltCover from '../components/TiltCover'
+import ToyLink from '../components/ToyLink'
 import Tracklist from '../components/Tracklist'
 import NotFound from './NotFound'
 import { DEFAULT_LOCALE, isLocale } from '../i18n/locales'
@@ -133,11 +134,7 @@ export default function ReleaseDetail() {
               <ListenLink href={release.smartLink} presave={upcoming} />
             )}
 
-            {release.toy && (
-              <Link className="platforms-link" to={`/${locale}${release.toy}`}>
-                {t('releases.toy')}
-              </Link>
-            )}
+            {release.toy && <ToyLink to={`/${locale}${release.toy}`} />}
           </div>
         </section>
 

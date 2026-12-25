@@ -64,7 +64,11 @@ export default {
     playerTitle: 'Reproductor de Spotify: {{title}}',
     listenAll: 'Escuchar en todas las plataformas',
     presaveAll: 'Pre-guárdalo en todas las plataformas',
-    toy: 'Encender el ordenador del cortijo',
+    toy: {
+      title: 'Enciende el ordenador del cortijo',
+      text: 'Un juego contra el dios del tiempo, un diario que no se abre y la muerte en la papelera.',
+      cta: 'Encender',
+    },
     kind: { single: 'Single', ep: 'EP', album: 'Álbum' },
     featured: {
       eyebrow: {
