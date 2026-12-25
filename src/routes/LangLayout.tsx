@@ -45,7 +45,7 @@ export default function LangLayout() {
             to={`/${lang}`}
             end
             className={({ isActive }) =>
-              isActive ? 'site-nav__link is-active' : 'site-nav__link'
+              `site-nav__link site-nav__link--home ${isActive ? 'is-active' : ''}`
             }
           >
             {t('nav.home')}
@@ -74,6 +74,10 @@ export default function LangLayout() {
           >
             {t('nav.garden')}
           </NavLink>
+          {/* Full screen, outside this layout, so it's never the active one. */}
+          <Link to={`/${lang}/portones`} className="site-nav__link">
+            {t('nav.portones')}
+          </Link>
         </nav>
         <LanguageSwitcher />
       </header>

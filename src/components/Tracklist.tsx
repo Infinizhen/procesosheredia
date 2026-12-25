@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import type { Track } from '../lib/releases'
 
@@ -11,13 +12,30 @@ interface TracklistProps {
  * one side and the selected song's lyrics on the other. Built as an ARIA
  * tablist — each track is a tab, the lyrics area its tabpanel — with a roving
  * tabindex and arrow-key navigation, so it's fully keyboard-operable. Tracks
- * without lyrics are labelled "instrumental".
+ * without lyrics are labelled "instrumental". Picking a song whose lyrics start
+ * off-screen (a long list stacked on a phone) scrolls them into view.
  */
 export default function Tracklist({ tracks }: TracklistProps) {
   const { t } = useTranslation()
   const [active, setActive] = useState(0)
   const baseId = useId()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  const selectTab = (i: number) => {
+    // Render the new lyrics first, so the page has its final height to scroll.
+    flushSync(() => setActive(i))
+    const panel = panelRef.current
+    if (!panel) return
+    const { top } = panel.getBoundingClientRect()
+    if (top >= 0 && top < window.innerHeight / 2) return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    panel.scrollIntoView({
+      behavior: reduced?.matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
 
   const focusTab = (i: number) => {
     const clamped = (i + tracks.length) % tracks.length
@@ -81,17 +99,19 @@ export default function Tracklist({ tracks }: TracklistProps) {
                 aria-controls={panelId(i)}
                 tabIndex={selected ? 0 : -1}
                 className={`tracklist__tab ${selected ? 'is-active' : ''}`}
-                onClick={() => setActive(i)}
+                onClick={() => selectTab(i)}
               >
                 <span className="tracklist__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="tracklist__name">{track.title}</span>
-                {instrumental && (
-                  <span className="tracklist__tag">
-                    {t('releases.instrumental')}
-                  </span>
-                )}
+                <span className="tracklist__label">
+                  <span className="tracklist__name">{track.title}</span>
+                  {instrumental && (
+                    <span className="tracklist__tag">
+                      {t('releases.instrumental')}
+                    </span>
+                  )}
+                </span>
               </button>
             </li>
           )
@@ -99,6 +119,7 @@ export default function Tracklist({ tracks }: TracklistProps) {
       </ol>
 
       <div
+        ref={panelRef}
         className="tracklist__panel"
         role="tabpanel"
         id={panelId(active)}

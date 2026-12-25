@@ -1,0 +1,1314 @@
+/* ============================================================================
+   Portones 4095 — the desktop of a cortijo in the year 4095.
+   Its own little design system, on purpose: whitewash walls, almagra (red
+   ochre) title bars and an albero (ochre) skirting board for a task bar, with
+   the hard bevels of a nineties OS. Nothing here leaks out of .portones, except
+   the print rules for the coupon at the end.
+   ============================================================================ */
+
+.portones {
+  --cal: #ece5d3;
+  --cal-hi: #fffdf5;
+  --cal-lo: #a89f88;
+  --tizon: #1c1412;
+  --paper: #fffef9;
+  --almagra: #8f1d14;
+  --ceniza: #5c564b;
+  --albero: #d39a22;
+  --cobalto: #1a2ba0;
+  --out:
+    inset -1px -1px var(--tizon), inset 1px 1px var(--cal-hi),
+    inset -2px -2px var(--cal-lo);
+  --in: inset 1px 1px var(--ceniza), inset -1px -1px var(--cal-hi);
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color-scheme: light;
+  color: var(--tizon);
+  font:
+    14px/1.45 Tahoma,
+    Verdana,
+    'DejaVu Sans',
+    Geneva,
+    sans-serif;
+  background: #0d1457 url('./wallpaper.png') 55% 100% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.portones--manu {
+  background: #000;
+}
+.portones p,
+.portones ul,
+.portones h1,
+.portones h2,
+.portones fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  letter-spacing: normal;
+}
+.portones :focus-visible {
+  outline: 2px solid var(--cobalto);
+  outline-offset: 1px;
+  border-radius: 0;
+}
+.portones button,
+.portones input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+}
+.portones svg {
+  display: block;
+  flex: none;
+}
+
+/* ----- Desktop ----------------------------------------------------------- */
+
+.p-desk.p-desk {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  /* clip, not hidden: focusing a tall window must not scroll the desktop */
+  overflow: hidden;
+  overflow: clip;
+}
+.portones .p-desk:focus {
+  outline: none;
+}
+.p-icons.p-icons {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 6px;
+  height: 100%;
+  padding: 12px 8px;
+}
+.p-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 104px;
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  cursor: default;
+  touch-action: manipulation;
+}
+.p-icon__label {
+  padding: 1px 4px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.p-icons .p-icon__label {
+  color: #fff;
+  background: rgb(7 10 46 / 0.72);
+}
+.p-icon:focus .p-icon__label {
+  color: #fff;
+  background: var(--almagra);
+}
+.p-icons .p-icon:focus-visible {
+  outline-color: #fff;
+}
+
+/* ----- Windows ----------------------------------------------------------- */
+
+.p-win {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(var(--w), calc(100% - 16px));
+  max-height: max(240px, calc(100% - 190px));
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--cal);
+  box-shadow:
+    var(--out),
+    6px 6px 0 rgb(7 10 46 / 0.45);
+}
+.p-win[hidden] {
+  display: none;
+}
+.portones .p-win:focus {
+  outline: none;
+}
+.p-win.is-centred {
+  left: calc((100% - min(var(--w), 100% - 16px)) / 2);
+  top: max(16px, 9%);
+}
+.p-win--small {
+  max-height: calc(100% - max(16px, 9%) - 12px);
+}
+.p-win.is-maximized {
+  inset: 0;
+  width: 100%;
+  max-height: none;
+}
+.p-win__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 2px 3px 2px 6px;
+  color: #fff;
+  background: var(--ceniza);
+  cursor: default;
+  touch-action: none;
+  user-select: none;
+}
+.p-win.is-active .p-win__bar {
+  background: var(--almagra);
+}
+.p-win__bar.p-win__bar h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p-win__btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: var(--cal);
+  box-shadow: var(--out);
+}
+.p-win__btn:active {
+  box-shadow: var(--in);
+}
+.portones .p-win__bar button:focus-visible {
+  outline-color: #fff;
+}
+.p-glyph {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+.p-glyph--min {
+  border-bottom: 3px solid var(--tizon);
+}
+.p-glyph--max {
+  border: 1px solid var(--tizon);
+  border-top-width: 3px;
+}
+.p-glyph--close {
+  background:
+    linear-gradient(
+      45deg,
+      transparent 42%,
+      var(--tizon) 42% 58%,
+      transparent 58%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 42%,
+      var(--tizon) 42% 58%,
+      transparent 58%
+    );
+}
+.p-win__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+/* ----- Controls ---------------------------------------------------------- */
+
+.p-btn {
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 0;
+  background: var(--cal);
+  box-shadow: var(--out);
+  cursor: default;
+  touch-action: manipulation;
+}
+.p-btn:active,
+.p-btn[aria-pressed='true'] {
+  box-shadow: var(--in);
+  background: var(--cal-hi);
+}
+.p-btn--main {
+  outline: 1px solid var(--tizon);
+  font-weight: bold;
+}
+.portones .p-btn:disabled {
+  color: var(--ceniza);
+}
+.p-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.p-buttons--end {
+  justify-content: flex-end;
+  padding: 10px 6px 6px;
+}
+.p-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 2px;
+}
+.portones .p-status {
+  padding: 6px 6px 3px;
+  color: #3b352c;
+}
+
+/* ----- Folders ----------------------------------------------------------- */
+
+.portones .p-files {
+  flex: 1;
+  min-height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 10px 8px;
+  overflow: auto;
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+.p-files .p-icon {
+  width: 116px;
+}
+.portones .p-files--memories,
+.portones .p-files--photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+.p-files--memories .p-icon,
+.p-files--photos .p-icon {
+  width: 100%;
+}
+.p-files--memories svg,
+.p-files--photos img {
+  box-shadow: 0 0 0 1px var(--tizon);
+}
+.p-files--photos img {
+  display: block;
+  width: 112px;
+  height: 84px;
+  object-fit: cover;
+}
+.p-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+.portones .p-empty {
+  flex: 1;
+  min-height: 150px;
+  padding: 16px;
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+
+/* ----- Text files -------------------------------------------------------- */
+
+.p-note {
+  flex: 1;
+  min-height: 160px;
+  margin: 4px 0 0;
+  padding: 12px;
+  overflow: auto;
+  background: var(--paper);
+  box-shadow: var(--in);
+  font:
+    15px/1.55 Consolas,
+    'Lucida Console',
+    'DejaVu Sans Mono',
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.portones .p-note:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ----- Alerts, login, users ---------------------------------------------- */
+
+.p-alert {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 16px;
+  align-items: center;
+  padding: 18px 14px 14px;
+}
+.p-alert p + p {
+  margin-top: 6px;
+}
+.p-alert .p-buttons {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+.p-login {
+  display: flex;
+  gap: 16px;
+  padding: 16px 14px 12px;
+}
+.p-login > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.p-login label {
+  display: grid;
+  gap: 3px;
+}
+.p-login input {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+.p-masked {
+  -webkit-text-security: disc;
+}
+.p-fine {
+  font-size: 13px;
+  color: #3b352c;
+}
+.portones .p-users {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 12px;
+}
+.p-user {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 136px;
+  padding: 14px 8px;
+  border: 0;
+  background: var(--cal);
+  box-shadow: var(--out);
+  cursor: default;
+}
+.p-user:active {
+  box-shadow: var(--in);
+}
+.p-user span {
+  font-weight: bold;
+}
+.p-user small {
+  font-size: 13px;
+}
+
+/* ----- Gestor de mejoras ------------------------------------------------- */
+
+.p-adapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  padding: 10px 12px;
+  background: #f3cd63;
+  box-shadow: var(--in);
+}
+.p-adapter.is-ok {
+  background: #c9d49a;
+}
+.p-upgrades {
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+.p-upgrades li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+}
+.p-upgrades li + li {
+  border-top: 1px solid #d8d0bb;
+}
+.p-upgrades strong,
+.p-upgrades span {
+  display: block;
+}
+
+/* ----- Task manager ------------------------------------------------------ */
+
+.portones .p-tasks {
+  min-width: 0;
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+.p-tasks label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1.3fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 8px;
+}
+.p-tasks label:has(:checked) {
+  color: #fff;
+  background: var(--almagra);
+}
+.p-tasks span {
+  overflow-wrap: anywhere;
+}
+.p-tasks input {
+  margin: 0;
+  accent-color: var(--tizon);
+}
+.p-perf {
+  display: grid;
+  gap: 8px;
+  padding: 10px 8px 12px;
+}
+.p-perf svg {
+  width: 100%;
+  height: auto;
+  background: #0b0f08;
+  box-shadow: var(--in);
+}
+.p-perf path {
+  fill: none;
+  stroke: #2f3d1c;
+}
+.p-perf .p-perf__line {
+  stroke: #b4cf5e;
+  stroke-width: 2;
+}
+
+/* ----- Pop-ups ----------------------------------------------------------- */
+
+.p-popup {
+  padding: 4px;
+}
+.p-popup__pitch {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px 12px 18px;
+  text-align: center;
+  background: #f3cd63;
+}
+.p-popup--again .p-popup__pitch {
+  color: #fff;
+  background: var(--cobalto);
+}
+.p-popup--again .p-btn {
+  color: var(--tizon);
+}
+.p-popup__shout {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+.p-popup .p-buttons {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* ----- Task bar ---------------------------------------------------------- */
+
+.p-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px 6px;
+  background: var(--cal);
+  border-top: 5px solid var(--albero);
+  box-shadow: inset 0 1px var(--tizon);
+}
+.p-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 6px;
+  border: 0;
+  background: var(--cal);
+  box-shadow: var(--out);
+  font-weight: bold;
+  cursor: default;
+}
+.portones .p-start {
+  font-weight: bold;
+}
+.p-start[aria-expanded='true'] {
+  box-shadow: var(--in);
+  background: var(--cal-hi);
+}
+.portones .p-bar__wins {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.p-bar__wins li {
+  flex: 0 1 170px;
+  min-width: 44px;
+}
+.p-bar__wins button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 0;
+  background: var(--cal);
+  box-shadow: var(--out);
+  cursor: default;
+}
+.p-bar__wins button[aria-pressed='true'] {
+  box-shadow: var(--in);
+  background: var(--cal-hi);
+}
+.p-bar__wins span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.portones .p-clock {
+  padding: 0 10px;
+  box-shadow: var(--in);
+}
+
+/* ----- Start menu -------------------------------------------------------- */
+
+.p-menu {
+  position: absolute;
+  z-index: 100000;
+  left: 6px;
+  bottom: 48px;
+  display: flex;
+  min-width: 250px;
+  padding: 4px;
+  background: var(--cal);
+  box-shadow:
+    var(--out),
+    6px 6px 0 rgb(7 10 46 / 0.45);
+}
+.portones .p-menu__brand {
+  padding: 12px 5px;
+  color: #fff;
+  background: var(--almagra);
+  font: 18px/1 var(--font-accent);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.p-menu ul {
+  flex: 1;
+}
+.p-menu a,
+.p-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 14px 6px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: default;
+}
+.p-menu a:hover,
+.p-menu button:hover,
+.p-menu a:focus-visible,
+.p-menu button:focus-visible {
+  color: #fff;
+  background: var(--almagra);
+}
+.p-menu__rule {
+  border-top: 2px groove var(--cal-hi);
+}
+
+/* ----- Switching user: the tube goes off and on again ------------------- */
+
+.portones-tube {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+}
+.portones.is-leaving {
+  animation: tube-off 0.42s linear forwards;
+}
+.portones.is-arriving {
+  animation: tube-on 0.42s linear;
+}
+@keyframes tube-off {
+  0% {
+    scale: 1 1;
+    filter: none;
+  }
+  55% {
+    scale: 1 0.006;
+    filter: brightness(4) grayscale(1);
+    animation-timing-function: ease-in;
+  }
+  99% {
+    scale: 0.004 0.006;
+    filter: brightness(8) grayscale(1);
+    visibility: visible;
+  }
+  100% {
+    scale: 0 0;
+    visibility: hidden;
+  }
+}
+@keyframes tube-on {
+  0% {
+    scale: 0.004 0.006;
+    filter: brightness(8) grayscale(1);
+  }
+  40% {
+    scale: 1 0.006;
+    filter: brightness(4) grayscale(1);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    scale: 1 1;
+    filter: none;
+  }
+}
+.p-switch {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(20px, 5vw, 48px);
+  color: #e8dfc8;
+  font:
+    18px/1.5 Consolas,
+    'Lucida Console',
+    monospace;
+}
+.p-switch p {
+  margin: 0;
+  animation: line-in 1ms linear 0.5s both;
+}
+.p-switch p + p {
+  animation-delay: 1.15s;
+}
+@keyframes line-in {
+  from {
+    visibility: hidden;
+  }
+}
+/* Ten chunky blocks, filled one by one. */
+.p-switch__bar {
+  width: 260px;
+  max-width: 100%;
+  height: 22px;
+  margin-top: 14px;
+  padding: 3px;
+  border: 2px solid #e8dfc8;
+  background: repeating-linear-gradient(
+      90deg,
+      #d39a22 0 8.8%,
+      transparent 8.8% 10%
+    )
+    content-box;
+  animation: line-in 1ms linear 0.5s both;
+}
+.p-switch__bar::before {
+  content: '';
+  display: block;
+  height: 100%;
+  margin-left: auto;
+  background: #000;
+  animation: blocks 1.5s steps(10, end) 0.55s both;
+}
+@keyframes blocks {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+/* ----- Dying: progress bar and ending ----------------------------------- */
+
+.p-upgrades .p-upgrades__death {
+  color: #fff;
+  background: var(--tizon);
+}
+.p-upgrades__death > div {
+  flex: 1;
+}
+.p-upgrades__death .p-btn {
+  color: var(--tizon);
+}
+.p-dying {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 16px 16px;
+  text-align: center;
+}
+.p-dying p {
+  min-height: 3em;
+  display: grid;
+  place-items: center;
+}
+.p-progress {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 24px;
+  padding: 4px;
+  background: var(--paper);
+  box-shadow: var(--in);
+}
+.p-progress span {
+  flex: 1;
+}
+.p-progress .is-full {
+  background: var(--almagra);
+}
+
+.p-end {
+  position: absolute;
+  inset: 0;
+  z-index: 100001;
+  display: grid;
+  place-items: center;
+  background: #000;
+  animation: veil-in 3s linear;
+}
+.p-end:not(.is-fading) {
+  animation: none;
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+.p-end button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: #f6f1e4;
+  font: 400 clamp(26px, 5vw, 48px) / 1.3 var(--font-display);
+  cursor: pointer;
+  animation: thanks-in 1.6s ease-out both;
+}
+.p-end button:focus-visible {
+  outline: none;
+}
+@keyframes thanks-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The tube: the words collapse into a line of light, the line into a dot. */
+.p-end.is-off button {
+  animation: tube-off 0.42s linear forwards;
+}
+.p-end.is-off::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  box-shadow: 0 0 24px 4px rgb(255 255 255 / 0.6);
+  animation: tube-line 0.5s linear forwards;
+}
+@keyframes tube-line {
+  0% {
+    scale: 1 1;
+    opacity: 0;
+  }
+  45% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  95% {
+    scale: 0.004 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 0 1;
+    opacity: 0;
+  }
+}
+.portones-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  pointer-events: none;
+  animation: veil-out 1.8s ease-in forwards;
+}
+@keyframes veil-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ----- cortijo.exe ------------------------------------------------------- */
+
+.p-game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: #f6f1e4;
+  background: #05061c;
+}
+.p-game__hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 10px;
+  font:
+    bold 15px/1.5 Consolas,
+    'Lucida Console',
+    monospace;
+  background: var(--tizon);
+}
+.p-game__hud .is-short {
+  color: #ff9d86;
+}
+.p-game__hud button {
+  margin-left: auto;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid #837b6c;
+  background: none;
+  font: inherit;
+}
+.p-game__hud button[aria-pressed='false'] {
+  text-decoration: line-through;
+}
+.p-game__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.portones .p-game__stage:focus-visible {
+  outline: none;
+}
+.p-game__stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 192 / 150;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.p-game__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px clamp(16px, 8%, 56px);
+  overflow: auto;
+  text-align: center;
+  background: rgb(5 6 28 / 0.86);
+}
+.p-game__card h3 {
+  margin: 0;
+  color: #f3cd63;
+  font: 400 clamp(20px, 4vw, 28px) / 1.2 var(--font-accent);
+  letter-spacing: normal;
+}
+.p-game__card .p-btn {
+  color: var(--tizon);
+}
+.p-game__card--won {
+  justify-content: flex-end;
+  padding-bottom: 24px;
+  background: linear-gradient(transparent, rgb(5 6 28 / 0.94) 45%);
+  animation: thanks-in 0.8s ease-out 1.4s both;
+}
+.portones .p-game__shout {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  color: #f3cd63;
+  text-align: center;
+  text-shadow: 2px 2px #05061c;
+  font: 400 clamp(18px, 4vw, 26px) / 1.2 var(--font-accent);
+}
+/* Touch pad: only where there is no mouse. */
+.p-game__pad {
+  display: none;
+}
+@media (pointer: coarse) {
+  .portones .p-mouse-only {
+    display: none;
+  }
+  .p-game__pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 8px;
+    padding: 10px;
+    background: var(--cal);
+  }
+  .p-game__pad button {
+    min-height: 72px;
+    border: 0;
+    color: var(--tizon);
+    background: var(--cal);
+    box-shadow: var(--out);
+    font-size: 20px;
+    font-weight: bold;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .p-game__pad button:active {
+    box-shadow: var(--in);
+    background: var(--cal-hi);
+  }
+}
+
+/* A phone on its side: the buttons float over the game, one thumb each. */
+@media (pointer: coarse) and (max-height: 480px) {
+  .p-game {
+    position: relative;
+  }
+  .p-game__pad {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    padding: 10px 12px;
+    background: none;
+    pointer-events: none;
+  }
+  .p-game__pad button {
+    min-width: 76px;
+    min-height: 64px;
+    opacity: 0.82;
+    pointer-events: auto;
+  }
+  .p-game__pad .p-game__jump {
+    min-width: 116px;
+    margin-left: auto;
+  }
+  .p-game__card {
+    justify-content: flex-start;
+    gap: 8px;
+    padding-block: 10px;
+  }
+}
+
+/* ----- Phones: one window at a time, upright or on its side */
+
+@media (max-width: 640px), (max-height: 480px) {
+  .p-win:not(.p-win--small) {
+    inset: 0;
+    width: 100%;
+    max-height: none;
+  }
+  .p-win.p-win--small {
+    left: 8px;
+    top: 50%;
+    width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
+    translate: 0 -50%;
+  }
+  .p-win__btn {
+    width: 34px;
+    height: 32px;
+  }
+  .p-win__btn--max,
+  .p-clock span {
+    display: none;
+  }
+  .p-icon {
+    width: 92px;
+  }
+  .p-btn {
+    min-height: 40px;
+  }
+  .p-bar__wins li {
+    flex: 0 0 44px;
+  }
+  .p-bar__wins button {
+    justify-content: center;
+  }
+  .p-bar__wins button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .p-tasks label {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+  .p-tasks span:last-child {
+    display: none;
+  }
+}
+
+/* ----- The coupon (screen and paper) ------------------------------------- */
+
+.coupon {
+  position: relative;
+  margin: 26px 14px 14px;
+  padding: 22px 22px 14px;
+  border: 2px dashed #000;
+  color: #000;
+  background: #fff;
+  font:
+    16px/1.35 'Times New Roman',
+    Times,
+    serif;
+}
+.p-popup .coupon {
+  margin: 28px 22px 24px;
+  outline: 22px solid #fff;
+}
+.coupon__stamp span {
+  display: block;
+}
+.coupon p,
+.coupon ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coupon__scissors,
+.coupon__cut {
+  position: absolute;
+  background: #fff;
+}
+.coupon__scissors {
+  top: -17px;
+  left: 26px;
+  padding: 0 5px;
+  font-size: 24px;
+  line-height: 32px;
+}
+.coupon__cut {
+  top: -10px;
+  right: 26px;
+  padding: 0 7px;
+  font:
+    12px/18px Arial,
+    Helvetica,
+    sans-serif;
+}
+.coupon__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+.coupon .coupon__title {
+  font:
+    bold 26px/1.05 Arial,
+    Helvetica,
+    sans-serif;
+}
+.coupon .coupon__sub {
+  margin-top: 6px;
+  font-style: italic;
+}
+.coupon .coupon__stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 106px;
+  padding: 6px;
+  border: 1.5px solid #000;
+  font:
+    12px/1.3 Arial,
+    Helvetica,
+    sans-serif;
+  text-align: center;
+}
+.coupon .coupon__yes {
+  margin: 14px 0 6px;
+  font-size: 18px;
+  font-weight: bold;
+}
+.coupon__claims li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 2px 0;
+}
+.coupon__claims li > span:last-child {
+  white-space: nowrap;
+}
+.coupon__dots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1.5px dotted #000;
+  translate: 0 -4px;
+}
+.coupon__box {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #000;
+  translate: 0 1px;
+}
+.coupon .coupon__field {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 11px;
+}
+.coupon__field span {
+  flex: 1;
+  height: 18px;
+  border-bottom: 1px solid #000;
+}
+.coupon .coupon__parts {
+  margin-top: 13px;
+}
+.coupon__parts > span {
+  margin-right: 13px;
+  white-space: nowrap;
+}
+.coupon__foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+.coupon .coupon__address {
+  padding: 9px 11px;
+  border: 1.5px solid #000;
+}
+.coupon .coupon__sign {
+  align-self: end;
+  padding-top: 4px;
+  border-top: 1px solid #000;
+  font-size: 14px;
+  text-align: center;
+}
+.coupon .coupon__small {
+  margin-top: 13px;
+  font:
+    11px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+}
+.coupon__end {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+.coupon__end svg {
+  display: block;
+  width: 190px;
+  height: 34px;
+}
+.coupon .coupon__number {
+  font:
+    12px/1.4 'Courier New',
+    Courier,
+    monospace;
+}
+.coupon .coupon__credit {
+  font:
+    12px/1.35 Arial,
+    Helvetica,
+    sans-serif;
+  text-align: right;
+}
+@media screen and (max-width: 640px) {
+  .coupon {
+    padding: 22px 12px 12px;
+  }
+  .coupon .coupon__title {
+    font-size: 19px;
+  }
+  .coupon__foot {
+    grid-template-columns: 1fr;
+  }
+  .coupon .coupon__sign {
+    margin-top: 30px;
+  }
+  .coupon__end {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.coupon-paper {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body:has(> .coupon-paper) {
+    /* No leftover height, or a blank second page comes out of the printer. */
+    min-height: 0;
+    background: none;
+  }
+  body:has(> .coupon-paper) > :not(.coupon-paper) {
+    display: none !important;
+  }
+  .coupon-paper {
+    display: block;
+  }
+  .coupon-paper .coupon {
+    margin: 18px 0 0;
+    break-inside: avoid;
+  }
+}

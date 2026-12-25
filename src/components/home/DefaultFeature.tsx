@@ -12,13 +12,14 @@ export interface FeatureProps {
 
 /**
  * The default home presentation — the original two-column promo: cover, eyebrow,
- * title, tagline, the album player (when the release has a Spotify id) and a link
- * to the full discography. Lifted out of the Home route so a release can opt into
- * a bespoke home instead (see `featurePresentationFor`); releases with no custom
- * presentation fall back here. Today the featured single uses this one.
+ * title, tagline (if the release has one), the album player (when it has a
+ * Spotify id) and a link to the full discography. Lifted out of the Home route
+ * so a release can opt into a bespoke home instead (see <HomeFeature>); releases
+ * with no custom presentation fall back here.
  */
 export default function DefaultFeature({ release, locale }: FeatureProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const taglineKey = `releases.featured.taglines.${release.slug}`
 
   return (
     <section className="feature">
@@ -36,9 +37,13 @@ export default function DefaultFeature({ release, locale }: FeatureProps) {
       </Link>
 
       <div className="feature__body">
-        <p className="eyebrow eyebrow--lg">{t('releases.featured.eyebrow')}</p>
+        <p className="eyebrow eyebrow--lg">
+          {t(`releases.featured.eyebrow.${release.kind}`)}
+        </p>
         <h1 className="feature__title">{release.title}</h1>
-        <p className="feature__tagline">{t('releases.featured.tagline')}</p>
+        {i18n.exists(taglineKey) && (
+          <p className="feature__tagline">{t(taglineKey)}</p>
+        )}
         {release.spotifyAlbumId && (
           <SpotifyEmbed
             type="album"

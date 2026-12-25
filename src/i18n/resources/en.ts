@@ -4,6 +4,7 @@ export default {
     releases: 'Releases',
     bio: 'Biography',
     garden: 'Garden',
+    portones: 'Cortijo',
     label: 'Main',
   },
   garden: {
@@ -46,7 +47,7 @@ export default {
   releases: {
     eyebrow: 'Discography',
     heading: 'Releases',
-    intro: 'Singles and new music.',
+    intro: 'Singles, EPs and albums.',
     lyrics: 'Lyrics',
     tracklist: 'Track list',
     instrumental: 'Instrumental',
@@ -64,10 +65,15 @@ export default {
     playerTitle: 'Spotify player: {{title}}',
     listenAll: 'Listen on all platforms',
     presaveAll: 'Pre-save on all platforms',
+    toy: 'Boot up the cortijo’s computer (in Spanish)',
     kind: { single: 'Single', ep: 'EP', album: 'Album' },
     featured: {
-      eyebrow: 'New single',
-      tagline: 'Where the end of the world blooms, in a single track.',
+      eyebrow: { single: 'New single', ep: 'New EP', album: 'New album' },
+      // Optional home tagline, keyed by release slug.
+      taglines: {
+        'lirios-del-apocalipsis':
+          'Where the end of the world blooms, in a single track.',
+      },
     },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
@@ -91,7 +97,7 @@ export default {
     releases: {
       title: 'Releases — Antonio Procesos Heredia',
       description:
-        'All releases by Antonio Procesos Heredia: singles and new music.',
+        'All releases by Antonio Procesos Heredia: singles, EPs and albums.',
     },
     bio: {
       title: 'Biography — Antonio Procesos Heredia',

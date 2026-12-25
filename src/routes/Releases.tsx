@@ -6,6 +6,7 @@ import TiltCover from '../components/TiltCover'
 import { DEFAULT_LOCALE, isLocale, type LocaleCode } from '../i18n/locales'
 import {
   formatReleaseDate,
+  isUpcoming,
   releasesByDateDesc,
   trackNumber,
   type Release,
@@ -26,6 +27,7 @@ function ReleaseTile({
   locale: LocaleCode
 }) {
   const { t } = useTranslation()
+  const upcoming = isUpcoming(release)
   const num = String(trackNumber(release.slug)).padStart(2, '0')
   const to = `/${locale}/releases/${release.slug}`
   const morphing = useViewTransitionState(to)
@@ -34,7 +36,7 @@ function ReleaseTile({
     : undefined
 
   return (
-    <li className="tile tile--out">
+    <li className={`tile ${upcoming ? 'tile--soon' : 'tile--out'}`}>
       <Link
         to={to}
         className="tile__link"
@@ -45,6 +47,7 @@ function ReleaseTile({
           className="tile__art"
           src={release.cover}
           alt={t('releases.coverAlt', { title: release.title })}
+          dim={upcoming}
           viewTransitionName={morphing ? 'release-cover' : undefined}
         >
           <span className="tile__num" aria-hidden="true" style={numStyle}>
@@ -56,7 +59,13 @@ function ReleaseTile({
         <span className="tile__meta">
           <span className="tile__title">{release.title}</span>
           <span className="tile__date">
-            {formatReleaseDate(release.date, locale)}
+            {upcoming ? (
+              <span className="badge badge--upcoming">
+                {t('releases.upcoming')}
+              </span>
+            ) : (
+              release.date && formatReleaseDate(release.date, locale)
+            )}
           </span>
         </span>
       </Link>

@@ -10,6 +10,7 @@ import {
   releaseJsonLd,
   trackNumber,
   trackCount,
+  isUpcoming,
   type Release,
 } from './releases'
 
@@ -19,7 +20,9 @@ describe('releases data', () => {
     for (const r of RELEASES) {
       expect(r.slug).toMatch(/^[a-z0-9-]+$/)
       expect(r.title.length).toBeGreaterThan(0)
-      expect(r.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(r.date === null || /^\d{4}-\d{2}-\d{2}$/.test(r.date)).toBe(true)
+      // Only an upcoming release may lack a date.
+      if (!isUpcoming(r)) expect(r.date).not.toBeNull()
       expect(r.cover).toMatch(/^\/covers\/.+\.(jpg|png|webp)$/)
       expect(
         r.spotifyAlbumId === null || /^[A-Za-z0-9]+$/.test(r.spotifyAlbumId),
@@ -59,9 +62,19 @@ describe('releases data', () => {
 
   it('releasesByDateDesc sorts newest-first without mutating RELEASES', () => {
     const before = [...RELEASES]
-    const dates = releasesByDateDesc().map((r) => r.date)
+    const dates = releasesByDateDesc().flatMap((r) => r.date ?? [])
     expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)))
     expect(RELEASES).toEqual(before)
+  })
+
+  it('puts the newest release (or an undated one) first', () => {
+    expect(releasesByDateDesc()[0].slug).toBe('glutamato-el-mono-sodico')
+  })
+
+  it('treats a release as upcoming until it has a Spotify album id', () => {
+    const album = getReleaseBySlug('glutamato-el-mono-sodico')!
+    expect(isUpcoming({ ...album, spotifyAlbumId: null })).toBe(true)
+    expect(isUpcoming({ ...album, spotifyAlbumId: 'abc123' })).toBe(false)
   })
 
   it('builds Spotify album URLs from an id', () => {
@@ -125,6 +138,7 @@ describe('releases data', () => {
     expect(trackNumber('permiteme-intentarlo')).toBe(1) // 2026-05-07
     expect(trackNumber('lirios-del-apocalipsis')).toBe(2) // 2026-05-29
     expect(trackNumber('el-increible-viaje-de-paquita')).toBe(3) // 2026-06-05
+    expect(trackNumber('glutamato-el-mono-sodico')).toBe(4) // newest
   })
 
   it('carries lyrics for the released singles', () => {
@@ -170,6 +184,30 @@ describe('releases data', () => {
     expect(paquita.tracks![3].video).toBe('TqU2PzJXtEc') // Ishtar
   })
 
+  it('models Glutamato as an 11-track album with two instrumentals', () => {
+    const album = getReleaseBySlug('glutamato-el-mono-sodico')!
+    expect(album.kind).toBe('album')
+    expect(album.title).toBe('Glutamato, el mono sódico')
+    expect(album.lyrics).toBeUndefined()
+    expect(album.tracks!.map((t) => t.title)).toEqual([
+      'Cuando subas al cortijo',
+      'Muriendo al fresco',
+      'Supernovas',
+      'Adaptador de cargado ortopédico-universal',
+      'Glutamato, el mono sódico',
+      'Entrevista con mi diálogo',
+      'Man dicho que...',
+      'No te rayes',
+      'Compases y contratiempos',
+      'Anathema Gitanae',
+      'Cuando bajes del cortijo',
+    ])
+    const instrumentals = album.tracks!.flatMap((t, i) =>
+      t.lyrics === undefined ? [i + 1] : [],
+    )
+    expect(instrumentals).toEqual([4, 10])
+  })
+
   it('trackCount is 1 for a single', () => {
     expect(trackCount(getReleaseBySlug('lirios-del-apocalipsis')!)).toBe(1)
   })
@@ -192,5 +230,14 @@ describe('releases data', () => {
     const data = releaseJsonLd(getReleaseBySlug('lirios-del-apocalipsis')!)
     expect(data.numTracks).toBeUndefined()
     expect(data.track).toBeUndefined()
+  })
+
+  it('omits datePublished from JSON-LD while a release has no date', () => {
+    const data = releaseJsonLd({
+      ...getReleaseBySlug('glutamato-el-mono-sodico')!,
+      date: null,
+    })
+    expect(data).not.toHaveProperty('datePublished')
+    expect(data.numTracks).toBe(11)
   })
 })

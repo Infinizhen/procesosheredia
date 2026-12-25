@@ -28,6 +28,16 @@ describe('ListenLink', () => {
     ).toBeInTheDocument()
   })
 
+  it('reads "pre-save" while the release is upcoming', async () => {
+    await i18n.changeLanguage('es')
+    render(<ListenLink href={SMART} presave />)
+    expect(
+      screen.getByRole('link', {
+        name: /Pre-guárdalo en todas las plataformas/i,
+      }),
+    ).toBeInTheDocument()
+  })
+
   it('folds the new-tab hint into the accessible name', async () => {
     await i18n.changeLanguage('es')
     render(<ListenLink href={SMART} />)

@@ -30,4 +30,27 @@ describe('HomeFeature', () => {
       screen.getByRole('heading', { level: 1, name: 'Una Canción' }),
     ).toBeInTheDocument()
   })
+
+  it('names the kind of release, without another release’s tagline', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HomeFeature release={{ ...release, kind: 'album' }} locale="es" />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('Nuevo álbum')).toBeInTheDocument()
+    expect(container.querySelector('.feature__tagline')).toBeNull()
+  })
+
+  it('keeps the tagline of a release that has one', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HomeFeature
+          release={{ ...release, slug: 'lirios-del-apocalipsis' }}
+          locale="es"
+        />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('Nuevo single')).toBeInTheDocument()
+    expect(container.querySelector('.feature__tagline')).not.toBeNull()
+  })
 })

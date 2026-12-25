@@ -8,6 +8,7 @@ for (const path of [
   '/es/releases',
   '/es/releases/lirios-del-apocalipsis',
   '/es/releases/el-increible-viaje-de-paquita',
+  '/es/releases/glutamato-el-mono-sodico',
   '/es/bio',
   '/es/garden',
   '/es/privacy',

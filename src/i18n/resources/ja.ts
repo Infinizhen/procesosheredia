@@ -4,6 +4,7 @@ export default {
     releases: 'リリース',
     bio: '略歴',
     garden: '庭',
+    portones: 'Cortijo',
     label: 'メイン',
   },
   garden: {
@@ -46,7 +47,7 @@ export default {
   releases: {
     eyebrow: 'ディスコグラフィー',
     heading: 'リリース',
-    intro: 'シングルと最新の楽曲。',
+    intro: 'シングル、EP、アルバム。',
     lyrics: '歌詞',
     tracklist: '収録曲',
     instrumental: 'インストゥルメンタル',
@@ -64,10 +65,18 @@ export default {
     playerTitle: 'Spotify プレーヤー：{{title}}',
     listenAll: '全プラットフォームで聴く',
     presaveAll: '全プラットフォームで予約保存',
+    toy: 'コルティホのパソコンを起動（スペイン語）',
     kind: { single: 'シングル', ep: 'EP', album: 'アルバム' },
     featured: {
-      eyebrow: 'ニューシングル',
-      tagline: '世界の終わりが、ひとつの楽曲に花ひらく。',
+      eyebrow: {
+        single: 'ニューシングル',
+        ep: 'ニューEP',
+        album: 'ニューアルバム',
+      },
+      // Optional home tagline, keyed by release slug.
+      taglines: {
+        'lirios-del-apocalipsis': '世界の終わりが、ひとつの楽曲に花ひらく。',
+      },
     },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
@@ -91,7 +100,7 @@ export default {
     releases: {
       title: 'リリース — Antonio Procesos Heredia',
       description:
-        'Antonio Procesos Heredia のすべてのリリース：シングルと最新の楽曲。',
+        'Antonio Procesos Heredia のすべてのリリース：シングル、EP、アルバム。',
     },
     bio: {
       title: '略歴 — Antonio Procesos Heredia',

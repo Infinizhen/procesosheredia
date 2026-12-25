@@ -158,8 +158,14 @@ main {
   align-items: center;
   gap: clamp(0.9rem, 2.5vw, 1.75rem);
 }
-/* On the narrowest phones, tighten the nav gap a touch so the 4 items fit one
-   row without crowding the tap targets (which keep their full height). */
+/* On phones the nav keeps to one row: the brand above it already goes home. */
+@media (max-width: 460px) {
+  .site-nav__link--home {
+    display: none;
+  }
+}
+/* On the narrowest ones, tighten the gap a touch without crowding the tap
+   targets (which keep their full height). */
 @media (max-width: 400px) {
   .site-nav {
     gap: 0.8rem;
@@ -175,6 +181,11 @@ main {
   text-decoration: none;
   padding: 4px 0;
   transition: color 0.18s ease;
+}
+@media (max-width: 400px) {
+  .site-nav__link {
+    letter-spacing: 0.02em;
+  }
 }
 .site-nav__link::after {
   content: '';
@@ -914,6 +925,7 @@ main {
 }
 .tracklist__num {
   flex: none;
+  min-width: 1.75em; /* Wallpoet digits vary in width: keep titles aligned. */
   font-family: var(--font-accent);
   font-size: 0.95rem;
   color: var(--accent);
@@ -924,14 +936,22 @@ main {
 .tracklist__tab:hover .tracklist__num {
   opacity: 1;
 }
+/* Title + instrumental tag: side by side, or stacked if the title is long. */
+.tracklist__label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.85rem;
+}
 .tracklist__name {
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   line-height: 1.25;
 }
 .tracklist__tag {
-  margin-left: auto;
-  align-self: center;
   font-family: var(--font-accent);
   font-size: 0.56rem;
   letter-spacing: 0.12em;
@@ -946,6 +966,7 @@ main {
 /* Right: the selected song's lyrics. */
 .tracklist__panel {
   min-width: 0;
+  scroll-margin-top: 7rem; /* clear the sticky header */
 }
 .tracklist__panel:focus-visible {
   outline: 2px solid var(--accent);
@@ -962,6 +983,7 @@ main {
 .tracklist__lyrics {
   margin: 0;
   white-space: pre-line;
+  overflow-wrap: anywhere; /* long shouts (¡¡¡AAAAA…!!!) on narrow phones */
   line-height: 1.85;
   color: var(--text);
   font-size: clamp(1rem, 1.5vw, 1.12rem);

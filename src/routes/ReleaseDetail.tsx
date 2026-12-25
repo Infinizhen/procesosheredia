@@ -12,6 +12,7 @@ import { ARTIST_NAME } from '../lib/seo'
 import {
   formatReleaseDate,
   getReleaseBySlug,
+  isUpcoming,
   releaseJsonLd,
   trackNumber,
 } from '../lib/releases'
@@ -39,6 +40,7 @@ export default function ReleaseDetail() {
   }
 
   const num = String(trackNumber(release.slug)).padStart(2, '0')
+  const upcoming = isUpcoming(release)
   const videoTrack = release.tracks?.find((tr) => tr.video)
 
   return (
@@ -91,9 +93,26 @@ export default function ReleaseDetail() {
             </p>
             <h1>{release.title}</h1>
 
-            <p className="release__date">
-              {t('releases.outNow')} · {formatReleaseDate(release.date, locale)}
-            </p>
+            {upcoming ? (
+              <p className="release__date release__date--soon">
+                <span className="badge badge--upcoming">
+                  {t('releases.upcoming')}
+                </span>
+                {release.date && (
+                  <span className="release__available">
+                    {t('releases.available', {
+                      date: formatReleaseDate(release.date, locale),
+                    })}
+                  </span>
+                )}
+              </p>
+            ) : (
+              <p className="release__date">
+                {t('releases.outNow')}
+                {release.date &&
+                  ` · ${formatReleaseDate(release.date, locale)}`}
+              </p>
+            )}
 
             {release.spotifyAlbumId && (
               <SpotifyEmbed
@@ -110,7 +129,15 @@ export default function ReleaseDetail() {
               />
             )}
 
-            {release.smartLink && <ListenLink href={release.smartLink} />}
+            {release.smartLink && (
+              <ListenLink href={release.smartLink} presave={upcoming} />
+            )}
+
+            {release.toy && (
+              <Link className="platforms-link" to={`/${locale}${release.toy}`}>
+                {t('releases.toy')}
+              </Link>
+            )}
           </div>
         </section>
 

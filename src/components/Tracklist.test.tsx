@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Tracklist from './Tracklist'
@@ -54,6 +54,51 @@ describe('Tracklist', () => {
     await user.click(reyertas)
     const panel = screen.getByRole('tabpanel', { name: /Reyertas/ })
     expect(within(panel).getByText(/instrumental/i)).toBeInTheDocument()
+  })
+
+  describe('bringing the lyrics into view on selection', () => {
+    const scrollIntoView = vi.fn()
+    beforeAll(() => {
+      Element.prototype.scrollIntoView = scrollIntoView
+    })
+    afterEach(() => {
+      vi.restoreAllMocks()
+      scrollIntoView.mockClear()
+    })
+
+    const placePanelAt = (top: number) =>
+      vi
+        .spyOn(screen.getByRole('tabpanel'), 'getBoundingClientRect')
+        .mockReturnValue({ top } as DOMRect)
+
+    it('scrolls to the lyrics when they start below the fold (long list on a phone)', async () => {
+      const user = userEvent.setup()
+      render(<Tracklist tracks={TRACKS} />)
+      placePanelAt(window.innerHeight + 200)
+      await user.click(screen.getByRole('tab', { name: /Ishtar/ }))
+      expect(scrollIntoView).toHaveBeenCalledTimes(1)
+      expect(scrollIntoView.mock.contexts[0]).toBe(
+        screen.getByRole('tabpanel', { name: /Ishtar/ }),
+      )
+    })
+
+    it('does so even for the track that was already selected', async () => {
+      const user = userEvent.setup()
+      render(<Tracklist tracks={TRACKS} />)
+      placePanelAt(window.innerHeight + 200)
+      await user.click(screen.getByRole('tab', { name: /Conciliación/ }))
+      expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    })
+
+    it('stays put when the lyrics are already in view, or on arrow keys', async () => {
+      const user = userEvent.setup()
+      render(<Tracklist tracks={TRACKS} />)
+      const rect = placePanelAt(100)
+      await user.click(screen.getByRole('tab', { name: /Ishtar/ }))
+      rect.mockReturnValue({ top: window.innerHeight + 200 } as DOMRect)
+      await user.keyboard('{ArrowUp}')
+      expect(scrollIntoView).not.toHaveBeenCalled()
+    })
   })
 
   it('moves selection with the arrow keys (roving tabindex)', async () => {

@@ -32,6 +32,25 @@ test('nav goes from home to the releases index and into a release', async ({
   ).toBeVisible()
 })
 
+test('on a phone, picking a song of the album brings its lyrics into view', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/es/releases/glutamato-el-mono-sodico')
+  await expect(page.getByRole('tab')).toHaveCount(11)
+
+  await page.getByRole('tab', { name: /Supernovas/ }).click()
+  await expect(
+    page.getByText('Me descubro en un viaje a las estrellas'),
+  ).toBeInViewport()
+
+  // Nothing (long title, long shouts in the lyrics) overflows sideways.
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+})
+
 test('the bio page shows the artist hero placeholder', async ({ page }) => {
   await page.goto('/es/bio')
   await expect(

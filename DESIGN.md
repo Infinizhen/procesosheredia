@@ -92,7 +92,8 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
 - **`Tracklist`** (EP/album) — a "track select": a numbered vertical list of songs beside the
   selected song's lyrics. It's an ARIA **tablist** (roving tabindex, arrow/Home/End keys), so
   it's fully keyboard-operable; tracks with no lyrics are tagged **instrumental** and show a
-  short note instead. Stacks list-over-lyrics on mobile.
+  short note instead. Stacks list-over-lyrics on mobile, where picking a song scrolls to its
+  lyrics (an album's list alone fills the screen).
 - **`TiltCover`** — a cover image with a decorative pointer-following **3D tilt** (real
   `perspective` + `rotateX/Y`) and a cursor-tracking glare. Pure progressive enhancement: it
   engages only for a fine, hovering pointer (mouse, not touch) with motion allowed, and is a
@@ -112,6 +113,12 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
   exits). "Clear" leaves the garden **dormant** until you plant, so it reads as a real clear (no
   spontaneous auto-revive). It's the one place that uses canvas; everything else stays DOM-light,
   and it's `noindex`. See `useGarden` + `src/lib/garden.ts` (pure, unit-tested automaton).
+- **Portones 4095 (`/portones`)** — a fake OS with its **own visual system**, scoped to `.portones`:
+  a nineties desktop grammar (hard bevels, title bars, task bar) painted like a cortijo — whitewash
+  windows, **almagra** (red ochre) title bars, an **albero** (ochre) skirting board as the task bar,
+  a cobalt night outside. Never Microsoft's logo, icons, colours or sounds. Every drawing is made in
+  code (`pixels.ts`, `scripts/portones-wallpaper.mjs`). Mouse opens with a **double click**; touch,
+  keyboard and assistive tech with one. On phones each window fills the screen.
 
 ## Motion
 

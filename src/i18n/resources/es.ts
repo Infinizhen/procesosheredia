@@ -4,6 +4,7 @@ export default {
     releases: 'Lanzamientos',
     bio: 'Biografía',
     garden: 'Jardín',
+    portones: 'Cortijo',
     label: 'Principal',
   },
   garden: {
@@ -45,7 +46,7 @@ export default {
   releases: {
     eyebrow: 'Discografía',
     heading: 'Lanzamientos',
-    intro: 'Singles y novedades.',
+    intro: 'Singles, EP y álbumes.',
     lyrics: 'Letra',
     tracklist: 'Lista de canciones',
     instrumental: 'Instrumental',
@@ -63,10 +64,19 @@ export default {
     playerTitle: 'Reproductor de Spotify: {{title}}',
     listenAll: 'Escuchar en todas las plataformas',
     presaveAll: 'Pre-guárdalo en todas las plataformas',
+    toy: 'Encender el ordenador del cortijo',
     kind: { single: 'Single', ep: 'EP', album: 'Álbum' },
     featured: {
-      eyebrow: 'Nuevo single',
-      tagline: 'Donde el fin del mundo florece en un solo tema.',
+      eyebrow: {
+        single: 'Nuevo single',
+        ep: 'Nuevo EP',
+        album: 'Nuevo álbum',
+      },
+      // Optional home tagline, keyed by release slug.
+      taglines: {
+        'lirios-del-apocalipsis':
+          'Donde el fin del mundo florece en un solo tema.',
+      },
     },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
@@ -90,7 +100,7 @@ export default {
     releases: {
       title: 'Lanzamientos — Antonio Procesos Heredia',
       description:
-        'Todos los lanzamientos de Antonio Procesos Heredia: singles y novedades.',
+        'Todos los lanzamientos de Antonio Procesos Heredia: singles, EP y álbumes.',
     },
     bio: {
       title: 'Biografía — Antonio Procesos Heredia',

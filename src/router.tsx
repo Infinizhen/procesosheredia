@@ -16,6 +16,14 @@ import NotFound from './routes/NotFound'
 export const routes = createRoutesFromElements(
   <>
     <Route path="/" element={<RootRedirect />} />
+    {/* Full screen, so it sits outside LangLayout; its code loads on demand. */}
+    <Route
+      path="/:lang/portones"
+      hydrateFallbackElement={<></>}
+      lazy={async () => ({
+        Component: (await import('./portones/Portones')).default,
+      })}
+    />
     <Route path="/:lang" element={<LangLayout />}>
       <Route index element={<Home />} />
       <Route path="releases" element={<Releases />} />
