@@ -324,9 +324,9 @@ cuando cambia la marea.`,
   {
     slug: 'glutamato-el-mono-sodico',
     title: 'Glutamato, el mono sódico',
-    // Upcoming: no date decided yet. On release day set `date`, `spotifyAlbumId`,
-    // `smartLink` and move `featured` here from the previous release.
-    date: null,
+    // Upcoming. On release day set `spotifyAlbumId`, `smartLink` and move
+    // `featured` here from the previous release.
+    date: '2027-01-15',
     spotifyAlbumId: null,
     cover: '/covers/glutamato-el-mono-sodico.jpg',
     kind: 'album',

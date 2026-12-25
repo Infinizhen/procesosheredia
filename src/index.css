@@ -704,7 +704,10 @@ main {
   line-height: 1.2;
 }
 .tile__date {
+  display: grid;
   flex: none;
+  justify-items: end;
+  gap: 0.4em;
   font-size: 0.78rem;
   color: var(--text-dim);
   white-space: nowrap;

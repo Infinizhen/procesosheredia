@@ -59,12 +59,13 @@ function ReleaseTile({
         <span className="tile__meta">
           <span className="tile__title">{release.title}</span>
           <span className="tile__date">
-            {upcoming ? (
+            {upcoming && (
               <span className="badge badge--upcoming">
                 {t('releases.upcoming')}
               </span>
-            ) : (
-              release.date && formatReleaseDate(release.date, locale)
+            )}
+            {release.date && (
+              <span>{formatReleaseDate(release.date, locale)}</span>
             )}
           </span>
         </span>

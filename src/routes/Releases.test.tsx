@@ -52,6 +52,13 @@ describe('Releases index', () => {
     }
   })
 
+  it('tells when an upcoming release with a date is out', () => {
+    renderReleases()
+    const card = screen.getByText('Glutamato, el mono sódico').closest('li')!
+    expect(within(card).getByText('Próximamente')).toBeInTheDocument()
+    expect(within(card).getByText('15 de enero de 2027')).toBeInTheDocument()
+  })
+
   it('orders releases newest-first, upcoming ones leading', () => {
     renderReleases()
     const titles = screen
