@@ -33,7 +33,7 @@ interface SeoProps {
  * Open Graph/Twitter cards and JSON-LD — uses React 19 metadata hoisting.
  * Locale and path are derived from the active route.
  *
- * The share image is the single, language-neutral `og.png` (mirrored in
+ * The share image is the single, language-neutral `og-glutamato.jpg` (mirrored in
  * `index.html` for no-JS social scrapers, which can't read per-page React tags
  * without SSR). Per-page art instead rides along as `MusicAlbum` JSON-LD, which
  * JS-capable crawlers do read.

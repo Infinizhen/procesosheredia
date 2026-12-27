@@ -149,7 +149,7 @@ Goteando de sangre, les crece otro brote, los mece la brisa.`,
     smartLink: 'https://ditto.fm/el-increible-viaje-de-paquita',
     cover: '/covers/el-increible-viaje-de-paquita.jpg',
     kind: 'ep',
-    featured: true,
+    featured: false,
     tracks: [
       {
         title: 'Conciliación Familiar',
@@ -324,13 +324,13 @@ cuando cambia la marea.`,
   {
     slug: 'glutamato-el-mono-sodico',
     title: 'Glutamato, el mono sódico',
-    // Upcoming. On release day set `spotifyAlbumId`, `smartLink` and move
-    // `featured` here from the previous release.
+    // Upcoming. On release day set `spotifyAlbumId` and `smartLink`: its page
+    // and its home light up by themselves.
     date: '2027-01-15',
     spotifyAlbumId: null,
     cover: '/covers/glutamato-el-mono-sodico.jpg',
     kind: 'album',
-    featured: false,
+    featured: true,
     toy: '/portones',
     tracks: [
       {

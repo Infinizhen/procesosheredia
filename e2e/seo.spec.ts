@@ -70,9 +70,9 @@ test('canonical URL is per-locale', async ({ page }) => {
 })
 
 test('serves the og:image and favicon assets', async ({ request }) => {
-  const og = await request.get('/og.png')
+  const og = await request.get('/og-glutamato.jpg')
   expect(og.ok()).toBeTruthy()
-  expect(og.headers()['content-type']).toMatch(/^image\/png/)
+  expect(og.headers()['content-type']).toMatch(/^image\/jpeg/)
 
   const ico = await request.get('/favicon.ico')
   expect(ico.ok()).toBeTruthy()
@@ -120,7 +120,7 @@ test('advertises the 1200×630 og:image on home and inner pages', async ({
     await page.goto(path)
     await expect(
       page.locator('head meta[property="og:image"]').first(),
-    ).toHaveAttribute('content', 'https://procesosheredia.com/og.png')
+    ).toHaveAttribute('content', 'https://procesosheredia.com/og-glutamato.jpg')
   }
   await expect(
     page.locator('head meta[property="og:image:width"]').first(),

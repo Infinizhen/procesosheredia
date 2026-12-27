@@ -78,17 +78,17 @@ describe('Seo', () => {
       )
       expect(meta('meta[property="og:locale"]')).toBe('es_ES')
       expect(meta('meta[property="og:image"]')).toBe(
-        'https://procesosheredia.com/og.png',
+        'https://procesosheredia.com/og-glutamato.jpg',
       )
       expect(meta('meta[property="og:image:width"]')).toBe('1200')
       expect(meta('meta[property="og:image:height"]')).toBe('630')
       expect(meta('meta[property="og:image:alt"]')).toBe(
-        'Antonio Procesos Heredia',
+        'Antonio Procesos Heredia — Glutamato, el mono sódico',
       )
       expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image')
       expect(meta('meta[name="twitter:title"]')).toBe('My Title')
       expect(meta('meta[name="twitter:image"]')).toBe(
-        'https://procesosheredia.com/og.png',
+        'https://procesosheredia.com/og-glutamato.jpg',
       )
     })
   })

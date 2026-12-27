@@ -8,25 +8,27 @@ describe('i18n routing', () => {
     renderAt('/es')
     expect(
       await screen.findByRole('heading', {
-        name: 'El increíble viaje de Paquita',
+        name: 'Glutamato, el mono sódico',
       }),
     ).toBeInTheDocument()
     expect(
-      await screen.findByRole('button', { name: 'Escuchar en Spotify' }),
+      await screen.findByRole('link', {
+        name: 'Ver las canciones y las letras',
+      }),
     ).toBeInTheDocument()
   })
 
   it('renders the English home', async () => {
     renderAt('/en')
     expect(
-      await screen.findByRole('button', { name: 'Listen on Spotify' }),
+      await screen.findByRole('link', { name: 'See the songs and the lyrics' }),
     ).toBeInTheDocument()
   })
 
   it('renders the Japanese home', async () => {
     renderAt('/ja')
     expect(
-      await screen.findByRole('button', { name: 'Spotify で聴く' }),
+      await screen.findByRole('link', { name: '曲と歌詞を見る' }),
     ).toBeInTheDocument()
   })
 
@@ -85,7 +87,7 @@ describe('i18n routing', () => {
     renderAt('/')
     expect(
       await screen.findByRole('heading', {
-        name: 'El increíble viaje de Paquita',
+        name: 'Glutamato, el mono sódico',
       }),
     ).toBeInTheDocument()
   })
@@ -94,11 +96,13 @@ describe('i18n routing', () => {
     const user = userEvent.setup()
     renderAt('/es')
     expect(
-      await screen.findByRole('button', { name: 'Escuchar en Spotify' }),
+      await screen.findByRole('link', {
+        name: 'Ver las canciones y las letras',
+      }),
     ).toBeInTheDocument()
     await user.click(screen.getByRole('link', { name: 'English' }))
     expect(
-      await screen.findByRole('button', { name: 'Listen on Spotify' }),
+      await screen.findByRole('link', { name: 'See the songs and the lyrics' }),
     ).toBeInTheDocument()
   })
 })

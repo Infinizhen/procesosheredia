@@ -13,12 +13,13 @@ export const ARTIST_NAME = 'Antonio Procesos Heredia'
 
 /**
  * Open Graph / Twitter share image — self-hosted and language-neutral, sized to
- * the 1200×630 (1.91:1) social-card ratio. Served from `public/og.png`.
+ * the 1200×630 (1.91:1) social-card ratio. Shows the current album. Give each new image a new file
+ * name: WhatsApp, Facebook and X cache the old one by URL.
  */
-export const OG_IMAGE_URL = `${SITE_URL}/og.png`
+export const OG_IMAGE_URL = `${SITE_URL}/og-glutamato.jpg`
 export const OG_IMAGE_WIDTH = 1200
 export const OG_IMAGE_HEIGHT = 630
-export const OG_IMAGE_ALT = ARTIST_NAME
+export const OG_IMAGE_ALT = `${ARTIST_NAME} — Glutamato, el mono sódico`
 
 /** The artist's Spotify id, used for the profile link and the embedded player. */
 export const SPOTIFY_ARTIST_ID = '4f8EtuWyQnq2T8NyZeJ0vn'

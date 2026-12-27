@@ -79,6 +79,12 @@ export default {
           'Where the end of the world blooms, in a single track.',
       },
     },
+    glutamato: {
+      // Home copy for the album; the sack itself carries title and name.
+      tagline:
+        'Nobody dies at the cortijo any more, duende runs on a subscription and Manu has been sad for almost two thousand years. Come on up, it’s nice out in the cool.',
+      cta: 'See the songs and the lyrics',
+    },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
       tagline:

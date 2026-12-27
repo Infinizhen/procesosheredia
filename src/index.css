@@ -508,6 +508,219 @@ main {
   text-decoration: underline;
 }
 
+/* ----- Home: Glutamato — the cover on a stage ---------------------------- */
+
+/* Everything is measured in sacks: `--w` is the width of the cut-out artwork, and
+   the curtain hangs at the same scale and height as on the original cover, so the
+   sack always lands on its table. The curtain tile is mirrored: it repeats without
+   a seam to the edges of any window. */
+.feature-glutamato {
+  --w: clamp(420px, (100svh - 450px) / 0.809, 680px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.1rem, 3vh, 1.75rem);
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 639px) {
+  /* On a phone the stacks of notes step into the wings and the sack fills the stage. */
+  .feature-glutamato {
+    --w: min(132vw, 560px);
+
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 1.25rem;
+    overflow-x: clip;
+  }
+}
+/* The curtain is wider than the page frame (and the scrollbar): never scroll to it.
+   On both, or body hands its clip to the window and phones zoom out to fit. */
+html:has(.feature-glutamato),
+body:has(.feature-glutamato) {
+  overflow-x: clip;
+}
+.home:has(.feature-glutamato) {
+  padding-top: clamp(0.5rem, 2vh, 1.5rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+.feature-glutamato__stage {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1240 / 1003;
+}
+.feature-glutamato__curtain {
+  position: absolute;
+  top: calc(var(--w) * -0.1766);
+  left: calc(50% - 50vw - 12px);
+  width: calc(100vw + 24px);
+  height: calc(var(--w) * 1.081);
+  background: url('./components/home/glutamato/telon.webp')
+    calc(50% - var(--w) * 0.0045) 0 / calc(var(--w) * 1.063) auto repeat-x;
+  mask:
+    linear-gradient(transparent 4%, #000 24%, #000 78%, transparent) intersect,
+    radial-gradient(
+      closest-side,
+      #000 45%,
+      rgb(0 0 0 / 0.35) 100%,
+      rgb(0 0 0 / 0.35)
+    );
+  translate: calc(var(--dx) * 14px) 0;
+  transition: translate 0.35s ease-out;
+}
+.feature-glutamato__sack {
+  position: absolute;
+  inset: 0;
+  translate: calc(var(--dx) * -16px) calc(var(--dy) * -6px);
+  transition: translate 0.35s ease-out;
+}
+.feature-glutamato__sack img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.feature-glutamato__pour i {
+  position: absolute;
+  top: 24%;
+  width: calc(var(--w) * 0.006);
+  height: calc(var(--w) * 0.015);
+  background: #f3f1ff;
+  border-radius: 50%;
+  opacity: 0;
+}
+.feature-glutamato__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vh, 1.25rem);
+}
+/* A label off the same sack: whitewash and red paint. */
+.feature-glutamato__tag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.1em;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  line-height: 1.4;
+  color: #c40d00;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 6px;
+}
+.feature-glutamato__tagline {
+  margin: 0;
+  max-width: 54ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  line-height: 1.35;
+  color: var(--text-hi);
+  text-wrap: balance;
+}
+.feature-glutamato__tagline:lang(ja) {
+  word-break: auto-phrase;
+}
+.feature-glutamato__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.75rem;
+}
+/* The computer's own power button (see .toy__power). */
+.feature-glutamato__power {
+  padding: 14px 22px;
+  font-weight: 700;
+  color: #1c1412;
+  text-decoration: none;
+  background: #f3cd63;
+  border-radius: 4px;
+  box-shadow:
+    inset -2px -2px #a8781a,
+    inset 2px 2px #fff3c4,
+    0 0 0 2px #1c1412;
+  transition: background-color 0.18s ease;
+}
+.feature-glutamato__power:hover {
+  background: #ffe08a;
+}
+.feature-glutamato__power:active {
+  box-shadow:
+    inset 2px 2px #a8781a,
+    inset -2px -2px #fff3c4,
+    0 0 0 2px #1c1412;
+}
+.feature-glutamato__songs {
+  padding: 12px 4px;
+  font-weight: 600;
+  color: var(--text-hi);
+  text-decoration-color: #5b77f2;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.feature-glutamato__songs:hover {
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The sack drops onto the table and spills a little; it pours again on hover. */
+  .feature-glutamato__sack img {
+    transform-origin: 50% 97%;
+    animation: sack-drop 0.7s cubic-bezier(0.3, 0, 0.5, 1) both;
+  }
+  .feature-glutamato__pour i {
+    animation: grain-fall var(--fall) cubic-bezier(0.5, 0, 0.9, 0.7)
+      calc(0.45s + var(--delay)) 2 backwards;
+  }
+  .feature-glutamato__sack:hover .feature-glutamato__pour i {
+    animation: grain-fall-again var(--fall) cubic-bezier(0.5, 0, 0.9, 0.7)
+      var(--delay) infinite backwards;
+  }
+}
+@keyframes sack-drop {
+  from {
+    transform: translateY(-9%);
+  }
+  55% {
+    transform: none;
+  }
+  70% {
+    transform: scale(1.025, 0.965);
+  }
+  85% {
+    transform: scale(0.995, 1.008);
+  }
+}
+@keyframes grain-fall {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--w) * 0.5));
+  }
+}
+@keyframes grain-fall-again {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--w) * 0.5));
+  }
+}
+
 /* ----- Releases: "track-select" stage ----------------------------------- */
 
 /* `.page` (a narrow 60ch text column) comes later in the file and would

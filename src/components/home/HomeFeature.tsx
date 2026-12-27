@@ -1,4 +1,5 @@
 import DefaultFeature, { type FeatureProps } from './DefaultFeature'
+import GlutamatoFeature from './GlutamatoFeature'
 import PaquitaFeature from './PaquitaFeature'
 
 /**
@@ -9,6 +10,9 @@ import PaquitaFeature from './PaquitaFeature'
  * the tree (re-feature a release and its home comes back).
  */
 export default function HomeFeature({ release, locale }: FeatureProps) {
+  if (release.slug === 'glutamato-el-mono-sodico') {
+    return <GlutamatoFeature release={release} locale={locale} />
+  }
   if (release.slug === 'el-increible-viaje-de-paquita') {
     return <PaquitaFeature release={release} locale={locale} />
   }

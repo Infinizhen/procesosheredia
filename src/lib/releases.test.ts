@@ -49,8 +49,8 @@ describe('releases data', () => {
     expect(RELEASES.filter((r) => r.featured)).toHaveLength(1)
   })
 
-  it('getFeaturedRelease returns the featured EP (Paquita)', () => {
-    expect(getFeaturedRelease()?.slug).toBe('el-increible-viaje-de-paquita')
+  it('getFeaturedRelease returns the featured album (Glutamato)', () => {
+    expect(getFeaturedRelease()?.slug).toBe('glutamato-el-mono-sodico')
   })
 
   it('getReleaseBySlug finds a release or returns undefined', () => {

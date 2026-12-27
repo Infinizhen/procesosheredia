@@ -82,6 +82,12 @@ export default {
           'Donde el fin del mundo florece en un solo tema.',
       },
     },
+    glutamato: {
+      // Home copy for the album; the sack itself carries title and name.
+      tagline:
+        'En el cortijo ya no se muere nadie, el duende va por suscripción y Manu lleva casi dos mil años triste. Sube, que se está bien al fresco.',
+      cta: 'Ver las canciones y las letras',
+    },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
       tagline:

@@ -82,6 +82,12 @@ export default {
         'lirios-del-apocalipsis': '世界の終わりが、ひとつの楽曲に花ひらく。',
       },
     },
+    glutamato: {
+      // Home copy for the album; the sack itself carries title and name.
+      tagline:
+        'コルティホではもう誰も死なない。ドゥエンデはサブスク制、Manu は二千年近くも悲しんだまま。さあ、夕涼みにおいで。',
+      cta: '曲と歌詞を見る',
+    },
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
       tagline:
