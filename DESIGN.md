@@ -80,6 +80,11 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
 - **Home feature** — the current featured release as a **two-column** block on desktop
   (cover ↔ eyebrow + title + tagline + album player), stacked + centered on mobile. Sized
   so the footer stays reachable without dead space or needless scroll.
+- **Glutamato home** (`GlutamatoFeature`) — the album cover taken apart and staged: a seamless
+  mirrored curtain tile across the whole window and the cut-out sack on its table, both sized in
+  `--w` so they line up as on the original art. It fades to charcoal under the header and the text.
+  Its accents come from the art (whitewash label, red paint, the ochre power button), never the
+  site's violet. The sack drops in once and spills a few grains, which pour again on hover.
 - **Releases "stage"** — a wide track-select **grid** of square cover **tiles**, numbered
   (`01`, `02`, …) like a level select. Tiles **tilt in 3D toward the pointer** (`TiltCover`,
   see Motion) and reveal a scrim + CTA on hover/focus. Upcoming releases render as a **"locked"
@@ -117,7 +122,8 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
   a nineties desktop grammar (hard bevels, title bars, task bar) painted like a cortijo — whitewash
   windows, **almagra** (red ochre) title bars, an **albero** (ochre) skirting board as the task bar,
   a cobalt night outside. Never Microsoft's logo, icons, colours or sounds. Every drawing is made in
-  code (`pixels.ts`, `scripts/portones-wallpaper.mjs`). Mouse opens with a **double click**; touch,
+  code (`pixels.ts`, `scripts/portones-wallpaper.mjs`); the only pictures are Manu's and Antonio's
+  photos and the creature's, shown at their real size, never enlarged. Mouse opens with a **double click**; touch,
   keyboard and assistive tech with one. On phones each window fills the screen.
 
 ## Motion
@@ -130,6 +136,9 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
 - **Generative garden** (`/garden`): a continuously-aged canvas automaton (see Components). Under
   reduced-motion it doesn't animate — it paints a single static generated frame and the loop never
   runs.
+- **Portones' night sky**: a few of the wallpaper's own stars flare now and then, each at its own
+  pace, and so does the light on the aerial. Barely noticeable, on purpose; it only ever adds light,
+  so with reduced motion the plain wallpaper is left. It stops when the clock does.
 - **`prefers-reduced-motion: reduce`** flattens all animation/transition to ~0ms — and the
   tilt's capability check also reads it, so the 3D effect is off entirely (not just slowed).
 

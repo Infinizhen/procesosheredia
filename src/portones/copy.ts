@@ -1,6 +1,13 @@
 import { createContext, useContext } from 'react'
 import type { LocaleCode } from '../i18n/locales'
 import type { Action, AlertId, FolderId, UserId } from './desk'
+import type {
+  AntonioPhotoId,
+  CastingPhotoId,
+  CreaturePhotoId,
+  ManuPhotoId,
+  PhotoId,
+} from './photos'
 import type { IconName, MemoryName } from './pixels'
 import { en } from './copy.en'
 import { es } from './copy.es'
@@ -24,7 +31,24 @@ export const FOLDER_PARENT: Record<FolderId, FolderId | null> = {
   proyectos: null,
   disco: 'proyectos',
   letras: 'disco',
+  criatura: 'proyectos',
   paquita: null,
+  fotos: null,
+  casting: 'fotos',
+}
+
+/** The folders with photos in them: roomier, and they say how they were made. */
+export const PHOTO_FOLDERS: FolderId[] = ['criatura', 'fotos', 'casting']
+
+/** Named by the camera: month, day, hour and minute. By name is by date. */
+export const CASTING_FILES: Record<CastingPhotoId, string> = {
+  tractor: 'DCIM_11020709.jpg',
+  azada: 'DCIM_11021012.jpg',
+  remate: 'DCIM_11021013.jpg',
+  cola: 'DCIM_11090832.jpg',
+  dorsal: 'DCIM_11090854.jpg',
+  jurado: 'DCIM_11091127.jpg',
+  actuacion: 'DCIM_11091219.jpg',
 }
 
 export const MEMORY_ORDER: MemoryName[] = [
@@ -60,6 +84,13 @@ export interface AlertText {
   buttons: string[]
 }
 
+export interface PhotoText {
+  /** File name. */
+  name: string
+  /** What it shows, for people who can't see it. */
+  alt: string
+}
+
 export interface Copy {
   /** "Aceptar": also what the tests press the most. */
   ok: string
@@ -72,6 +103,16 @@ export interface Copy {
   /** The screen between one user and the next. */
   switching: Record<UserId, string[]>
   memories: Record<MemoryName, string>
+  /** Manu named the files himself, as carelessly as anyone. Do not "fix" them. */
+  photos: Record<ManuPhotoId, PhotoText>
+  /** Antonio's, no more careful than Manu's. Do not "fix" them either. */
+  antonio: Record<AntonioPhotoId, PhotoText>
+  /** Only what each one shows. How the audition went is not to be told. */
+  casting: Record<CastingPhotoId, string>
+  /** Told in earnest: nothing around it winks. */
+  creature: Record<CreaturePhotoId, PhotoText>
+  /** Antonio's diary of the investigation. It names the photos. */
+  creatureNotes: string
   upgrades: Record<UpgradeId, { name: string; note: string }>
   /** Only offered once the adapter is plugged in. */
   death: { name: string; note: string }
@@ -81,6 +122,7 @@ export interface Copy {
   tasks: Record<TaskId, { name: string; cpu: string; time: string }>
   /** Window titles; icons with the same name use them too. */
   titles: {
+    notes: string
     photos: string
     memories: string
     popup: string
@@ -104,8 +146,11 @@ export interface Copy {
     close: (title: string) => string
     upTo: (folder: string) => string
     count: (n: number) => string
+    printNotice: string
     percent: (n: number) => string
     plan: string
+    /** Said plainly, out of character: these people don't exist. */
+    madeWithAi: string
     activate: string
     deactivate: string
     renew: string
@@ -185,6 +230,18 @@ export interface Copy {
   }
 }
 
+/** Name and description of a photo, whoever's folder it is in. */
+export function photoText(copy: Copy, id: PhotoId): PhotoText {
+  if (id in CASTING_FILES) {
+    const shot = id as CastingPhotoId
+    return { name: CASTING_FILES[shot], alt: copy.casting[shot] }
+  }
+  const { photos, creature, antonio } = copy
+  return { ...photos, ...creature, ...antonio }[
+    id as Exclude<PhotoId, CastingPhotoId>
+  ]
+}
+
 const openAlert = (alert: AlertId): Action => ({
   type: 'open',
   content: { app: 'alert', alert },
@@ -200,7 +257,6 @@ export const ALERTS: Record<
   { icon: IconName; actions?: (Action | null)[] }
 > = {
   welcome: { icon: 'tip' },
-  photosDenied: { icon: 'error' },
   noAdapter: { icon: 'warning', actions: [null, openAlert('shop')] },
   shop: { icon: 'upgrades' },
   duende: { icon: 'warning' },

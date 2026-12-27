@@ -68,6 +68,72 @@
   flex: none;
 }
 
+/* ----- Sky: light added over some of the wallpaper's stars --------------- */
+
+.p-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.p-sky i {
+  /* One pixel of the wallpaper, which covers the screen from 55% 100%. */
+  --px: max(100cqw / 384, 100cqh / 216);
+  --r: 1;
+  position: absolute;
+  left: calc(
+    (100cqw - 384 * var(--px)) * 0.55 + (var(--x) - var(--r)) * var(--px)
+  );
+  top: calc(100cqh - (216 - var(--y) + var(--r)) * var(--px));
+  width: calc((2 * var(--r) + 1) * var(--px));
+  aspect-ratio: 1;
+  opacity: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: twinkle 10s ease-in-out infinite;
+}
+.p-sky.is-stopped i {
+  animation-play-state: paused;
+}
+.p-sky .p-sky__faint {
+  background-image:
+    linear-gradient(#f6f1e4 0 0), linear-gradient(#5b77f2 0 0),
+    linear-gradient(#5b77f2 0 0);
+  background-size:
+    33.4% 33.4%,
+    100% 33.4%,
+    33.4% 100%;
+}
+.p-sky .p-sky__bright {
+  --r: 2;
+  background-image:
+    linear-gradient(#f6f1e4 0 0), linear-gradient(#b9c6ff 0 0),
+    linear-gradient(#b9c6ff 0 0), linear-gradient(#5b77f2 0 0),
+    linear-gradient(#5b77f2 0 0);
+  background-size:
+    20% 20%,
+    60% 20%,
+    20% 60%,
+    100% 20%,
+    20% 100%;
+}
+.p-sky .p-sky__aerial {
+  background-image: linear-gradient(#ff8a6b 0 0), linear-gradient(#8f1d14 0 0);
+  background-size:
+    33.4% 33.4%,
+    100% 33.4%;
+}
+@keyframes twinkle {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
 /* ----- Desktop ----------------------------------------------------------- */
 
 .p-desk.p-desk {
@@ -157,6 +223,21 @@
   inset: 0;
   width: 100%;
   max-height: none;
+}
+/* A picture at its real size: the window is the picture plus its frame, and
+   opens as low and as far right as it can without leaving the desktop. */
+.p-win.p-win--photo:where(:not(.is-maximized)) {
+  --frame-w: calc(var(--w) + 8px);
+  --frame-h: calc(var(--h) + 38px + var(--tools, 0px));
+  width: min(var(--frame-w), 100%);
+  max-height: 100%;
+}
+.p-win--photo:has(.p-tools) {
+  --tools: 44px;
+}
+.p-win--photo.is-fitted:where(:not(.is-maximized)) {
+  left: clamp(0px, 100% - var(--frame-w) - 8px, var(--x));
+  top: clamp(0px, 100% - var(--frame-h) - 8px, var(--y));
 }
 .p-win__bar {
   display: flex;
@@ -305,6 +386,13 @@
 .p-files--photos .p-icon {
   width: 100%;
 }
+/* Room for a name from the camera (DCIM_11020709.jpg) on one line. */
+.p-files--photos .p-icon {
+  padding-inline: 0;
+}
+.p-files--photos .p-icon__label {
+  padding-inline: 2px;
+}
 .p-files--memories svg,
 .p-files--photos img {
   box-shadow: 0 0 0 1px var(--tizon);
@@ -313,13 +401,33 @@
   display: block;
   width: 112px;
   height: 84px;
-  object-fit: cover;
+  object-fit: contain;
+  image-rendering: auto;
+  background: var(--tizon);
 }
-.p-photo {
+.p-files--photos svg {
+  display: block;
+  margin: 26px 0;
+}
+/* Real size, or smaller if it doesn't fit; never bigger. */
+.portones .p-photo {
+  flex: 1 1 auto;
+  min-height: 0;
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
+  object-fit: scale-down;
   image-rendering: auto;
+  background: var(--tizon);
+}
+/* At real size on a 2x or 3x screen each pixel is an exact square: keep the
+   dithering crisp. Smaller windows shrink the photo, and that needs smoothing. */
+@media (min-width: 820px) and (min-height: 730px) and (resolution: 2dppx),
+  (min-width: 820px) and (min-height: 730px) and (resolution: 3dppx) {
+  .portones .p-photo {
+    image-rendering: pixelated;
+  }
 }
 .portones .p-empty {
   flex: 1;
@@ -1296,7 +1404,7 @@
   }
 }
 
-.coupon-paper {
+.p-paper {
   display: none;
 }
 @media print {
@@ -1304,19 +1412,27 @@
     size: A4 portrait;
     margin: 14mm;
   }
-  body:has(> .coupon-paper) {
+  body:has(> .p-paper) {
     /* No leftover height, or a blank second page comes out of the printer. */
     min-height: 0;
     background: none;
   }
-  body:has(> .coupon-paper) > :not(.coupon-paper) {
+  body:has(> .p-paper) > :not(.p-paper) {
     display: none !important;
   }
-  .coupon-paper {
+  .p-paper {
     display: block;
   }
-  .coupon-paper .coupon {
+  .p-paper .coupon {
     margin: 18px 0 0;
+    break-inside: avoid;
+  }
+  /* As tall as the page allows, less a hair so rounding never adds a second. */
+  .p-paper img {
+    display: block;
+    height: 268mm;
+    width: auto;
+    margin: 0 auto;
     break-inside: avoid;
   }
 }

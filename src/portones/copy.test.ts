@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { LOCALE_CODES } from '../i18n/locales'
-import { ALERTS, COPY } from './copy'
+import { ALERTS, CASTING_FILES, COPY } from './copy'
 import type { AlertId } from './desk'
 
 const { es } = COPY
@@ -36,8 +36,36 @@ describe.each(LOCALE_CODES)('the words of Portones in %s', (lang) => {
     }
   })
 
+  it('names in the diary the photos that prove it', () => {
+    const { criatura1, criatura2, criatura3 } = copy.creature
+    for (const { name } of [criatura1, criatura2, criatura3]) {
+      const proof = name.replace('.jpg', '').toLowerCase()
+      expect(copy.creatureNotes.toLowerCase()).toContain(proof)
+    }
+  })
+
+  it("doesn't tell how the audition went", () => {
+    // Antonio's call: nobody knows, so nothing here may give it away.
+    const told = Object.values(copy.casting).join(' ')
+    expect(told).not.toMatch(
+      /\b(gan[aoó]|perdi|won|wins?|lost|loses)\b|trofeo|elegid|cogid|trophy|chosen|優勝|合格|落選|トロフィー/i,
+    )
+  })
+
   it('never gives two things on the same list the same name', () => {
-    const lists = [copy.memories, copy.folders, copy.titles, copy.dying]
+    const photos = Object.values(copy.photos).map(({ name }) => name)
+    const creature = Object.values(copy.creature).map(({ name }) => name)
+    const antonio = Object.values(copy.antonio).map(({ name }) => name)
+    const lists = [
+      copy.memories,
+      photos,
+      creature,
+      [copy.folders.casting, ...antonio],
+      CASTING_FILES,
+      copy.folders,
+      copy.titles,
+      copy.dying,
+    ]
     for (const list of lists) {
       const names = Object.values(list)
       expect(new Set(names).size).toBe(names.length)
@@ -50,11 +78,17 @@ it.each(['en', 'ja'] as const)('%s is not Spanish left behind', (lang) => {
   const same = texts(COPY[lang]).filter(
     ([path, text]) => original.get(path) === text,
   )
-  // Duende has no translation, and her song keeps its title.
+  // Duende has no translation, her song keeps its title and a doctor is a doctor.
   expect(new Set(same.map(([, text]) => text))).toEqual(
     new Set(
       lang === 'en'
-        ? ['Duende', 'Entrevista con mi diálogo', '']
+        ? [
+            'Duende',
+            'Entrevista con mi diálogo',
+            'doctor 1.jpg',
+            'doctor 2.jpg',
+            '',
+          ]
         : ['Entrevista con mi diálogo', ''],
     ),
   )

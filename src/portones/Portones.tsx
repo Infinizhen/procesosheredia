@@ -10,6 +10,7 @@ import {
 import { ARTIST_NAME } from '../lib/seo'
 import {
   type Content,
+  type FolderId,
   type Win,
   activeWindow,
   createDesk,
@@ -21,14 +22,17 @@ import {
   type Copy,
   CopyContext,
   OS_NAME,
+  PHOTO_FOLDERS,
   USERS,
+  photoText,
   useCopy,
 } from './copy'
 import { ICONS, type IconName } from './pixels'
-import { PHOTOS } from './photos'
+import { photoById } from './photos'
 import {
   Alert,
   Bin,
+  CreatureNotes,
   Diary,
   Dying,
   Folder,
@@ -47,6 +51,7 @@ import DeskIcon from './DeskIcon'
 import End from './End'
 import Game from './Game'
 import PixelArt from './PixelArt'
+import Sky from './Sky'
 import Window from './Window'
 import './portones.css'
 
@@ -54,26 +59,39 @@ interface Frame {
   title: string
   icon: IconName
   width: number
+  /** Pictures only: how tall they are, so the window can make room. */
+  height?: number
   small?: boolean
 }
 
+const FOLDER_ICONS: Partial<Record<FolderId, IconName>> = {
+  paquita: 'paquita',
+  fotos: 'photos',
+}
+
 /** Title, icon and size of the window each kind of content lives in. */
-function frame(content: Content, { alerts, folders, titles }: Copy): Frame {
+function frame(content: Content, copy: Copy): Frame {
+  const { alerts, folders, titles } = copy
   switch (content.app) {
     case 'folder':
       return {
         title: folders[content.folder],
-        icon: content.folder === 'paquita' ? 'paquita' : 'folder',
-        width: 460,
+        icon: FOLDER_ICONS[content.folder] ?? 'folder',
+        width: PHOTO_FOLDERS.includes(content.folder) ? 592 : 460,
       }
     case 'prompt':
       return { title: 'prompt.txt', icon: 'note', width: 440 }
+    case 'notes':
+      return { title: titles.notes, icon: 'note', width: 520 }
     case 'lyrics':
       return { title: trackFile(content.track), icon: 'note', width: 520 }
     case 'photos':
-      return { title: titles.photos, icon: 'photos', width: 560 }
-    case 'photo':
-      return { title: PHOTOS[content.photo].name, icon: 'photos', width: 640 }
+      return { title: titles.photos, icon: 'photos', width: 592 }
+    case 'photo': {
+      const { width, height } = photoById(content.photo)
+      const title = photoText(copy, content.photo).name
+      return { title, icon: 'photos', width, height }
+    }
     case 'memories':
       return { title: titles.memories, icon: 'memories', width: 480 }
     case 'popup':
@@ -190,9 +208,6 @@ function Desktop({ lang }: { lang: LocaleCode }) {
   }
 
   const projects = open({ app: 'folder', folder: 'proyectos' })
-  const photos = open(
-    PHOTOS.length ? { app: 'photos' } : { app: 'alert', alert: 'photosDenied' },
-  )
   const icons: { label: string; icon: IconName; onOpen: () => void }[] =
     desk.user === 'manu'
       ? [
@@ -201,10 +216,19 @@ function Desktop({ lang }: { lang: LocaleCode }) {
             icon: 'tasks',
             onOpen: open({ app: 'tasks' }),
           },
+          {
+            label: titles.photos,
+            icon: 'photos',
+            onOpen: open({ app: 'photos' }),
+          },
         ]
       : [
           { label: folders.proyectos, icon: 'folder', onOpen: projects },
-          { label: titles.photos, icon: 'photos', onOpen: photos },
+          {
+            label: titles.photos,
+            icon: 'photos',
+            onOpen: open({ app: 'folder', folder: 'fotos' }),
+          },
           {
             label: titles.memories,
             icon: 'memories',
@@ -238,12 +262,14 @@ function Desktop({ lang }: { lang: LocaleCode }) {
         return <Folder id={win.id} folder={c.folder} dispatch={dispatch} />
       case 'prompt':
         return <Prompt />
+      case 'notes':
+        return <CreatureNotes />
       case 'lyrics':
         return <Lyrics track={c.track} />
       case 'photos':
         return <Photos dispatch={dispatch} />
       case 'photo':
-        return <PhotoView photo={c.photo} />
+        return <PhotoView photo={c.photo} active={win.id === top?.id} />
       case 'memories':
         return <Memories dispatch={dispatch} />
       case 'popup':
@@ -309,6 +335,7 @@ function Desktop({ lang }: { lang: LocaleCode }) {
         ].join(' ')}
         inert={desk.arriving !== null || desk.ending}
       >
+        {desk.user === 'antonio' && <Sky stopped={desk.adapter} />}
         <main className="p-desk" ref={deskRef} tabIndex={-1}>
           <h1 className="visually-hidden">
             {OS_NAME}: {ui.heading(USERS[desk.user].name)}

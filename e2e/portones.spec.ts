@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { COPY } from '../src/portones/copy'
+import { CASTING_FILES, COPY } from '../src/portones/copy'
+import { SKY } from '../src/portones/stars'
 
 const button = (page: Page, name: string) =>
   page.getByRole('button', { name, exact: true })
@@ -33,10 +34,74 @@ for (const lang of ['es', 'en', 'ja'] as const) {
     expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1)
 
     await page.emulateMedia({ media: 'print' })
-    await expect(page.locator('.coupon-paper')).toBeVisible()
+    await expect(page.locator('.p-paper')).toBeVisible()
     await expect(page.locator('.portones')).toBeHidden()
   })
 }
+
+test('Portones: what twinkles is what the wallpaper has there, on any screen', async ({
+  page,
+}) => {
+  await page.goto('/es/portones')
+  await expect(page.locator('.p-sky i')).toHaveCount(SKY.length)
+
+  const colours = await page.evaluate(async (sky) => {
+    const { backgroundImage } = getComputedStyle(
+      document.querySelector('.portones')!,
+    )
+    const img = new Image()
+    img.src = backgroundImage.slice(5, -2) // url("…")
+    await img.decode()
+    const canvas = new OffscreenCanvas(img.width, img.height)
+    const ctx = canvas.getContext('2d')!
+    ctx.drawImage(img, 0, 0)
+    return sky.map(({ x, y }) =>
+      [...ctx.getImageData(x, y, 1, 1).data.slice(0, 3)].join(),
+    )
+  }, SKY)
+  expect(colours).toEqual(
+    SKY.map(({ kind }) => (kind === 'aerial' ? '207,59,40' : '246,241,228')),
+  )
+
+  // Same place as in the wallpaper: cover, at 55% 100%.
+  for (const [width, height] of [
+    [1536, 864],
+    [1920, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const px = Math.max(width / 384, height / 216)
+    const boxes = await page.locator('.p-sky i').evaluateAll((stars) =>
+      stars.map((star) => {
+        const { left, top, width, height } = star.getBoundingClientRect()
+        return [left + width / 2, top + height / 2]
+      }),
+    )
+    SKY.forEach(({ x, y }, i) => {
+      const left = (width - 384 * px) * 0.55 + (x + 0.5) * px
+      const top = height - (216 - y - 0.5) * px
+      expect(Math.abs(boxes[i][0] - left)).toBeLessThan(0.5)
+      expect(Math.abs(boxes[i][1] - top)).toBeLessThan(0.5)
+    })
+  }
+})
+
+test('Portones: the sky keeps still with reduced motion', async ({ page }) => {
+  const moving = () =>
+    page
+      .locator('.p-sky')
+      .evaluate(
+        (sky) =>
+          sky
+            .getAnimations({ subtree: true })
+            .filter((a) => a.playState === 'running').length,
+      )
+  await page.goto('/es/portones')
+  expect(await moving()).toBe(SKY.length)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(moving).toBe(0)
+  await expect(page.locator('.p-sky i').first()).toHaveCSS('opacity', '0')
+})
 
 test('Portones: windows drag and never scroll the desktop', async ({
   page,
@@ -76,6 +141,110 @@ test('Portones: no a11y violations in the start menu, the upgrades, the diary an
   await page.getByRole('button', { name: /^Manu/ }).click()
   await button(page, 'Administrador de tareas').dblclick()
   await expectAccessible(page)
+})
+
+/** Opens each photo of the folder on screen: whole, and pixel for pixel. */
+async function expectRealSize(
+  page: Page,
+  photos: Record<string, { name: string; alt: string }>,
+) {
+  const desk = (await page.locator('.p-desk').boundingBox())!
+  for (const { name, alt } of Object.values(photos)) {
+    const file = button(page, name)
+    await file.scrollIntoViewIfNeeded()
+    await file.dblclick()
+    const photo = page.getByRole('img', { name: alt })
+    await expect(photo).toHaveJSProperty('complete', true)
+    const size = await photo.evaluate((img: HTMLImageElement) => ({
+      shown: [img.clientWidth, img.clientHeight],
+      real: [img.naturalWidth, img.naturalHeight],
+    }))
+    expect(size.shown, name).toEqual(size.real)
+    const box = (await page.getByRole('dialog', { name }).boundingBox())!
+    expect(box.x + box.width, name).toBeLessThanOrEqual(desk.width)
+    expect(box.y + box.height, name).toBeLessThanOrEqual(desk.height)
+    await button(page, `Cerrar ${name}`).click()
+  }
+}
+
+test("Portones: Manu's photos show whole and at their real size", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await boot(page)
+  await button(page, 'Inicio').click()
+  await button(page, 'Cambiar usuario').click()
+  await page.getByRole('button', { name: /^Manu/ }).click()
+  await button(page, 'Fotos').dblclick()
+  await expectAccessible(page)
+  await expectRealSize(page, COPY.es.photos)
+})
+
+test("Portones: so do Antonio's, with Paquita's audition inside", async ({
+  page,
+}) => {
+  // The one of her in the queue is 800 px tall.
+  await page.setViewportSize({ width: 1280, height: 960 })
+  await boot(page)
+  await button(page, 'Fotos').dblclick()
+  await expectAccessible(page)
+  await expectRealSize(page, COPY.es.antonio)
+  await button(page, COPY.es.folders.casting).dblclick()
+  await expectAccessible(page)
+  const ids = Object.keys(CASTING_FILES) as (keyof typeof CASTING_FILES)[]
+  await expectRealSize(
+    page,
+    Object.fromEntries(
+      ids.map((id) => [
+        id,
+        { name: CASTING_FILES[id], alt: COPY.es.casting[id] },
+      ]),
+    ),
+  )
+})
+
+test("Portones: so do the creature's, next to the diary", async ({ page }) => {
+  // The wanted poster is 800 px tall.
+  await page.setViewportSize({ width: 1280, height: 960 })
+  await boot(page)
+  await button(page, 'Proyectos').dblclick()
+  await button(page, COPY.es.folders.criatura).dblclick()
+  await expectAccessible(page)
+  await expectRealSize(page, COPY.es.creature)
+  await button(page, COPY.es.titles.notes).dblclick()
+  await expect(page.getByText(/Hay foto\.$/)).toBeVisible()
+  await expectAccessible(page)
+})
+
+test('Portones: the wanted poster prints whole, on one page', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.print = () => document.body.setAttribute('data-printed', '')
+  })
+  const printable: string[] = []
+  page.on('request', (request) => {
+    if (request.url().includes('imprimir')) printable.push(request.url())
+  })
+  await boot(page)
+  await button(page, 'Proyectos').dblclick()
+  await button(page, COPY.es.folders.criatura).dblclick()
+  await button(page, COPY.es.creature.bando.name).dblclick()
+  await expectAccessible(page)
+  expect(printable).toEqual([])
+  await button(page, COPY.es.ui.printNotice).click()
+  await expect(page.locator('body[data-printed]')).toBeAttached()
+  expect(printable).toHaveLength(1)
+
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1')
+  expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1)
+
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.portones')).toBeHidden()
+  const paper = page.locator('.p-paper img')
+  await expect(paper).toBeVisible()
+  const { width, height } = (await paper.boundingBox())!
+  expect(width / height).toBeCloseTo(2144 / 3509, 2)
 })
 
 test('Portones: on a phone, one tap opens a full-screen window', async ({

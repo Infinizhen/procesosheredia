@@ -7,12 +7,20 @@
  * is a reboot.
  */
 
+import type { PhotoId } from './photos'
+
 export type UserId = 'antonio' | 'manu'
-export type FolderId = 'proyectos' | 'disco' | 'letras' | 'paquita'
+export type FolderId =
+  | 'proyectos'
+  | 'disco'
+  | 'letras'
+  | 'criatura'
+  | 'paquita'
+  | 'fotos'
+  | 'casting'
 
 export type AlertId =
   | 'welcome'
-  | 'photosDenied'
   | 'noAdapter'
   | 'shop'
   | 'duende'
@@ -42,9 +50,10 @@ export type AlertId =
 export type Content =
   | { app: 'folder'; folder: FolderId }
   | { app: 'prompt' }
+  | { app: 'notes' }
   | { app: 'lyrics'; track: number }
   | { app: 'photos' }
-  | { app: 'photo'; photo: number }
+  | { app: 'photo'; photo: PhotoId }
   | { app: 'memories' }
   | { app: 'popup'; again: boolean }
   | { app: 'upgrades' }

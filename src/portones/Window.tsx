@@ -16,6 +16,8 @@ interface WindowProps {
   title: string
   icon: IconName
   width: number
+  /** Of the picture inside: the window wraps it and tries to fit it whole. */
+  height?: number
   active: boolean
   /** Alerts and pop-ups: centred, and just a close button on the bar. */
   small?: boolean
@@ -29,6 +31,7 @@ export default function Window({
   title,
   icon,
   width,
+  height,
   active,
   small = false,
   dispatch,
@@ -83,6 +86,8 @@ export default function Window({
   if (small) classes.push('p-win--small')
   if (win.maximized) classes.push('is-maximized')
   if (small && !win.moved) classes.push('is-centred')
+  if (height) classes.push('p-win--photo')
+  if (height && !win.moved) classes.push('is-fitted')
 
   return (
     <section
@@ -97,6 +102,7 @@ export default function Window({
           '--x': `${win.x}px`,
           '--y': `${win.y}px`,
           '--w': `${width}px`,
+          '--h': height && `${height}px`,
           zIndex: win.z,
         } as CSSProperties
       }

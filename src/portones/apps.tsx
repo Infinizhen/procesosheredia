@@ -18,17 +18,27 @@ import {
 } from './desk'
 import {
   ALERTS,
+  type Copy,
   FOLDER_PARENT,
   MEMORY_ORDER,
+  PHOTO_FOLDERS,
   TASKS,
   type TaskId,
   UPGRADES,
   USERS,
   type UpgradeId,
+  photoText,
   useCopy,
 } from './copy'
 import { ICONS, type IconName, MEMORIES } from './pixels'
-import { PHOTOS } from './photos'
+import {
+  ANTONIO,
+  CASTING,
+  CREATURE,
+  PHOTOS,
+  type PhotoId,
+  photoById,
+} from './photos'
 import Coupon from './Coupon'
 import DeskIcon from './DeskIcon'
 import PixelArt from './PixelArt'
@@ -43,22 +53,41 @@ const openIt = (dispatch: Send, content: Content) => () =>
 interface Item {
   label: string
   icon: IconName
+  /** Pictures show themselves instead of the icon. */
+  src?: string
   onOpen: () => void
 }
 
 function Icons({ items }: { items: Item[] }) {
+  const photos = items.some((item) => item.src)
   return (
-    <ul className="p-files">
+    <ul className={`p-files ${photos ? 'p-files--photos' : ''}`}>
       {items.map((item) => (
         <li key={item.label}>
           <DeskIcon label={item.label} onOpen={item.onOpen}>
-            <PixelArt rows={ICONS[item.icon]} width={32} />
+            {item.src ? (
+              <img src={item.src} alt="" width={112} height={84} />
+            ) : (
+              <PixelArt rows={ICONS[item.icon]} width={32} />
+            )}
           </DeskIcon>
         </li>
       ))}
     </ul>
   )
 }
+
+const photoItems = (
+  list: readonly { id: PhotoId; src: string }[],
+  copy: Copy,
+  dispatch: Send,
+): Item[] =>
+  list.map(({ id, src }) => ({
+    label: photoText(copy, id).name,
+    icon: 'photos',
+    src,
+    onOpen: openIt(dispatch, { app: 'photo', photo: id }),
+  }))
 
 export function Folder({
   id,
@@ -69,12 +98,14 @@ export function Folder({
   folder: FolderId
   dispatch: Send
 }) {
-  const { folders, titles, ui } = useCopy()
+  const copy = useCopy()
+  const { folders, titles, ui } = copy
   const go = (to: FolderId) => () =>
     dispatch({ type: 'navigate', id, folder: to })
   const items: Record<FolderId, () => Item[]> = {
     proyectos: () => [
       { label: folders.disco, icon: 'folder', onOpen: go('disco') },
+      { label: folders.criatura, icon: 'folder', onOpen: go('criatura') },
     ],
     disco: () => [
       { label: folders.letras, icon: 'folder', onOpen: go('letras') },
@@ -90,6 +121,14 @@ export function Folder({
         icon: 'note',
         onOpen: openIt(dispatch, { app: 'lyrics', track: i }),
       })),
+    criatura: () => [
+      {
+        label: titles.notes,
+        icon: 'note',
+        onOpen: openIt(dispatch, { app: 'notes' }),
+      },
+      ...photoItems(CREATURE, copy, dispatch),
+    ],
     paquita: () => [
       {
         label: titles.diary,
@@ -97,6 +136,11 @@ export function Folder({
         onOpen: openIt(dispatch, { app: 'diary' }),
       },
     ],
+    fotos: () => [
+      { label: folders.casting, icon: 'folder', onOpen: go('casting') },
+      ...photoItems(ANTONIO, copy, dispatch),
+    ],
+    casting: () => photoItems(CASTING, copy, dispatch),
   }
   const list = items[folder]()
   const parent = FOLDER_PARENT[folder]
@@ -110,7 +154,10 @@ export function Folder({
         </div>
       )}
       <Icons items={list} />
-      <p className="p-status">{ui.count(list.length)}</p>
+      <p className="p-status">
+        {ui.count(list.length)}
+        {PHOTO_FOLDERS.includes(folder) && ui.madeWithAi}
+      </p>
     </>
   )
 }
@@ -139,6 +186,11 @@ export function Prompt() {
   return <Note label="prompt.txt">{useCopy().prompt}</Note>
 }
 
+export function CreatureNotes() {
+  const { creatureNotes, titles } = useCopy()
+  return <Note label={titles.notes}>{creatureNotes}</Note>
+}
+
 export function Lyrics({ track }: { track: number }) {
   const { instrumental } = useCopy()
   const lyrics = albumTracks()[track]?.lyrics
@@ -152,29 +204,87 @@ export function Lyrics({ track }: { track: number }) {
 /* ----- Fotos ------------------------------------------------------------- */
 
 export function Photos({ dispatch }: { dispatch: Send }) {
-  const { ui } = useCopy()
+  const copy = useCopy()
+  const { ui } = copy
   return (
     <>
-      <ul className="p-files p-files--photos">
-        {PHOTOS.map((photo, i) => (
-          <li key={photo.src}>
-            <DeskIcon
-              label={photo.name}
-              onOpen={openIt(dispatch, { app: 'photo', photo: i })}
-            >
-              <img src={photo.src} alt="" loading="lazy" />
-            </DeskIcon>
-          </li>
-        ))}
-      </ul>
-      <p className="p-status">{ui.count(PHOTOS.length)}</p>
+      <Icons items={photoItems(PHOTOS, copy, dispatch)} />
+      <p className="p-status">
+        {ui.count(PHOTOS.length)}
+        {ui.madeWithAi}
+      </p>
     </>
   )
 }
 
-export function PhotoView({ photo }: { photo: number }) {
-  const { src, alt } = PHOTOS[photo]
-  return <img className="p-photo" src={src} alt={alt} />
+export function PhotoView({
+  photo,
+  active,
+}: {
+  photo: PhotoId
+  active: boolean
+}) {
+  const file = photoById(photo)
+  return (
+    <>
+      {'print' in file && <PrintNotice src={file.print} active={active} />}
+      <img
+        className="p-photo"
+        src={file.src}
+        alt={photoText(useCopy(), photo).alt}
+        width={file.width}
+        height={file.height}
+      />
+    </>
+  )
+}
+
+/** Fetches the printable copy the first time it's asked for, then prints it. */
+function PrintNotice({ src, active }: { src: string; active: boolean }) {
+  const { ui } = useCopy()
+  const [copy, setCopy] = useState<'none' | 'loading' | 'ready'>('none')
+  return (
+    <div className="p-tools">
+      <button
+        type="button"
+        className="p-btn"
+        onClick={() => {
+          if (copy === 'ready') window.print()
+          else setCopy('loading')
+        }}
+      >
+        {ui.printNotice}
+      </button>
+      {active && copy !== 'none' && (
+        <Paper>
+          <img
+            src={src}
+            alt=""
+            onLoad={() => {
+              // Coming back to this window loads it again: don't print then.
+              if (copy !== 'loading') return
+              setCopy('ready')
+              window.print()
+            }}
+            onError={() => setCopy('none')}
+          />
+        </Paper>
+      )}
+    </div>
+  )
+}
+
+/**
+ * What goes to paper lives outside every window, so nothing clips it. One at a
+ * time: only the window in front prints.
+ */
+function Paper({ children }: { children: ReactNode }) {
+  return createPortal(
+    <div className="p-paper" aria-hidden="true">
+      {children}
+    </div>,
+    document.body,
+  )
 }
 
 /* ----- Recuerdos --------------------------------------------------------- */
@@ -235,15 +345,11 @@ export function Popup({
         </div>
       </div>
       <Coupon digits={digits} />
-      {/* The copy that goes to paper lives outside every window, so nothing
-          clips it. Only the front pop-up prints. */}
-      {active &&
-        createPortal(
-          <div className="coupon-paper" aria-hidden="true">
-            <Coupon digits={digits} />
-          </div>,
-          document.body,
-        )}
+      {active && (
+        <Paper>
+          <Coupon digits={digits} />
+        </Paper>
+      )}
     </div>
   )
 }

@@ -93,6 +93,22 @@ describe('the desktop', () => {
   })
 })
 
+describe('the sky', () => {
+  const sky = () => document.querySelector('.p-sky')
+
+  it('twinkles, for the eyes only', async () => {
+    await boot()
+    expect(sky()).toHaveAttribute('aria-hidden', 'true')
+    expect(sky()).not.toHaveClass('is-stopped')
+  })
+
+  it('stops with the clock, when time does', async () => {
+    window.history.replaceState(null, '', '/es/portones?adaptador')
+    await boot()
+    expect(sky()).toHaveClass('is-stopped')
+  })
+})
+
 describe.each(['en', 'ja'] as const)('in another language (%s)', (lang) => {
   const { alerts, coupon, folders, memories, ok, titles, ui } = COPY[lang]
 
@@ -102,7 +118,7 @@ describe.each(['en', 'ja'] as const)('in another language (%s)', (lang) => {
     await user.dblClick(icon(titles.memories))
     await user.dblClick(icon(memories.jilguero))
     await win(titles.popup)
-    const paper = document.querySelector('body > .coupon-paper')
+    const paper = document.querySelector('body > .p-paper')
     expect(paper).toHaveTextContent(coupon.smallPrint)
     expect(paper).not.toHaveTextContent('Plazo de entrega')
   })
@@ -162,6 +178,88 @@ describe('Proyectos', () => {
   })
 })
 
+describe('investigación criatura', () => {
+  async function openFolder() {
+    const view = await boot()
+    await view.user.dblClick(icon('Proyectos'))
+    await view.user.dblClick(icon('investigación criatura'))
+    return { ...view, folder: await win('investigación criatura') }
+  }
+
+  it('keeps the diary and then the photos, in the order of the story', async () => {
+    const { container, folder } = await openFolder()
+    expect(
+      within(folder)
+        .getAllByRole('button', { name: /\.(txt|jpg)$/ })
+        .map((button) => button.textContent),
+    ).toEqual([
+      'notas.txt',
+      ...Object.values(COPY.es.creature).map(({ name }) => name),
+    ])
+    expect(
+      within(folder).getByText('8 objetos. Fotos hechas con IA.'),
+    ).toBeVisible()
+    expect(await findA11yViolations(container)).toEqual([])
+  })
+
+  it('opens the diary, all of it', async () => {
+    const { user } = await openFolder()
+    await user.dblClick(icon('notas.txt'))
+    const notes = within(await win('notas.txt')).getByLabelText('notas.txt')
+    expect(notes.textContent).toBe(COPY.es.creatureNotes)
+    expect(notes).toHaveTextContent(/^Día 1 .+ Hay foto\.$/)
+  })
+
+  it('opens a photo at its size, and goes back up', async () => {
+    const { user } = await openFolder()
+    await user.dblClick(icon('bando.jpg'))
+    const photo = within(await win('bando.jpg')).getByRole('img', {
+      name: /SE BUSCA\. GLUTAMATO\./,
+    })
+    expect(photo).toHaveAttribute('width', '537')
+    expect(photo).toHaveAttribute('height', '800')
+    await user.click(icon('Subir a Proyectos'))
+    expect(await win('Proyectos')).toBeInTheDocument()
+  })
+
+  it('prints the notice, and fetches the printable copy only then', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    const { user } = await openFolder()
+    await user.dblClick(icon('bando.jpg'))
+    const paper = () => document.querySelector('body > .p-paper img')
+    expect(paper()).toBeNull()
+
+    await user.click(icon('Imprimir bando'))
+    expect(paper()).toHaveAttribute('src', expect.stringContaining('imprimir'))
+    expect(print).not.toHaveBeenCalled()
+    fireEvent.load(paper()!)
+    expect(print).toHaveBeenCalledOnce()
+    await user.click(icon('Imprimir bando'))
+    expect(print).toHaveBeenCalledTimes(2)
+
+    // Behind another window it's put away, and coming back doesn't print.
+    await user.dblClick(icon('doctor 1.jpg'))
+    expect(paper()).toBeNull()
+    expect(screen.getAllByRole('button', { name: /^Imprimir/ })).toHaveLength(1)
+    await user.click(icon('Cerrar doctor 1.jpg'))
+    await user.click(await win('bando.jpg'))
+    fireEvent.load(paper()!)
+    expect(print).toHaveBeenCalledTimes(2)
+  })
+
+  it('can be asked again if the printable copy fails to load', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    const { user } = await openFolder()
+    await user.dblClick(icon('bando.jpg'))
+    await user.click(icon('Imprimir bando'))
+    fireEvent.error(document.querySelector('.p-paper img')!)
+    expect(document.querySelector('.p-paper')).toBeNull()
+    await user.click(icon('Imprimir bando'))
+    fireEvent.load(document.querySelector('.p-paper img')!)
+    expect(print).toHaveBeenCalledOnce()
+  })
+})
+
 describe('Recuerdos', () => {
   async function openPopup() {
     const { user } = await boot()
@@ -180,7 +278,7 @@ describe('Recuerdos', () => {
 
     // What goes to paper hangs from <body>, outside every window, and carries
     // the same number as the one on screen.
-    const paper = document.querySelector('body > .coupon-paper')
+    const paper = document.querySelector('body > .p-paper')
     const number = (el?: Element | null) =>
       el?.textContent?.match(/4095-\d{6}/)?.[0]
     expect(number(paper)).toBeDefined()
@@ -199,7 +297,7 @@ describe('Recuerdos', () => {
     await user.click(
       within(again).getByRole('button', { name: 'Ya no quiero recordar' }),
     )
-    expect(document.querySelector('.coupon-paper')).toBeNull()
+    expect(document.querySelector('.p-paper')).toBeNull()
   })
 })
 
@@ -333,6 +431,66 @@ describe('cortijo.exe', () => {
   })
 })
 
+describe('Fotos', () => {
+  async function openPhotos() {
+    const view = await boot()
+    await view.user.dblClick(icon('Fotos'))
+    return { ...view, folder: await win('Fotos') }
+  }
+
+  it("keeps Paquita's audition first and then Antonio's photos", async () => {
+    const { container, folder } = await openPhotos()
+    expect(
+      within(within(folder).getByRole('list'))
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual([
+      'casting superidol paquita jaen',
+      ...Object.values(COPY.es.antonio).map(({ name }) => name),
+    ])
+    expect(
+      within(folder).getByText('7 objetos. Fotos hechas con IA.'),
+    ).toBeVisible()
+    expect(await findA11yViolations(container)).toEqual([])
+  })
+
+  it('opens a photo at its size', async () => {
+    const { user } = await openPhotos()
+    await user.dblClick(icon('el jilguero es el puntito.jpg'))
+    const photo = within(await win('el jilguero es el puntito.jpg')).getByRole(
+      'img',
+      { name: COPY.es.antonio.jilguero.alt },
+    )
+    expect(photo).toHaveAttribute('width', '640')
+    expect(photo).toHaveAttribute('height', '480')
+  })
+
+  it('tells the audition in the order the camera took it, and goes back up', async () => {
+    const { user, container } = await openPhotos()
+    await user.dblClick(icon('casting superidol paquita jaen'))
+    const folder = await win('casting superidol paquita jaen')
+    const files = within(folder)
+      .getAllByRole('button', { name: /^DCIM_\d{8}\.jpg$/ })
+      .map((button) => button.textContent)
+    expect(files).toHaveLength(7)
+    // Month, day, hour and minute: by name is by date.
+    expect(files).toEqual([...files].sort())
+    expect(
+      within(folder).getByText('7 objetos. Fotos hechas con IA.'),
+    ).toBeVisible()
+    expect(await findA11yViolations(container)).toEqual([])
+
+    await user.dblClick(icon('DCIM_11090854.jpg'))
+    const photo = within(await win('DCIM_11090854.jpg')).getByRole('img', {
+      name: COPY.es.casting.dorsal,
+    })
+    expect(photo).toHaveAttribute('width', '600')
+    expect(photo).toHaveAttribute('height', '800')
+    await user.click(icon('Subir a Fotos'))
+    expect(await win('Fotos')).toBeInTheDocument()
+  })
+})
+
 describe('Manu', () => {
   async function logInAsManu() {
     const view = await boot()
@@ -344,14 +502,40 @@ describe('Manu', () => {
     return view
   }
 
-  it('has a desktop with just the task manager', async () => {
+  it('has a desktop with just the task manager and his photos', async () => {
     const { user } = await logInAsManu()
     expect(screen.queryByText('Papelera')).not.toBeInTheDocument()
     expect(
-      within(screen.getByRole('main')).getAllByRole('button'),
-    ).toHaveLength(1)
+      within(screen.getByRole('main'))
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['Administrador de tareas', 'Fotos'])
+    expect(document.querySelector('.p-sky')).toBeNull() // his night is black
     await user.dblClick(icon('Administrador de tareas'))
     expect(await win('Administrador de tareas')).toBeInTheDocument()
+  })
+
+  it('keeps his photos in order, says they are AI and opens each at its size', async () => {
+    const { user, container } = await logInAsManu()
+    await user.dblClick(icon('Fotos'))
+    const folder = await win('Fotos')
+    expect(
+      within(folder)
+        .getAllByRole('button', { name: /\.jpg$/ })
+        .map((button) => button.textContent),
+    ).toEqual(Object.values(COPY.es.photos).map(({ name }) => name))
+    expect(
+      within(folder).getByText('12 objetos. Fotos hechas con IA.'),
+    ).toBeVisible()
+    expect(await findA11yViolations(container)).toEqual([])
+
+    // The bad one too: he never got round to deleting it.
+    await user.dblClick(icon('fiesta tia tere 2987 - BORRAR.jpg'))
+    const photo = within(
+      await win('fiesta tia tere 2987 - BORRAR.jpg'),
+    ).getByRole('img', { name: COPY.es.photos.borrar.alt })
+    expect(photo).toHaveAttribute('width', '429')
+    expect(photo).toHaveAttribute('height', '640')
   })
 
   it('ends the sadness and it climbs back', async () => {
@@ -380,7 +564,6 @@ describe('accessibility (axe, component)', () => {
     ['Gestor de mejoras'],
     ['Recuerdos'],
     ['Papelera'],
-    ['Fotos'],
     ['cortijo.exe'],
   ])('no violations with %s open', async (name) => {
     const { user, container } = await boot()
