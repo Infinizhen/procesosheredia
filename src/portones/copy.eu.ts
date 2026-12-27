@@ -425,6 +425,7 @@ Pepinilloak flipatu ditut Dolby Surround-en. Badago argazkia.`,
     heading: (user) => `${user}ren mahaigaina`,
     start: 'Hasi',
     openWindows: 'Leiho irekiak',
+    language: 'Hizkuntza',
     backToAlbum: 'Itzuli diskora',
     shutDown: 'Itzali cortijoa',
     // With a colon: the ending of what follows would change with each name.

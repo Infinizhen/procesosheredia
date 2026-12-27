@@ -50,9 +50,11 @@ import { trackFile } from './album'
 import DeskIcon from './DeskIcon'
 import End from './End'
 import Game from './Game'
+import LanguageMenu from './LanguageMenu'
 import PixelArt from './PixelArt'
 import Sky from './Sky'
 import Window from './Window'
+import { useMenu } from './useMenu'
 import './portones.css'
 
 interface Frame {
@@ -166,9 +168,13 @@ function Desktop({ lang }: { lang: LocaleCode }) {
   const [desk, dispatch] = useReducer(deskReducer, null, () =>
     createDesk({ adapter: startsWithAdapter() }),
   )
-  const [menuOpen, setMenuOpen] = useState(false)
-  const startRef = useRef<HTMLButtonElement>(null)
-  const menuRef = useRef<HTMLDivElement>(null)
+  const {
+    open: menuOpen,
+    setOpen: setMenuOpen,
+    buttonRef: startRef,
+    menuRef,
+    onKeyDown: onMenuKeyDown,
+  } = useMenu()
   const deskRef = useRef<HTMLElement>(null)
   const homeUrl = `/${lang}/releases/glutamato-el-mono-sodico`
   const top = activeWindow(desk)
@@ -187,19 +193,6 @@ function Desktop({ lang }: { lang: LocaleCode }) {
   useEffect(() => {
     if (desk.switches) deskRef.current?.focus({ preventScroll: true })
   }, [desk.switches])
-
-  useEffect(() => {
-    if (!menuOpen) return
-    menuRef.current?.querySelector<HTMLElement>('button, a')?.focus()
-    const close = (e: PointerEvent) => {
-      const target = e.target as Node
-      if (menuRef.current?.contains(target)) return
-      if (startRef.current?.contains(target)) return
-      setMenuOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    return () => document.removeEventListener('pointerdown', close)
-  }, [menuOpen])
 
   const open = (content: Content) => () => dispatch({ type: 'open', content })
   const fromMenu = (run: () => void) => () => {
@@ -367,11 +360,7 @@ function Desktop({ lang }: { lang: LocaleCode }) {
             className="p-menu"
             id="portones-menu"
             ref={menuRef}
-            onKeyDown={(e) => {
-              if (e.key !== 'Escape') return
-              setMenuOpen(false)
-              startRef.current?.focus()
-            }}
+            onKeyDown={onMenuKeyDown}
           >
             <p className="p-menu__brand" aria-hidden="true">
               {OS_NAME}
@@ -459,7 +448,10 @@ function Desktop({ lang }: { lang: LocaleCode }) {
               )
             })}
           </ul>
-          <Clock stopped={desk.adapter} />
+          <div className="p-tray">
+            <LanguageMenu lang={lang} />
+            <Clock stopped={desk.adapter} />
+          </div>
         </footer>
       </div>
     </div>

@@ -141,6 +141,7 @@ export interface Copy {
     heading: (user: string) => string
     start: string
     openWindows: string
+    language: string
     backToAlbum: string
     shutDown: string
     minimize: (title: string) => string

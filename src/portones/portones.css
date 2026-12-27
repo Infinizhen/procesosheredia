@@ -650,7 +650,8 @@
 
 .p-bar {
   position: relative;
-  z-index: 2;
+  /* Over every window, for the menu that hangs from it. */
+  z-index: 100000;
   display: flex;
   align-items: stretch;
   gap: 6px;
@@ -720,8 +721,32 @@
   font-variant-numeric: tabular-nums;
 }
 .portones .p-clock {
-  padding: 0 10px;
+  padding: 0 10px 0 6px;
+}
+.p-tray {
+  flex: none;
+  display: flex;
   box-shadow: var(--in);
+}
+.p-lang {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  padding: 0 2px 0 6px;
+  border: 0;
+  background: none;
+  cursor: default;
+  touch-action: manipulation;
+}
+.p-lang__code {
+  flex: none;
+  min-width: 26px;
+  padding: 1px 3px;
+  color: #fff;
+  background: var(--cobalto);
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
 }
 
 /* ----- Start menu -------------------------------------------------------- */
@@ -771,6 +796,15 @@
 .p-menu button:focus-visible {
   color: #fff;
   background: var(--almagra);
+}
+.p-menu.p-menu--lang {
+  left: auto;
+  right: 6px;
+  bottom: calc(100% + 4px);
+  min-width: 170px;
+}
+.p-menu--lang [aria-current] {
+  font-weight: bold;
 }
 .p-menu__rule {
   border-top: 2px groove var(--cal-hi);

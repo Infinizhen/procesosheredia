@@ -271,6 +271,38 @@ test('Portones: on a phone, one tap opens a full-screen window', async ({
   await context.close()
 })
 
+test('Portones: the language menu fits by the clock, over the windows', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [1280, 800],
+    [360, 660],
+    [740, 360],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await boot(page)
+    // Several windows deep, so that they'd cover it if they could.
+    for (const name of ['Fotos', 'Recuerdos', 'Gestor de mejoras']) {
+      await button(page, name).first().dblclick()
+      if (width < 800) await button(page, `Minimizar ${name}`).click()
+    }
+    await page.getByRole('button', { name: /^Idioma: / }).click()
+    const menu = page.locator('.p-menu--lang')
+    const box = (await menu.boundingBox())!
+    expect(box.x, `${width}px`).toBeGreaterThanOrEqual(0)
+    expect(box.y, `${width}px`).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width, `${width}px`).toBeLessThanOrEqual(width)
+    await expectAccessible(page)
+    // A real click: it fails if anything is on top.
+    await page.getByRole('link', { name: /Català/ }).click()
+    await expect(page).toHaveURL(/\/ca\/portones$/)
+    const bar = (await page.locator('.p-bar').boundingBox())!
+    const clock = (await page.locator('.p-clock').boundingBox())!
+    expect(bar.width, `${width}px`).toBe(width)
+    expect(clock.x + clock.width, `${width}px`).toBeLessThanOrEqual(width)
+  }
+})
+
 test('Portones: on a phone, no icon breaks a word of its name in two', async ({
   page,
 }) => {

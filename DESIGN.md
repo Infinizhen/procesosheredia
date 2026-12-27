@@ -126,6 +126,7 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
   code (`pixels.ts`, `scripts/portones-wallpaper.mjs`); the only pictures are Manu's and Antonio's
   photos and the creature's, shown at their real size, never enlarged. Mouse opens with a **double click**; touch,
   keyboard and assistive tech with one. On phones each window fills the screen.
+  The language hangs by the clock, in two letters on cobalt; changing it only changes the words.
 
 ## Motion
 

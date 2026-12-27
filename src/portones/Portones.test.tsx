@@ -151,6 +151,56 @@ describe.each(OTHERS)('in another language (%s)', (lang) => {
   })
 })
 
+describe('the language, next to the clock', () => {
+  const language = (name: string) =>
+    screen.getByRole('button', { name: new RegExp(`^${name}: `) })
+
+  it('offers the six, and says which one is on', async () => {
+    const { user } = await boot('gl')
+    expect(language('Idioma')).toHaveAccessibleName('Idioma: Galego (GL)')
+    await user.click(language('Idioma'))
+    const list = screen.getByRole('list', { name: 'Idioma' })
+    expect(
+      within(list)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(LOCALE_CODES.map((code) => `/${code}/portones`))
+    const current = within(list).getByRole('link', { current: true })
+    expect(current).toHaveAccessibleName(/Galego/)
+    expect(current).toHaveFocus()
+  })
+
+  it('changes it on the spot, with everything left as it was', async () => {
+    const { user } = await boot()
+    await user.dblClick(icon('Papelera'))
+    await user.dblClick(icon('Recuerdos'))
+    await user.click(language('Idioma'))
+    await user.click(screen.getByRole('link', { name: /Euskara/ }))
+    const { titles, ui } = COPY.eu
+    expect(await win(titles.bin)).toBeInTheDocument()
+    expect(await win(titles.memories)).toBeInTheDocument()
+    // Not started all over again: no welcome, and the menu is gone.
+    expect(screen.getAllByRole('dialog')).toHaveLength(2)
+    expect(
+      screen.queryByRole('list', { name: ui.language }),
+    ).not.toBeInTheDocument()
+    expect(language(ui.language)).toHaveFocus()
+    expect(document.documentElement.lang).toBe('eu-ES')
+  })
+
+  it('closes with Escape or by clicking elsewhere', async () => {
+    const { user } = await boot()
+    await user.click(language('Idioma'))
+    await user.keyboard('{Escape}')
+    expect(language('Idioma')).toHaveAttribute('aria-expanded', 'false')
+    expect(language('Idioma')).toHaveFocus()
+    await user.click(language('Idioma'))
+    await user.click(icon('Inicio'))
+    expect(language('Idioma')).toHaveAttribute('aria-expanded', 'false')
+    expect(icon('Inicio')).toHaveAttribute('aria-expanded', 'true')
+  })
+})
+
 describe('Proyectos', () => {
   it('keeps the prompt word for word, typos included', async () => {
     const { user } = await boot()

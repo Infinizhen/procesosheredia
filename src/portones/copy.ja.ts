@@ -425,6 +425,7 @@ export const ja: Copy = {
     heading: (user) => `${user} のデスクトップ`,
     start: 'スタート',
     openWindows: '開いているウィンドウ',
+    language: '言語',
     backToAlbum: 'アルバムに戻る',
     shutDown: 'コルティホの終了',
     minimize: (title) => `${title} を最小化`,
