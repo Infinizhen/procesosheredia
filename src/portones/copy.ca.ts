@@ -6,9 +6,9 @@ const ok = 'D’acord'
 const adapter = 'Adaptador de càrrega ortopèdic-universal'
 const giveItBack = 'Torna’m la mort'
 
-/** "d’Antonio", "de Manu". */
+/** "de l’Antonio", "del Manu". Names always carry their article. */
 const of = (name: string) =>
-  /^[aeiou]/i.test(name) ? `d’${name}` : `de ${name}`
+  /^[aeiou]/i.test(name) ? `de l’${name}` : `del ${name}`
 
 export const ca: Copy = {
   ok,
@@ -192,13 +192,13 @@ export const ca: Copy = {
     },
   },
   switching: {
-    manu: ['Tancant la sessió d’Antonio…', 'Despertant Manu. No volia.'],
-    antonio: ['Deixant Manu amb les seves coses…', 'Avisant Antonio…'],
+    manu: ['Tancant la sessió de l’Antonio…', 'Despertant el Manu. No volia.'],
+    antonio: ['Deixant el Manu amb les seves coses…', 'Avisant l’Antonio…'],
   },
   memories: {
     olivos: 'les oliveres.jpg',
     jilguero: 'la cadernera.avi',
-    venta: 'l’hostal de Josete.jpg',
+    venta: 'l’hostal del Josete.jpg',
     abuelo: 'el vell a la fresca.jpg',
     cara: 'jo (abans).jpg',
     jazmin: 'olor de gessamí.wav',
@@ -214,53 +214,53 @@ export const ca: Copy = {
     },
     yo: {
       name: 'jo.jpg',
-      alt: 'Retrat de Manu adolescent amb dessuadora negra, serrell i cara de son, sobre fons gris.',
+      alt: 'Retrat del Manu adolescent amb dessuadora negra, serrell i cara de son, sobre fons gris.',
     },
     valvulas: {
       name: 'les valvules (mama para ja) 2002.jpg',
-      alt: 'Cuina de casa. Manu, amb quatre vàlvules al front i una dessuadora de «Mi romance con el Chema», aguanta que la seva mare li pessigui la cara.',
+      alt: 'Cuina de casa. El Manu, amb quatre vàlvules al front i una dessuadora de «Mi romance con el Chema», aguanta que la seva mare li pessigui la cara.',
     },
     docu: {
       name: 'carnet.jpg',
-      alt: 'Document d’identitat del país fictici de Portones, a nom de Manuel Pena Moreno, nascut a Bélmez Viejo el 1987. Foto en blanc i negre de Manu adolescent i la seva signatura.',
+      alt: 'Document d’identitat del país fictici de Portones, a nom de Manuel Pena Moreno, nascut a Bélmez Viejo el 1987. Foto en blanc i negre del Manu adolescent i la seva signatura.',
     },
     playa: {
       name: 'platja un altre cop 2341.jpg',
-      alt: 'Platja plena de famílies. Manu, de negre i amb la caputxa posada, assegut sota un para-sol amb un tall de síndria. Un dit tapa un cantó.',
+      alt: 'Platja plena de famílies. El Manu, de negre i amb la caputxa posada, assegut sota un para-sol amb un tall de síndria. Un dit tapa un cantó.',
     },
     fiesta: {
       name: 'festa tia tere 2987.jpg',
-      alt: 'Un corral de nit, amb bombetes. Manu, amb samarreta negra de Køseki i mànigues de ratlles vermelles, mig somriu. Al darrere riu una senyora amb un braç ortopèdic.',
+      alt: 'Un corral de nit, amb bombetes. El Manu, amb samarreta negra de Køseki i mànigues de ratlles vermelles, mig somriu. Al darrere riu una senyora amb un braç ortopèdic.',
     },
     borrar: {
       name: 'festa tia tere 2987 - ESBORRAR.jpg',
-      alt: 'La mateixa escena, moguda: a Manu se li veuen dos caps i les mànigues fetes una taca borrosa.',
+      alt: 'La mateixa escena, moguda: al Manu se li veuen dos caps i les mànigues fetes una taca borrosa.',
     },
     paquita: {
-      name: 'paquita al corral 3312.jpg',
-      alt: 'Concert en un corral. Paquita la Lenta balla davant d’una banderola de pics vermells. En primer pla, d’esquena, Manu salta amb els punys enlaire i la samarreta dels Bélmez Paquiters.',
+      name: 'la paquita al corral 3312.jpg',
+      alt: 'Concert en un corral. Paquita la Lenta balla davant d’una banderola de pics vermells. En primer pla, d’esquena, el Manu salta amb els punys enlaire i la samarreta dels Bélmez Paquiters.',
     },
     losDos: {
-      name: 'paquita al corral, tots dos 3312.jpg',
-      alt: 'Al mateix concert, Manu i el seu col·lega, suats i abraçats, miren a la càmera. El col·lega riu; Manu, quasi.',
+      name: 'la paquita al corral, tots dos 3312.jpg',
+      alt: 'Al mateix concert, el Manu i el seu col·lega, suats i abraçats, miren a la càmera. El col·lega riu; el Manu, quasi.',
     },
     cumple: {
       name: 'aniversari 1987.jpg',
-      alt: 'Cuina en penombra. Manu, amb barret de cartró, mira molt seriós un pastís amb moltíssimes espelmes entre dos ancians que li canten.',
+      alt: 'Cuina en penombra. El Manu, amb barret de cartró, mira molt seriós un pastís amb moltíssimes espelmes entre dos ancians que li canten.',
     },
     plaza: {
       name: 'la plaça, res 4095.jpg',
-      alt: 'Plaça d’un poble, al vespre i acabada de ploure. Manu, ja gran i amb cabells blancs, fuma en un banc mirant a terra. Al seu costat, un amic amb cua i samarreta d’Alcoi es fa una cigarreta mentre li parla.',
+      alt: 'Plaça d’un poble, al vespre i acabada de ploure. El Manu, ja gran i amb cabells blancs, fuma en un banc mirant a terra. Al seu costat, un amic amb cua i samarreta d’Alcoi es fa una cigarreta mentre li parla.',
     },
   },
   antonio: {
     brazos: {
       name: 'provant els braços.jpg',
-      alt: 'Una cuina de nit. Antonio, amb cua llarga, pela una mandarina mentre dos braços més, mecànics i de color d’os, li toquen la guitarra. A la taula hi ha un hule de fruites i un cafè amb llet.',
+      alt: 'Una cuina de nit. L’Antonio, amb cua llarga, pela una mandarina mentre dos braços més, mecànics i de color d’os, li toquen la guitarra. A la taula hi ha un hule de fruites i un cafè amb llet.',
     },
     camino: {
-      name: 'paquita pel cami.jpg',
-      alt: 'Autofoto de Paquita a ple sol, en un camí entre oliveres. Porta un mocador vermell als cabells i un altre al coll, somriu i allarga la mà cap a la càmera. Al fons es veu el poble.',
+      name: 'la paquita pel cami.jpg',
+      alt: 'Autofoto de la Paquita a ple sol, en un camí entre oliveres. Porta un mocador vermell als cabells i un altre al coll, somriu i allarga la mà cap a la càmera. Al fons es veu el poble.',
     },
     venta: {
       name: 'hostal josete (no shi veu re).jpg',
@@ -272,7 +272,7 @@ export const ca: Copy = {
     },
     criticando: {
       name: 'aqui criticant.jpg',
-      alt: 'Una cantonada del poble, de nit. Quatre persones grans assegudes a la fresca xiuxiuegen i riuen. Una senyora de negre, amb un braç ortopèdic, mira molt seriosa a la càmera. Antonio s’aixeca de la cadira per acostar-se a escoltar.',
+      alt: 'Una cantonada del poble, de nit. Quatre persones grans assegudes a la fresca xiuxiuegen i riuen. Una senyora de negre, amb un braç ortopèdic, mira molt seriosa a la càmera. L’Antonio s’aixeca de la cadira per acostar-se a escoltar.',
     },
     tere: {
       name: 'la tia tere (no sha enterat que la veig).jpg',
@@ -281,18 +281,18 @@ export const ca: Copy = {
   },
   casting: {
     tractor:
-      'Està clarejant. Al retrovisor d’un tractor, Paquita, amb un rul·lo al serrell i una jaqueta de feina damunt dels lluentons, es pinta un ull i es fa la foto alhora. Al darrere hi ha una gallina.',
+      'Està clarejant. Al retrovisor d’un tractor, la Paquita, amb un rul·lo al serrell i una jaqueta de feina damunt dels lluentons, es pinta un ull i es fa la foto alhora. Al darrere hi ha una gallina.',
     azada:
-      'Una era amb una antena parabòlica gegant al fons. Paquita, amb top de lluentons, faldilla negra i botes de treball, canta fent servir de micròfon el mànec d’una aixada i assenyala la càmera. A terra hi ha una creu de cinta vermella i, damunt d’una bala de palla, un radiocasset.',
+      'Una era amb una antena parabòlica gegant al fons. La Paquita, amb top de lluentons, faldilla negra i botes de treball, canta fent servir de micròfon el mànec d’una aixada i assenyala la càmera. A terra hi ha una creu de cinta vermella i, damunt d’una bala de palla, un radiocasset.',
     remate:
-      'La mateixa era. Paquita remata un gir a peu coix, just damunt de la creu, amb l’aixada en una mà i dos dits fent la V al costat de l’ull.',
+      'La mateixa era. La Paquita remata un gir a peu coix, just damunt de la creu, amb l’aixada en una mà i dos dits fent la V al costat de l’ull.',
     cola: 'L’entrada d’un auditori municipal, en un dia gris i moll. Sota una pancarta de «Casting Superidol Jaén» fan cua, amb els seus dorsals, un robot amb perruca, un noi amb tupè, una senyora de negre, un home amb gorra i vestit blanc i tres dones amb la mateixa faldilla rosa.',
     dorsal:
-      'A la mateixa escalinata, Paquita posa amb el dorsal 197, jaqueteta vermella, faldilla turquesa de pics i botes de camp. En una bossa de plàstic porta unes botes blanques de taló. Un dit tapa un cantó.',
+      'A la mateixa escalinata, la Paquita posa amb el dorsal 197, jaqueteta vermella, faldilla turquesa de pics i botes de camp. En una bossa de plàstic porta unes botes blanques de taló. Un dit tapa un cantó.',
     jurado:
       'L’auditori, vist d’amagat des de darrere del teló. L’home del vestit blanc canta amb la mà al pit. A la taula del jurat hi ha una senyora de vermell amb els cabells cardats, un home de jaqueta morada que sembla adormit i un ordinador vell amb un 4 a la pantalla.',
     actuacion:
-      'L’escenari, vist des de les butaques. Paquita, amb el dorsal 197 i les botes blanques posades, fa el mateix remat que assajava a l’era, amb el peu de micro a la mà. El jurat la mira, d’esquena a la càmera.',
+      'L’escenari, vist des de les butaques. La Paquita, amb el dorsal 197 i les botes blanques posades, fa el mateix remat que assajava a l’era, amb el peu de micro a la mà. El jurat la mira, d’esquena a la càmera.',
   },
   creature: {
     criatura1: {
@@ -367,7 +367,7 @@ Dia 38
 Ja l’hi he escrit. Es diu «Glutamato, el mono sódico». La trec al disc que estic fent.
 
 Dia 40
-He posat la maqueta a l’era, perquè la sentissin el doctor, la senyora, Josete i la tia Tere. A la segona tornada ha aparegut ell. No l’havia avisat ningú. S’ha posat al davant, s’ha ajupit i ha començat a ballar, i els altres al darrere, fent el mateix, sense mirar-se. Després ha tirat la sal.
+He posat la maqueta a l’era, perquè la sentissin el doctor, la senyora, el Josete i la tia Tere. A la segona tornada ha aparegut ell. No l’havia avisat ningú. S’ha posat al davant, s’ha ajupit i ha començat a ballar, i els altres al darrere, fent el mateix, sense mirar-se. Després ha tirat la sal.
 
 He flipat cogombrets en Dolby Surround. Hi ha foto.`,
   upgrades: {
@@ -500,7 +500,7 @@ He flipat cogombrets en Dolby Surround. Hi ha foto.`,
       'no me’n recordo',
     ],
     sendTo: 'Enviï aquest cupó i el xec a:',
-    address: ['Hostal de Josete l’humanoide, s/n', 'Darrere de la boira'],
+    address: ['Hostal del Josete l’humanoide, s/n', 'Darrere de la boira'],
     signature: 'Signatura del titular (o de qui quedi a dins)',
     smallPrint:
       'Termini de lliurament: 28 segles laborables. Els records se serveixen en baixa resolució i no admeten devolució, encara que no siguin seus. No s’accepta efectiu, targeta ni pena. Oferta vàlida fins al 31 de febrer del 4095.',

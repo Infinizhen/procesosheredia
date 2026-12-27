@@ -84,7 +84,7 @@ export default {
     glutamato: {
       // Home copy for the album; the sack itself carries title and name.
       tagline:
-        'Al cortijo ja no s’hi mor ningú, el duende va per subscripció i Manu fa quasi dos mil anys que està trist. Puja, que s’hi està bé a la fresca.',
+        'Al cortijo ja no s’hi mor ningú, el duende va per subscripció i el Manu fa quasi dos mil anys que està trist. Puja, que s’hi està bé a la fresca.',
       cta: 'Mira les cançons i les lletres',
     },
     paquita: {

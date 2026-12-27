@@ -82,6 +82,26 @@ function sameAsSpanish(lang: LocaleCode) {
   return new Set(same.map(([, text]) => text))
 }
 
+it('gives every name its article in Catalan, as the artist asked', () => {
+  const { ca } = COPY
+  const { ui } = ca
+  const all = [
+    ...texts(ca).map(([, text]) => text),
+    ...['Antonio', 'Manu'].flatMap((user) => [
+      ui.heading(user),
+      ui.processesOf(user),
+    ]),
+  ].filter((text) => text !== ca.folders.paquita) // a label, not a phrase
+  const bare = all.flatMap(
+    (text) =>
+      text.match(
+        /(?<!\b(?:el|del|al|la) |\bl’)\b(?:Manu|Antonio|Josete|Paquita)\b(?! la Lenta).{0,20}/gi,
+      ) ?? [],
+  )
+  // Labels too: the inn's and the audition's.
+  expect(bare).toEqual(['paquita jaen', 'josete (no shi veu re).jpg'])
+})
+
 it.each(['en', 'ja', 'eu'] as const)(
   '%s is not Spanish left behind',
   (lang) => {
