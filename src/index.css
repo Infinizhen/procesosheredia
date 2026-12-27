@@ -123,17 +123,22 @@ main {
   border-bottom-color: var(--line);
   backdrop-filter: blur(8px);
 }
-/* Mobile: two rows instead of three — brand + language switcher share the top
-   row (switcher pushed to the end), and the nav drops to its own full-width
-   row below. The DOM order is brand · nav · lang; `order` rearranges visually. */
-@media (max-width: 639px) {
+/* Phones and tablets: two rows instead of three — brand + language switcher
+   share the top row (switcher pushed to the end), and the nav drops to its own
+   full-width row below. The DOM order is brand · nav · lang; `order` rearranges
+   visually. */
+@media (max-width: 1023px) {
   .site-header .lang {
     order: 1;
-    margin-left: auto;
   }
   .site-header .site-nav {
     order: 2;
     width: 100%;
+  }
+}
+@media (max-width: 639px) {
+  .site-header {
+    column-gap: 10px;
   }
 }
 
@@ -148,6 +153,12 @@ main {
 }
 .brand:hover {
   color: var(--accent);
+}
+/* The narrowest phones: a bit smaller, so the six flags fit beside it. */
+@media (max-width: 389px) {
+  .brand {
+    font-size: 1.3rem;
+  }
 }
 
 /* ----- Header nav (uppercase sans, animated underline) ------------------ */
@@ -208,24 +219,30 @@ main {
   transform: scaleX(1);
 }
 
-/* ----- Language switcher (flag-only buttons) ---------------------------- */
+/* ----- Language switcher (flag-only buttons) ----------------------------
+   The buttons share the room the header leaves them: from 24px each (the least
+   WCAG 2.2 AA takes) to 42px. */
 
+.lang {
+  flex: 1 1 146px;
+}
 .lang ul {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.lang li {
+  flex: 1 1 24px;
+  max-width: 42px;
+}
 .lang__btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 38px;
   min-height: 30px;
-  padding: 7px;
   border-radius: 8px;
   opacity: 0.45;
   transition:
@@ -238,6 +255,17 @@ main {
 }
 .lang__btn[aria-current='true'] {
   opacity: 1;
+}
+/* Narrow under the thumb, so taller: it grows over the header's own margin. */
+@media (max-width: 639px) {
+  .lang__btn {
+    min-height: 44px;
+    margin-block: -7px;
+  }
+  .lang .flag {
+    width: 20px;
+    height: auto;
+  }
 }
 .flag {
   display: block;

@@ -91,6 +91,210 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
     ],
   },
 
+  ca: {
+    title: 'Privacitat i galetes',
+    updated: 'Última actualització: 27 de desembre de 2026.',
+    intro:
+      'Aquest és el web personal de l’artista Antonio Procesos Heredia. Està dissenyat per recollir tan poques dades com sigui possible: no elabora perfils ni instal·la galetes de seguiment.',
+    sections: [
+      {
+        heading: 'Responsable',
+        body: [
+          `Responsable del tractament: el titular de procesosheredia.com (Antonio Procesos Heredia). Contacte: ${EMAIL}.`,
+        ],
+      },
+      {
+        heading: 'Quines dades tractem i per què',
+        body: [
+          {
+            list: [
+              'Dades de connexió (inclosa l’adreça IP): quan visites el web, el proveïdor d’allotjament (Cloudflare) registra dades tècniques de la connexió per prestar el servei i garantir-ne la seguretat. Base jurídica: interès legítim (seguretat i funcionament del lloc).',
+              `Correu electrònic: si ens escrius a ${EMAIL}, tractarem les dades del teu missatge amb l’única finalitat de respondre’t. Base jurídica: el teu consentiment en contactar-nos.`,
+              'Recompte de visites (Cloudflare Web Analytics): comptem pàgines vistes i visites amb dades agregades: pàgina, país, web des del qual s’arriba, tipus de dispositiu, navegador, sistema operatiu i temps de càrrega. No fa servir galetes, no desa res al teu navegador i no serveix per identificar-te. Ho fem servir només per saber quanta gent entra, i podem consultar-ho fins a sis mesos enrere. Base jurídica: interès legítim (conèixer l’ús del lloc).',
+            ],
+          },
+          'No recopilem dades per a publicitat ni elaboració de perfils.',
+        ],
+      },
+      {
+        heading: 'Proveïdors i transferències',
+        body: [
+          'Allotjament, distribució i recompte de visites: Cloudflare. Pot implicar el tractament de dades en servidors de fora de l’Espai Econòmic Europeu (p. ex., els EUA) amb les garanties adequades previstes en l’RGPD (clàusules contractuals tipus / marc de privacitat de dades UE-EUA).',
+          'Reproductor de música: si prems «Escolta-ho a Spotify», es carrega un reproductor de Spotify que pot instal·lar les seves pròpies galetes (vegeu «Galetes»).',
+        ],
+      },
+      {
+        heading: 'Conservació',
+        body: [
+          'Els registres tècnics es conserven el temps necessari per a la seguretat del servei. Els correus, mentre duri la comunicació i el termini legalment exigible.',
+        ],
+      },
+      {
+        heading: 'Els teus drets',
+        body: [
+          `Pots exercir els teus drets d’accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a ${EMAIL}.`,
+          'Si consideres que no s’han atès correctament, pots presentar una reclamació davant l’Agència Espanyola de Protecció de Dades (AEPD), www.aepd.es.',
+        ],
+      },
+      {
+        heading: 'Galetes',
+        body: [
+          'Una galeta és un petit fitxer que un lloc desa al teu navegador. Aquest web no instal·la galetes pròpies de seguiment ni d’analítica: les visites es compten sense galetes.',
+          {
+            list: [
+              'Galetes tècniques (Cloudflare): el proveïdor pot fer servir galetes estrictament necessàries per a la seguretat i el funcionament del lloc. Estan exemptes de consentiment.',
+              'Galetes de tercers (Spotify): només es carreguen si prems «Escolta-ho a Spotify». En aquell moment, Spotify pot instal·lar les seves pròpies galetes d’acord amb la seva política de privacitat.',
+            ],
+          },
+          'Per això no mostrem cap avís de galetes: no instal·lem galetes no essencials sense la teva acció. Pots bloquejar o eliminar les galetes des de la configuració del navegador.',
+        ],
+      },
+      {
+        heading: 'Canvis',
+        body: [
+          'Podem actualitzar aquesta política. Publicarem qualsevol canvi en aquesta mateixa pàgina i n’indicarem la data.',
+        ],
+      },
+    ],
+    note: 'La versió en castellà és la jurídicament vinculant.',
+  },
+
+  gl: {
+    title: 'Privacidade e cookies',
+    updated: 'Última actualización: 27 de decembro de 2026.',
+    intro:
+      'Esta é a web persoal do artista Antonio Procesos Heredia. Está deseñada para recoller os mínimos datos posibles: non elabora perfís nin instala cookies de seguimento.',
+    sections: [
+      {
+        heading: 'Responsable',
+        body: [
+          `Responsable do tratamento: o titular de procesosheredia.com (Antonio Procesos Heredia). Contacto: ${EMAIL}.`,
+        ],
+      },
+      {
+        heading: 'Que datos tratamos e por que',
+        body: [
+          {
+            list: [
+              'Datos de conexión (incluído o enderezo IP): cando visitas a web, o provedor de aloxamento (Cloudflare) rexistra datos técnicos da conexión para prestar o servizo e garantir a súa seguridade. Base xurídica: interese lexítimo (seguridade e funcionamento do sitio).',
+              `Correo electrónico: se nos escribes a ${EMAIL}, trataremos os datos da túa mensaxe coa única finalidade de responderche. Base xurídica: o teu consentimento ao contactarnos.`,
+              'Reconto de visitas (Cloudflare Web Analytics): contamos páxinas vistas e visitas con datos agregados: páxina, país, web desde a que se chega, tipo de dispositivo, navegador, sistema operativo e tempo de carga. Non usa cookies, non garda nada no teu navegador e non serve para identificarte. Usámolo só para saber canta xente entra, e podemos consultalo ata seis meses atrás. Base xurídica: interese lexítimo (coñecer o uso do sitio).',
+            ],
+          },
+          'Non recompilamos datos para publicidade nin elaboración de perfís.',
+        ],
+      },
+      {
+        heading: 'Provedores e transferencias',
+        body: [
+          'Aloxamento, distribución e reconto de visitas: Cloudflare. Pode implicar o tratamento de datos en servidores fóra do Espazo Económico Europeo (p. ex., os EUA) coas garantías adecuadas previstas no RXPD (cláusulas contractuais tipo / marco de privacidade de datos UE-EUA).',
+          'Reprodutor de música: se premes «Escoitar en Spotify», cárgase un reprodutor de Spotify que pode instalar as súas propias cookies (ver «Cookies»).',
+        ],
+      },
+      {
+        heading: 'Conservación',
+        body: [
+          'Os rexistros técnicos consérvanse o tempo necesario para a seguridade do servizo. Os correos, mentres dure a comunicación e o prazo legalmente esixible.',
+        ],
+      },
+      {
+        heading: 'Os teus dereitos',
+        body: [
+          `Podes exercer os teus dereitos de acceso, rectificación, supresión, oposición, limitación e portabilidade escribindo a ${EMAIL}.`,
+          'Se consideras que non se atenderon correctamente, podes reclamar ante a Axencia Española de Protección de Datos (AEPD), www.aepd.es.',
+        ],
+      },
+      {
+        heading: 'Cookies',
+        body: [
+          'Unha cookie é un pequeno ficheiro que un sitio garda no teu navegador. Esta web non instala cookies propias de seguimento nin de analítica: as visitas cóntanse sen cookies.',
+          {
+            list: [
+              'Cookies técnicas (Cloudflare): o provedor pode usar cookies estritamente necesarias para a seguridade e o funcionamento do sitio. Están exentas de consentimento.',
+              'Cookies de terceiros (Spotify): só se cargan se premes «Escoitar en Spotify». Nese momento, Spotify pode instalar as súas propias cookies conforme á súa política de privacidade.',
+            ],
+          },
+          'Por iso non mostramos un aviso de cookies: non instalamos cookies non esenciais sen a túa acción. Podes bloquear ou eliminar as cookies desde a configuración do teu navegador.',
+        ],
+      },
+      {
+        heading: 'Cambios',
+        body: [
+          'Podemos actualizar esta política. Publicaremos calquera cambio nesta mesma páxina, indicando a súa data.',
+        ],
+      },
+    ],
+    note: 'A versión en castelán é a xuridicamente vinculante.',
+  },
+
+  eu: {
+    title: 'Pribatutasuna eta cookieak',
+    updated: 'Azken eguneratzea: 2026ko abenduaren 27a.',
+    intro:
+      'Hau Antonio Procesos Heredia artistaren webgune pertsonala da. Ahalik eta datu gutxien biltzeko diseinatuta dago: ez du profilik egiten, eta ez du jarraipen-cookierik instalatzen.',
+    sections: [
+      {
+        heading: 'Arduraduna',
+        body: [
+          `Tratamenduaren arduraduna: procesosheredia.com webgunearen titularra (Antonio Procesos Heredia). Kontaktua: ${EMAIL}.`,
+        ],
+      },
+      {
+        heading: 'Zer datu tratatzen ditugun eta zergatik',
+        body: [
+          {
+            list: [
+              'Konexio-datuak (IP helbidea barne): webgunea bisitatzen duzunean, ostatatze-hornitzaileak (Cloudflare) konexioaren datu teknikoak erregistratzen ditu, zerbitzua emateko eta haren segurtasuna bermatzeko. Oinarri juridikoa: interes legitimoa (webgunearen segurtasuna eta funtzionamendua).',
+              `Posta elektronikoa: ${EMAIL} helbidera idazten badiguzu, zure mezuko datuak zuri erantzuteko bakarrik erabiliko ditugu. Oinarri juridikoa: gurekin harremanetan jartzean ematen duzun baimena.`,
+              'Bisiten zenbaketa (Cloudflare Web Analytics): ikusitako orriak eta bisitak zenbatzen ditugu, datu agregatuekin: orria, herrialdea, zein webgunetatik iritsi zaren, gailu mota, nabigatzailea, sistema eragilea eta kargatzeko denbora. Ez du cookierik erabiltzen, ez du ezer gordetzen zure nabigatzailean eta ez du balio zu identifikatzeko. Zenbat jende sartzen den jakiteko bakarrik erabiltzen dugu, eta azken sei hilabeteetako datuak kontsulta ditzakegu. Oinarri juridikoa: interes legitimoa (webgunearen erabilera ezagutzea).',
+            ],
+          },
+          'Ez dugu daturik biltzen publizitaterako edo profilak egiteko.',
+        ],
+      },
+      {
+        heading: 'Hornitzaileak eta transferentziak',
+        body: [
+          'Ostatatzea, banaketa eta bisiten zenbaketa: Cloudflare. Datuak Europako Esparru Ekonomikotik kanpoko zerbitzarietan trata daitezke (adibidez, AEBn), DBEOk aurreikusitako berme egokiekin (kontratu-klausula tipoak / EB-AEB datuen pribatutasun-esparrua).',
+          'Musika-erreproduzigailua: «Entzun Spotifyn» sakatzen baduzu, Spotifyren erreproduzigailu bat kargatzen da, eta horrek bere cookieak instala ditzake (ikus «Cookieak»).',
+        ],
+      },
+      {
+        heading: 'Datuak gordetzea',
+        body: [
+          'Erregistro teknikoak zerbitzuaren segurtasunerako behar den denboran gordetzen dira. Mezuak, berriz, komunikazioak irauten duen bitartean eta legeak eskatzen duen epean.',
+        ],
+      },
+      {
+        heading: 'Zure eskubideak',
+        body: [
+          `Datuetara sartzeko, zuzentzeko, ezabatzeko, aurka egiteko, mugatzeko eta eramateko eskubideak balia ditzakezu, ${EMAIL} helbidera idatzita.`,
+          'Zure eskubideak behar bezala errespetatu ez direla uste baduzu, erreklamazioa aurkez dezakezu Datuak Babesteko Espainiako Agentzian (AEPD), www.aepd.es.',
+        ],
+      },
+      {
+        heading: 'Cookieak',
+        body: [
+          'Cookie bat webgune batek zure nabigatzailean gordetzen duen fitxategi txiki bat da. Webgune honek ez du jarraipeneko edo analitikako cookie propiorik instalatzen: bisitak cookierik gabe zenbatzen dira.',
+          {
+            list: [
+              'Cookie teknikoak (Cloudflare): hornitzaileak webgunearen segurtasunerako eta funtzionamendurako ezinbestekoak diren cookieak erabil ditzake. Ez dute baimenik behar.',
+              'Hirugarrenen cookieak (Spotify): «Entzun Spotifyn» sakatzen baduzu bakarrik kargatzen dira. Une horretan, Spotifyk bere cookieak instala ditzake, bere pribatutasun-politikaren arabera.',
+            ],
+          },
+          'Horregatik ez dugu cookie-oharrik erakusten: ez dugu ezinbestekoa ez den cookierik instalatzen zuk ezer egin gabe. Cookieak blokeatu edo ezaba ditzakezu nabigatzailearen ezarpenetan.',
+        ],
+      },
+      {
+        heading: 'Aldaketak',
+        body: [
+          'Politika hau eguneratu dezakegu. Aldaketak orri honetan bertan argitaratuko ditugu, data adierazita.',
+        ],
+      },
+    ],
+    note: 'Gaztelaniazko bertsioa da juridikoki loteslea.',
+  },
+
   en: {
     title: 'Privacy & cookies',
     updated: 'Last updated: 27 December 2026.',

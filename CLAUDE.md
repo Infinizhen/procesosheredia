@@ -1,7 +1,7 @@
 # procesosheredia — project guide
 
 Website for the music artist **Antonio Procesos Heredia** (procesosheredia.com).
-A **static SPA, no backend**, **trilingual** (es / en / ja). SEO & AI readability via rich
+A **static SPA, no backend**, in **six languages** (es / ca / gl / eu / en / ja). SEO & AI readability via rich
 static metadata + JSON-LD (full SSG was evaluated and **deferred** — see "Status & next steps").
 
 ## Core principle: Test-Driven Development (TDD)
@@ -124,8 +124,13 @@ Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Internationalization (i18n)
 
-- Trilingual: **es-ES**, **en-US**, **ja** (`react-i18next`; strings in `src/i18n/resources/`).
-- URLs are **prefixed**: `/es`, `/en`, `/ja` (+ `/es/releases`, `/es/releases/:slug`, `/es/bio`,
+- Six languages: **es-ES** (the original), **ca-ES**, **gl-ES**, **eu-ES**, **en-US**, **ja**
+  (`react-i18next`; strings in `src/i18n/resources/`). The list lives in `src/i18n/locales.ts`; a new
+  one also needs its texts here, in `src/content/legal.ts` and in `src/portones/`, plus a `Flag`.
+- Catalan, Galician and Basque are translated **from the Spanish**, not from the English.
+- Dates in ca / gl / eu are written by hand in `formatReleaseDate`: Chrome has no Galician or Basque
+  in `Intl` and would show another language without warning.
+- URLs are **prefixed**: `/es`, `/ca`, `/gl`, `/eu`, `/en`, `/ja` (+ `/es/releases`, `/es/releases/:slug`, `/es/bio`,
   …). Bare `/` autodetects the visitor's language and redirects; **fallback is English** (`/en`).
   `/portones` does the same: it's the address shown at the end of the Glutamato videoclip, so keep it working.
 - Per-page `<html lang>`, accessible language switcher with `hreflang`, language driven by the
@@ -139,7 +144,7 @@ production**.
 **Done & deployed:** DNS → Cloudflare (email intact at Nominalia, DNSSEC on), Pages +
 test-gated CI/CD, custom domain (apex + `www`→apex 301), accessibility (axe component + E2E
 incl. WCAG 2.2 AA target-size) + **Lighthouse CI** gate (`lighthouserc.cjs`), **i18n**
-(trilingual), **SEO** (React 19 metadata via `src/components/Seo.tsx`, JSON-LD `MusicGroup`,
+(six languages), **SEO** (React 19 metadata via `src/components/Seo.tsx`, JSON-LD `MusicGroup`,
 generated `sitemap.xml`, allow-all `robots.txt`), the **dark / charcoal / brutalist redesign**
 (self-hosted fonts Aguafina/Alike/Wallpoet — see `DESIGN.md`), the **Spotify player**
 (privacy-friendly click-to-load facade), a **Biografía** section, a footer (social:
@@ -181,7 +186,7 @@ button reads as a real clear, not a glitch.
 full-screen retro-futurist desktop, outside `LangLayout`, `noindex`, lazy-loaded and linked
 from the nav ("Cortijo") and the album's page (`toy` in `releases.ts`,
 drawn by `ToyLink` as a monitor that switches itself on). All in `src/portones/`: `desk.ts` (pure, unit-tested reducer: windows, users,
-plot), `copy.ts` + `copy.{es,en,ja}.ts` (every word, per language; song titles and lyrics stay
+plot), `copy.ts` + `copy.<lang>.ts` (every word, per language; song titles and lyrics stay
 in Spanish), `pixels.ts` (icons as text), `photos.ts` + `manu/` (Manu's twelve photos),
 `antonio/` (his six, plus the seven of Paquita's audition in `casting/`, named by the camera) and
 `criatura/` (seven of the monkey, next to Antonio's diary in Proyectos > "investigación criatura", told

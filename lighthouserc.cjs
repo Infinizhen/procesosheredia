@@ -11,6 +11,9 @@ module.exports = {
       startServerReadyPattern: 'http://localhost',
       url: [
         'http://localhost:4173/es',
+        'http://localhost:4173/ca',
+        'http://localhost:4173/gl',
+        'http://localhost:4173/eu',
         'http://localhost:4173/en',
         'http://localhost:4173/ja',
         'http://localhost:4173/es/bio',

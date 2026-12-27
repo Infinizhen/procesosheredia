@@ -1,4 +1,4 @@
-import { type LocaleCode } from '../i18n/locales'
+import { LOCALES, type LocaleCode } from '../i18n/locales'
 import { ARTIST_NAME, SITE_URL } from './seo'
 
 /**
@@ -649,10 +649,35 @@ export function spotifyAlbumEmbedUrl(id: string): string {
   return `https://open.spotify.com/embed/album/${id}`
 }
 
-/** Format an ISO date for display in the given locale. */
+const MONTHS = {
+  ca: 'gener febrer març abril maig juny juliol agost setembre octubre novembre desembre',
+  gl: 'xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro',
+  eu: 'urtarrila otsaila martxoa apirila maiatza ekaina uztaila abuztua iraila urria azaroa abendua',
+}
+
+/** Basque endings go by how the number is said: 1, 5, 10 and 15 (and the same
+    past 20, 40, 60 and 80) end in a consonant. */
+const endsInConsonant = (n: number) => [1, 5, 10, 15].includes(n % 20)
+
+/**
+ * Format an ISO date for display in the given locale. Catalan, Galician and
+ * Basque are written here: Chrome ships without the last two and would silently
+ * use the visitor's own language instead.
+ */
 export function formatReleaseDate(iso: string, locale: LocaleCode): string {
-  const bcp47 = locale === 'ja' ? 'ja-JP' : locale === 'es' ? 'es-ES' : 'en-US'
-  return new Intl.DateTimeFormat(bcp47, {
+  if (locale === 'ca' || locale === 'gl' || locale === 'eu') {
+    const [year, m, day] = iso.split('-').map(Number)
+    const month = MONTHS[locale].split(' ')[m - 1]
+    if (locale === 'gl') return `${day} de ${month} de ${year}`
+    if (locale === 'ca') {
+      const of = /^[ao]/.test(month) ? 'd’' : 'de '
+      return `${day} ${of}${month} de ${year}`
+    }
+    const ko = endsInConsonant(year % 100) ? 'eko' : 'ko'
+    // 11 (hamaika) and 31 already end in "a".
+    return `${year}${ko} ${month}ren ${day}${day % 20 === 11 ? '' : 'a'}`
+  }
+  return new Intl.DateTimeFormat(LOCALES[locale].htmlLang, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

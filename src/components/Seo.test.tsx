@@ -57,6 +57,9 @@ describe('Seo', () => {
       )
       expect(hrefs).toEqual({
         'es-ES': 'https://procesosheredia.com/es/bio',
+        'ca-ES': 'https://procesosheredia.com/ca/bio',
+        'gl-ES': 'https://procesosheredia.com/gl/bio',
+        'eu-ES': 'https://procesosheredia.com/eu/bio',
         'en-US': 'https://procesosheredia.com/en/bio',
         ja: 'https://procesosheredia.com/ja/bio',
         'x-default': 'https://procesosheredia.com/en/bio',

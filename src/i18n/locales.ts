@@ -1,5 +1,8 @@
 export const LOCALES = {
   es: { htmlLang: 'es-ES', ogLocale: 'es_ES', label: 'Español' },
+  ca: { htmlLang: 'ca-ES', ogLocale: 'ca_ES', label: 'Català' },
+  gl: { htmlLang: 'gl-ES', ogLocale: 'gl_ES', label: 'Galego' },
+  eu: { htmlLang: 'eu-ES', ogLocale: 'eu_ES', label: 'Euskara' },
   en: { htmlLang: 'en-US', ogLocale: 'en_US', label: 'English' },
   ja: { htmlLang: 'ja', ogLocale: 'ja_JP', label: '日本語' },
 } as const

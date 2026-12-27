@@ -3,6 +3,9 @@ import AxeBuilder from '@axe-core/playwright'
 
 for (const path of [
   '/es',
+  '/ca',
+  '/gl',
+  '/eu',
   '/en',
   '/ja',
   '/es/releases',

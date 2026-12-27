@@ -13,6 +13,7 @@ import {
   isUpcoming,
   type Release,
 } from './releases'
+import type { LocaleCode } from '../i18n/locales'
 
 describe('releases data', () => {
   it('every release has well-formed fields', () => {
@@ -105,6 +106,29 @@ describe('releases data', () => {
     expect(ja).toMatch(/年/) // year marker — confirms the ja locale is applied
 
     expect(es).not.toBe(en)
+  })
+
+  it('writes the date itself where browsers can’t (Chrome has no gl or eu)', () => {
+    const dates = (locale: LocaleCode) =>
+      ['2026-05-07', '2027-01-15', '2030-12-31'].map((iso) =>
+        formatReleaseDate(iso, locale),
+      )
+    expect(dates('ca')).toEqual([
+      '7 de maig de 2026',
+      '15 de gener de 2027',
+      '31 de desembre de 2030',
+    ])
+    expect(dates('gl')).toEqual([
+      '7 de maio de 2026',
+      '15 de xaneiro de 2027',
+      '31 de decembro de 2030',
+    ])
+    expect(dates('eu')).toEqual([
+      '2026ko maiatzaren 7a',
+      '2027ko urtarrilaren 15a',
+      '2030eko abenduaren 31',
+    ])
+    expect(formatReleaseDate('2026-04-01', 'ca')).toBe('1 d’abril de 2026')
   })
 
   it('builds MusicAlbum JSON-LD linked to the artist', () => {

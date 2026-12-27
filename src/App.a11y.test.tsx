@@ -6,6 +6,9 @@ import { findA11yViolations } from './test/axe'
 describe('accessibility (axe, component)', () => {
   for (const path of [
     '/es',
+    '/ca',
+    '/gl',
+    '/eu',
     '/en',
     '/ja',
     '/es/releases',

@@ -60,7 +60,7 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
   brutalist "frame".
 - **Sticky header**: brand (name, Aguafina) · nav (uppercase sans, animated underline) ·
   language switcher (flag only; the language name is the `visually-hidden` accessible label).
-  On phones it collapses to **two rows** — brand + switcher share the top row, the nav drops to
+  On phones and tablets it collapses to **two rows** — brand + switcher share the top row, the nav drops to
   its own full-width row below.
 - **Footer**: social icon links · email · credit, separated by a top hairline. On phones it
   collapses to **two rows** — social + email together, the credit/legal line centered below.
@@ -68,7 +68,8 @@ small, uppercase, letter-spaced Wallpoet in the accent color; page titles are Al
 
 ## Components
 
-- **Language switcher** — flag (decorative SVG, `aria-hidden`) + the language name (the
+- **Language switcher** — six flags that share the room the header leaves them (24–42px wide each,
+  taller under the thumb on phones). Each is a flag (decorative SVG, `aria-hidden`) + the language name (the
   accessible label); active locale marked with `aria-current` and a chip outline.
 - **Social links** — Spotify / Instagram / TikTok as icon links, each with an accessible name
   ("Instagram (opens in a new tab)"), `rel="noopener noreferrer"`, ≥44px targets.

@@ -6,7 +6,7 @@ Official website for the music artist **Antonio Procesos Heredia**.
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Live](https://img.shields.io/badge/live-procesosheredia.com-c4a7ff.svg)](https://procesosheredia.com)
 
-A small, fast, **trilingual** (Spanish · English · Japanese) single-page site.
+A small, fast, **six-language** (Spanish · Catalan · Galician · Basque · English · Japanese) single-page site.
 It is a **static SPA with no backend** — built for speed, accessibility, and
 machine/AI readability. There is no database, no profiling, and no non-essential
 cookies: visits are counted with Cloudflare Web Analytics, which uses none.
@@ -18,7 +18,7 @@ cookies: visits are counted with Cloudflare Web Analytics, which uses none.
 
 - **[React 19](https://react.dev/)** + **[TypeScript](https://www.typescriptlang.org/)**
 - **[Vite](https://vite.dev/)** — dev server & production build
-- **[React Router](https://reactrouter.com/)** — language-prefixed routing (`/es`, `/en`, `/ja`)
+- **[React Router](https://reactrouter.com/)** — language-prefixed routing (`/es`, `/ca`, `/gl`, `/eu`, `/en`, `/ja`)
 - **[react-i18next](https://react.i18next.com/)** — internationalization
 - **React 19 document metadata** — per-language `<title>`/description, JSON-LD,
   Open Graph/Twitter, canonical + `hreflang` (no SSR; see [SEO & AI](#accessibility-seo--ai))
@@ -36,7 +36,7 @@ src/
   components/  reusable UI (Seo, SiteFooter, LanguageSwitcher, SpotifyEmbed, TiltCover, …)
   lib/         pure logic / helpers (contact, seo, sitemap, social, releases)
   content/     long-form copy (legal text)
-  i18n/        config + per-language string resources (es / en / ja)
+  i18n/        config + per-language string resources (es / ca / gl / eu / en / ja)
   hooks/       custom hooks
   test/        test setup, helpers, fixtures
   App.tsx · main.tsx
@@ -63,7 +63,7 @@ npm run dev     # start the dev server with HMR
 ```
 
 Then open the printed local URL. The bare `/` autodetects your browser language
-and redirects to `/es`, `/en`, or `/ja` (fallback: English).
+and redirects to `/es`, `/ca`, `/gl`, `/eu`, `/en` or `/ja` (fallback: English).
 
 ## Commands
 
@@ -108,9 +108,10 @@ it tests behavior, not implementation, and enforces accessibility for free.
 
 ## Internationalization
 
-Trilingual: **es-ES**, **en-US**, **ja** (strings live in `src/i18n/resources/`).
+Six languages: **es-ES**, **ca-ES**, **gl-ES**, **eu-ES**, **en-US**, **ja** (strings live in
+`src/i18n/resources/`).
 
-- URLs are **prefixed**: `/es`, `/en`, `/ja` (+ `/es/bio`, …).
+- URLs are **prefixed**: `/es`, `/ca`, `/gl`, `/eu`, `/en`, `/ja` (+ `/es/bio`, …).
 - Bare `/` autodetects the visitor's language and redirects (fallback: English).
 - Per-page `<html lang>`, an accessible language switcher, and `hreflang`
   alternates. Language is driven entirely by the URL.

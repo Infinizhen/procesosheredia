@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { renderAppAt } from '../test/renderApp'
 import { findA11yViolations } from '../test/axe'
 import { COPY } from './copy'
-import { type LocaleCode, LOCALES } from '../i18n/locales'
+import { LOCALES, LOCALE_CODES, type LocaleCode } from '../i18n/locales'
 
 const icon = (name: string | RegExp) => screen.getByRole('button', { name })
 
@@ -109,7 +109,9 @@ describe('the sky', () => {
   })
 })
 
-describe.each(['en', 'ja'] as const)('in another language (%s)', (lang) => {
+const OTHERS = LOCALE_CODES.filter((code) => code !== 'es')
+
+describe.each(OTHERS)('in another language (%s)', (lang) => {
   const { alerts, coupon, folders, memories, ok, titles, ui } = COPY[lang]
 
   it('speaks it from the page down to the paper coupon', async () => {

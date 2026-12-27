@@ -30,6 +30,9 @@ describe('hreflangAlternates', () => {
     const alts = hreflangAlternates('/bio')
     expect(alts).toEqual([
       { hrefLang: 'es-ES', href: 'https://procesosheredia.com/es/bio' },
+      { hrefLang: 'ca-ES', href: 'https://procesosheredia.com/ca/bio' },
+      { hrefLang: 'gl-ES', href: 'https://procesosheredia.com/gl/bio' },
+      { hrefLang: 'eu-ES', href: 'https://procesosheredia.com/eu/bio' },
       { hrefLang: 'en-US', href: 'https://procesosheredia.com/en/bio' },
       { hrefLang: 'ja', href: 'https://procesosheredia.com/ja/bio' },
       { hrefLang: 'x-default', href: 'https://procesosheredia.com/en/bio' },

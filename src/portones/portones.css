@@ -1190,6 +1190,16 @@
   .p-icon {
     width: 92px;
   }
+  .p-icons .p-icon {
+    padding-inline: 0;
+  }
+  .p-icons .p-icon__label {
+    padding-inline: 2px;
+  }
+  /* Long words (Oroitzapenak, Administrador) must fit whole. */
+  .p-icons .p-icon__label:is(:lang(ca), :lang(gl), :lang(eu)) {
+    font-size: 12px;
+  }
   .p-btn {
     min-height: 40px;
   }

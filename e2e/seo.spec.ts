@@ -17,6 +17,9 @@ test('serves a sitemap.xml covering every language', async ({ request }) => {
   const body = await res.text()
   for (const url of [
     'https://procesosheredia.com/es',
+    'https://procesosheredia.com/ca',
+    'https://procesosheredia.com/gl',
+    'https://procesosheredia.com/eu',
     'https://procesosheredia.com/en',
     'https://procesosheredia.com/ja',
     'https://procesosheredia.com/es/releases',

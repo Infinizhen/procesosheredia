@@ -9,15 +9,18 @@ import type {
   PhotoId,
 } from './photos'
 import type { IconName, MemoryName } from './pixels'
+import { ca } from './copy.ca'
 import { en } from './copy.en'
 import { es } from './copy.es'
+import { eu } from './copy.eu'
+import { gl } from './copy.gl'
 import { ja } from './copy.ja'
 
 /**
  * What Portones 4095 says, whatever the language: this file holds the shape of
  * the text and everything that doesn't change with it (icons, what the buttons
- * do). The words live in copy.es.ts — the original — and in copy.en.ts and
- * copy.ja.ts, where the jokes are rewritten rather than translated.
+ * do). The words live in copy.es.ts — the original — and in one copy.<code>.ts
+ * per language, where the jokes are rewritten rather than translated.
  */
 
 export const OS_NAME = 'Portones 4095'
@@ -292,7 +295,7 @@ export const ALERTS: Record<
   arms4: { icon: 'error' },
 }
 
-export const COPY: Record<LocaleCode, Copy> = { es, en, ja }
+export const COPY: Record<LocaleCode, Copy> = { es, ca, gl, eu, en, ja }
 
 export const CopyContext = createContext<Copy>(es)
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { LOCALE_CODES } from '../i18n/locales'
+import { LOCALE_CODES, type LocaleCode } from '../i18n/locales'
 import { ALERTS, CASTING_FILES, COPY } from './copy'
 import type { AlertId } from './desk'
 
@@ -48,7 +48,7 @@ describe.each(LOCALE_CODES)('the words of Portones in %s', (lang) => {
     // Antonio's call: nobody knows, so nothing here may give it away.
     const told = Object.values(copy.casting).join(' ')
     expect(told).not.toMatch(
-      /\b(gan[aoó]|perdi|won|wins?|lost|loses)\b|trofeo|elegid|cogid|trophy|chosen|優勝|合格|落選|トロフィー/i,
+      /\b(gan[aoó]|perdi|won|wins?|lost|loses)\b|trof[eè]|elegid|cogid|trophy|chosen|優勝|合格|落選|トロフィー|guany|perdut|triad|escollid|gañ|perdeu|elixid|irabaz|galdu|garaikur|aukeratu/i,
     )
   })
 
@@ -73,23 +73,40 @@ describe.each(LOCALE_CODES)('the words of Portones in %s', (lang) => {
   })
 })
 
-it.each(['en', 'ja'] as const)('%s is not Spanish left behind', (lang) => {
+/** What a language writes just like Spanish: every text, path aside. */
+function sameAsSpanish(lang: LocaleCode) {
   const original = new Map(texts(es))
   const same = texts(COPY[lang]).filter(
     ([path, text]) => original.get(path) === text,
   )
-  // Duende has no translation, her song keeps its title and a doctor is a doctor.
-  expect(new Set(same.map(([, text]) => text))).toEqual(
-    new Set(
-      lang === 'en'
-        ? [
-            'Duende',
-            'Entrevista con mi diálogo',
-            'doctor 1.jpg',
-            'doctor 2.jpg',
-            '',
-          ]
-        : ['Entrevista con mi diálogo', ''],
-    ),
+  return new Set(same.map(([, text]) => text))
+}
+
+it.each(['en', 'ja', 'eu'] as const)(
+  '%s is not Spanish left behind',
+  (lang) => {
+    // Duende has no translation, her song keeps its title and a doctor is a doctor.
+    expect(sameAsSpanish(lang)).toEqual(
+      new Set([
+        ...(lang === 'en' ? ['Duende', 'doctor 1.jpg', 'doctor 2.jpg'] : []),
+        'Entrevista con mi diálogo',
+        '',
+      ]),
+    )
+  },
+)
+
+it.each(['ca', 'gl'] as const)('%s has no sentence left in Spanish', (lang) => {
+  // Neighbours: they share plenty of single words, but hardly a phrase.
+  const phrases = [...sameAsSpanish(lang)].filter(
+    (text) => text.split(' ').length > 3,
+  )
+  expect(phrases.sort()).toEqual(
+    [
+      ...(lang === 'gl'
+        ? ['Brazos tensores para guitarra', 'casting superidol paquita jaen']
+        : []),
+      'Entrevista con mi diálogo',
+    ].sort(),
   )
 })

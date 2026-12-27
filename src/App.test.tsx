@@ -32,6 +32,16 @@ describe('i18n routing', () => {
     ).toBeInTheDocument()
   })
 
+  it.each([
+    ['ca', 'Mira les cançons i les lletres'],
+    ['gl', 'Ver as cancións e as letras'],
+    ['eu', 'Ikusi abestiak eta hitzak'],
+  ])('renders the home in %s', async (lang, songs) => {
+    renderAt(`/${lang}`)
+    expect(await screen.findByRole('link', { name: songs })).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe(`${lang}-ES`)
+  })
+
   it('renders the releases index at /es/releases', async () => {
     renderAt('/es/releases')
     expect(

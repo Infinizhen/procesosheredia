@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { CASTING_FILES, COPY } from '../src/portones/copy'
+import { LOCALE_CODES } from '../src/i18n/locales'
 import { SKY } from '../src/portones/stars'
 
 const button = (page: Page, name: string) =>
@@ -18,7 +19,7 @@ async function expectAccessible(page: Page) {
   expect(violations).toEqual([])
 }
 
-for (const lang of ['es', 'en', 'ja'] as const) {
+for (const lang of LOCALE_CODES) {
   test(`Portones: the coupon prints on exactly one page, and nothing else does (${lang})`, async ({
     page,
   }) => {
@@ -270,6 +271,38 @@ test('Portones: on a phone, one tap opens a full-screen window', async ({
   await context.close()
 })
 
+test('Portones: on a phone, no icon breaks a word of its name in two', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 780 })
+  for (const lang of ['es', 'ca', 'gl', 'eu'] as const) {
+    await page.goto(`/${lang}/portones`)
+    await expect(page.locator('.p-icons .p-icon')).toHaveCount(7)
+    // The widest font a phone is likely to have.
+    if (lang !== 'es') {
+      await page.addStyleTag({
+        content: '.portones { font-family: Verdana, "DejaVu Sans" }',
+      })
+    }
+    const broken = await page
+      .locator('.p-icons .p-icon__label')
+      .evaluateAll((labels) =>
+        labels.flatMap((label) => {
+          const node = label.firstChild!
+          const range = document.createRange()
+          return [...node.textContent!.matchAll(/[\p{L}\d]+/gu)]
+            .filter(({ 0: word, index }) => {
+              range.setStart(node, index)
+              range.setEnd(node, index + word.length)
+              return range.getClientRects().length > 1
+            })
+            .map(({ 0: word }) => word)
+        }),
+      )
+    expect(broken, lang).toEqual([])
+  }
+})
+
 test('Portones: the nav and the album page lead there, and the game starts', async ({
   page,
 }) => {
@@ -297,7 +330,7 @@ test('the header nav fits in one row on a narrow phone, in every language', asyn
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 700 })
-  for (const lang of ['es', 'en', 'ja']) {
+  for (const lang of LOCALE_CODES) {
     await page.goto(`/${lang}/bio`)
     // The widest system font a phone is likely to have.
     await page.addStyleTag({

@@ -23,9 +23,15 @@ afterEach(() => vi.restoreAllMocks())
 describe('addresses without a language', () => {
   it.each([
     ['/', ['ja-JP'], '/ja'],
+    ['/', ['ca-ES', 'es-ES'], '/ca'],
+    ['/', ['gl-ES', 'es-ES'], '/gl'],
+    ['/', ['eu-ES', 'es-ES'], '/eu'],
     ['/', ['fr-FR'], '/en'],
     ['/portones', ['es-MX', 'en'], '/es/portones'],
     ['/portones', ['ja-JP'], '/ja/portones'],
+    ['/portones', ['ca-ES-valencia', 'es'], '/ca/portones'],
+    ['/portones', ['gl', 'es'], '/gl/portones'],
+    ['/portones', ['eu', 'es'], '/eu/portones'],
     ['/portones', ['fr-FR', 'es'], '/es/portones'],
     ['/portones', ['fr-FR'], '/en/portones'],
   ])('%s with %j goes to %s', async (path, languages, target) => {

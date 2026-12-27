@@ -41,6 +41,29 @@ const flags: Record<LocaleCode, ReactNode> = {
       <rect y="4" width="24" height="8" fill="#ffc400" />
     </>
   ),
+  ca: (
+    <>
+      <rect width="24" height="16" fill="#fcdd09" />
+      <path
+        d="M0 2.67H24M0 6.22H24M0 9.78H24M0 13.33H24"
+        stroke="#da121a"
+        strokeWidth="1.78"
+      />
+    </>
+  ),
+  gl: (
+    <>
+      <rect width="24" height="16" fill="#fff" />
+      <path d="M-3 -2L27 18" stroke="#0099cc" strokeWidth="4" />
+    </>
+  ),
+  eu: (
+    <>
+      <rect width="24" height="16" fill="#d52b1e" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#009b48" strokeWidth="2.4" />
+      <path d="M12 0V16M0 8H24" stroke="#fff" strokeWidth="2.4" />
+    </>
+  ),
   en: (
     <>
       <rect width="24" height="16" fill="#b22234" />

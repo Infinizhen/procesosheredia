@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { LOCALES, LOCALE_CODES } from '../src/i18n/locales'
 
 test('home (/es) loads with no console errors', async ({ page }) => {
   const errors: string[] = []
@@ -112,6 +113,73 @@ test('deep-link to /ja works and sets <html lang>', async ({ page }) => {
 
 test('"/" redirects to a localized home', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveURL(/\/(es|en|ja)$/)
+  await expect(page).toHaveURL(/\/en$/)
   await expect(page.getByRole('img', { name: /Glutamato/i })).toBeVisible()
+})
+
+for (const [locale, lang] of [
+  ['ca-ES', 'ca'],
+  ['gl-ES', 'gl'],
+  ['eu-ES', 'eu'],
+  ['es-ES', 'es'],
+]) {
+  test(`a browser in ${locale} gets "/" and "/portones" in its language`, async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ locale })
+    await page.goto('/')
+    await expect(page).toHaveURL(new RegExp(`/${lang}$`))
+    await page.goto('/portones')
+    await expect(page).toHaveURL(new RegExp(`/${lang}/portones$`))
+    await page.close()
+  })
+}
+
+test('the header never takes three rows with six languages, whatever the screen', async ({
+  page,
+}) => {
+  for (const width of [360, 390, 430, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const lang of LOCALE_CODES) {
+      await page.goto(`/${lang}/bio`)
+      await page.evaluate(() => document.fonts.ready)
+      const middles = await page
+        .locator('.brand, .lang, .site-nav')
+        .evaluateAll((parts) =>
+          parts.map((part) => {
+            const { top, height } = part.getBoundingClientRect()
+            return Math.round((top + height / 2) / 20)
+          }),
+        )
+      // On a desktop it's one row, unless the system font is a very wide one.
+      expect(
+        new Set(middles).size,
+        `${lang} at ${width}px`,
+      ).toBeLessThanOrEqual(2)
+      const flags = page.locator('.lang__btn')
+      await expect(flags).toHaveCount(LOCALE_CODES.length)
+      for (const box of await flags.evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().toJSON()),
+      )) {
+        // WCAG 2.2 AA target size, and nothing pushed off the screen.
+        expect(box.width).toBeGreaterThanOrEqual(24)
+        expect(box.height).toBeGreaterThanOrEqual(24)
+        expect(box.right).toBeLessThanOrEqual(width)
+      }
+    }
+  }
+})
+
+test('the switcher keeps the page and goes to every language', async ({
+  page,
+}) => {
+  await page.goto('/es/bio')
+  for (const code of LOCALE_CODES) {
+    await page.getByRole('link', { name: LOCALES[code].label }).click()
+    await expect(page).toHaveURL(new RegExp(`/${code}/bio$`))
+    await expect(page.locator('html')).toHaveAttribute(
+      'lang',
+      LOCALES[code].htmlLang,
+    )
+  }
 })

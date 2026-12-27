@@ -5,6 +5,9 @@ import { renderAppAt as renderAt } from './test/renderApp'
 describe('per-page SEO (integration)', () => {
   it.each([
     ['/es', 'https://procesosheredia.com/es'],
+    ['/ca', 'https://procesosheredia.com/ca'],
+    ['/gl', 'https://procesosheredia.com/gl'],
+    ['/eu', 'https://procesosheredia.com/eu'],
     ['/en', 'https://procesosheredia.com/en'],
     ['/ja', 'https://procesosheredia.com/ja'],
     ['/es/bio', 'https://procesosheredia.com/es/bio'],
