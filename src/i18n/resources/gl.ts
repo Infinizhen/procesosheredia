@@ -32,7 +32,7 @@ export default {
     lead: 'Flamenco emitido desde un futuro que xa acabou.',
     body: [
       'Antonio Procesos Heredia fai música experimental co flamenco nos ósos: un flamenco inquedo que se escapa polo pop, o djent e o jazz, e volve cambiado.',
-      'As súas cancións seguen unha mesma vida estraña: a dun andaluz transhumano que vive o día a día dun apocalipse que nunca chegou a saír nas noticias. Da consciencia gárdase copia na rede. Os drons iluminan os xasmíns sobre a eira. Unha familia nace dun glitch procedural e, aínda así, baila. As letras gardan o seu sentido xusto baixo a superficie, para que te achegues a mirar.',
+      'As súas cancións seguen unha mesma vida estraña: a dun andaluz transhumano que vive o día a día dunha apocalipse que nunca chegou a saír nas noticias. Da consciencia gárdase copia na rede. Os drons iluminan os xasmíns sobre a eira. Unha familia nace dun glitch procedural e, aínda así, baila. As letras gardan o seu sentido xusto baixo a superficie, para que te achegues a mirar.',
       'Chámalle Cortijo Core. Chámalle Cortijo Punk. Po ancestral, alma subida á nube, e un mundo que se reinicia canción a canción.',
     ],
   },

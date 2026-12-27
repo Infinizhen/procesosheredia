@@ -2,9 +2,9 @@ export default {
   nav: {
     home: 'ホーム',
     releases: 'リリース',
-    bio: '略歴',
+    bio: 'プロフィール',
     garden: '庭',
-    portones: 'Cortijo',
+    portones: 'コルティホ',
     label: 'メイン',
   },
   garden: {
@@ -27,20 +27,20 @@ export default {
       '視差効果を減らす設定では、庭は静止画で表示されます。「ランダムに種をまく」で新しい画面を生成します。',
   },
   bio: {
-    heading: '略歴',
-    eyebrow: '彼について',
+    heading: 'プロフィール',
+    eyebrow: 'アーティストについて',
     lead: 'すでに終わってしまった未来から届くフラメンコ。',
     body: [
       'Antonio Procesos Heredia は、骨の髄までフラメンコが染み込んだ実験音楽を作る。ポップ、ジェント、ジャズの中をさまよい、別の姿になって戻ってくるフラメンコだ。',
-      '彼の楽曲は、ある奇妙なひとつの人生を追う。ニュースにもならなかった黙示録のあとの日常を生きる、トランスヒューマンなアンダルシア人の物語。意識はネットワークへとバックアップされ、ドローンが脱穀場のジャスミンを照らし、手続き的なグリッチから生まれた家族が、それでも踊る。歌詞の意味は表層のすぐ下に隠されていて、こちらから近づいて覗き込む必要がある。',
-      'それは土埃とデータフローが同時に鳴る音だ。歪みを通したコルティホのカンテ、メソポタミアの女神とミックステープを聴けと迫る悪魔が同じ一節を分け合う。郷愁でもなく、純粋なSFでもない。訛りを保ったまま再起動する、古い世界の響きだ。',
+      '彼の楽曲は、ある奇妙なひとつの人生を追う。ニュースにもならなかった黙示録のさなかの日常を生きる、トランスヒューマンなアンダルシア人の物語。意識はネットワークへとバックアップされ、ドローンが脱穀場のジャスミンを照らし、プロシージャルなグリッチから生まれた家族が、それでも踊る。歌詞の意味は表層のすぐ下に隠されていて、こちらから近づいて覗き込む必要がある。',
+      'それは土埃とデータフローが同時に鳴る音だ。歪みを通したコルティホのカンテ。メソポタミアの女神と、ミックステープを聴けと迫る悪魔とが、同じ一節を分け合う。郷愁でもなく、純粋な SF でもない。訛りを保ったまま再起動する、古い世界の響きだ。',
       'Cortijo Core と呼んでもいい。Cortijo Punk と呼んでもいい。古の土埃、クラウドへ上げられた魂、そして一曲ごとに再起動していく世界。',
     ],
   },
   notFound: { heading: '404', message: 'ページが見つかりません。' },
   language: { label: '言語' },
   music: {
-    heading: '視聴',
+    heading: '聴く',
     loadPlayer: 'Spotify で聴く',
     playerTitle: 'Spotify プレーヤー — Antonio Procesos Heredia',
   },
@@ -55,16 +55,16 @@ export default {
     watchOnYouTube: 'YouTube で見る',
     videoTitle: 'ビデオ：{{title}}',
     outNow: '配信中',
-    upcoming: '近日公開',
-    available: '{{date}} 配信',
+    upcoming: '近日配信',
+    available: '{{date}}配信',
     viewRelease: 'リリースを見る',
     viewAll: 'すべてのリリースを見る',
     backToReleases: 'リリース一覧へ戻る',
     coverAlt: '「{{title}}」のジャケット',
-    metaDescription: '「{{title}}」 — Antonio Procesos Heredia の楽曲。',
+    metaDescription: '「{{title}}」— Antonio Procesos Heredia の作品。',
     playerTitle: 'Spotify プレーヤー：{{title}}',
-    listenAll: '全プラットフォームで聴く',
-    presaveAll: '全プラットフォームで予約保存',
+    listenAll: '各音楽配信サービスで聴く',
+    presaveAll: '各音楽配信サービスでプリセーブ',
     toy: {
       title: 'コルティホのパソコンを起動しよう',
       text: '時の神と戦うゲーム、開かない日記、そしてごみ箱の中の「死」。',
@@ -91,14 +91,14 @@ export default {
     paquita: {
       // Home copy for the Paquita EP — a gamberro, surreal narrative invite.
       tagline:
-        '彼女はアイドルになりたかった。彼はとっくにどんちゃん騒ぎ。ふたりと一緒に、夢と不安、そしてあってはならなかった運命をめぐるシュールな旅へ。',
-      cta: 'EPを見る',
+        '彼女はアイドルになりたかった。彼はとっくにどんちゃん騒ぎ。ふたりと一緒に、夢と恐れ、そしてあってはならなかった運命をめぐるシュールな旅へ。',
+      cta: 'EP を見る',
     },
   },
   footer: {
     socialLabel: 'ソーシャルメディア',
     email: 'メールする',
-    newTab: '(新しいタブで開く)',
+    newTab: '（新しいタブで開く）',
     privacy: 'プライバシー',
   },
   seo: {
@@ -113,9 +113,9 @@ export default {
         'Antonio Procesos Heredia のすべてのリリース：シングル、EP、アルバム。',
     },
     bio: {
-      title: '略歴 — Antonio Procesos Heredia',
+      title: 'プロフィール — Antonio Procesos Heredia',
       description:
-        'Antonio Procesos Heredia の略歴：その歩みと音楽作品について。',
+        'Antonio Procesos Heredia のプロフィール：その歩みと音楽作品について。',
     },
     notFound: { title: 'ページが見つかりません — Antonio Procesos Heredia' },
     garden: { title: '百合の庭 — Antonio Procesos Heredia' },

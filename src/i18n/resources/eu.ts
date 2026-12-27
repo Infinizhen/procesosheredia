@@ -33,7 +33,7 @@ export default {
     body: [
       'Antonio Procesos Herediak musika esperimentala egiten du, flamenkoa hezurretan daramala. Flamenko urduri bat da: popera, djentera eta jazzera ihes egiten du, eta aldatuta itzultzen da.',
       'Haren abestiek bizitza arraro bakar bati jarraitzen diote: andaluziar transhumano batenari. Albistegietan inoiz agertu ez zen apokalipsi baten egunerokoa bizi du. Kontzientziaren kopia sarean gordetzen da. Droneek larraineko jasminak argitzen dituzte. Familia bat glitch prozedural batetik jaiotzen da eta, hala ere, dantzan egiten du. Hitzek azalaren azpi-azpian gordetzen dute esanahia, zu hurbildu eta begiratzeko.',
-      'Deitu Cortijo Core. Deitu Cortijo Punk. Arbasoen hautsa, hodeira igotako arima, eta abestiz abesti berrabiarazten den mundu bat.',
+      'Dei iezaiozu Cortijo Core. Dei iezaiozu Cortijo Punk. Arbasoen hautsa, hodeira igotako arima, eta abestiz abesti berrabiarazten den mundu bat.',
     ],
   },
   notFound: { heading: '404', message: 'Ez da orria aurkitu.' },
@@ -67,7 +67,7 @@ export default {
     presaveAll: 'Gorde aldez aurretik plataforma guztietan',
     toy: {
       title: 'Piztu cortijoko ordenagailua',
-      text: 'Denboraren jainkoaren aurkako joko bat, irekitzen ez den egunkari bat eta heriotza zakarrontzian.',
+      text: 'Denboraren jainkoaren aurkako joko bat, irekitzen ez den egunkari pertsonal bat eta heriotza zakarrontzian.',
       cta: 'Piztu',
     },
     kind: { single: 'Singlea', ep: 'EPa', album: 'Albuma' },
@@ -86,7 +86,7 @@ export default {
     glutamato: {
       // Home copy for the album; the sack itself carries title and name.
       tagline:
-        'Cortijoan jada ez da inor hiltzen, duendea harpidetza bidez ordaintzen da eta Manuk ia bi mila urte daramatza triste. Igo hona, freskotan ederki egoten da eta.',
+        'Cortijoan jada ez da inor hiltzen, duendea harpidetza bidez ordaintzen da eta Manuk ia bi mila urte daramatza triste. Igo hona, freskuran ederki egoten da eta.',
       cta: 'Ikusi abestiak eta hitzak',
     },
     paquita: {
@@ -98,7 +98,7 @@ export default {
   },
   footer: {
     socialLabel: 'Sare sozialak',
-    email: 'Idatzi iezadazu',
+    email: 'Idatz iezadazu',
     newTab: '(fitxa berri batean irekitzen da)',
     privacy: 'Pribatutasuna',
   },

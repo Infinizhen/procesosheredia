@@ -189,7 +189,7 @@ export const gl: Copy = {
   },
   switching: {
     manu: ['Pechando a sesión de Antonio…', 'Espertando a Manu. Non quería.'],
-    antonio: ['Deixando a Manu co seu…', 'Avisando a Antonio…'],
+    antonio: ['Deixando a Manu coas súas cousas…', 'Avisando a Antonio…'],
   },
   memories: {
     olivos: 'as oliveiras.jpg',
@@ -202,15 +202,15 @@ export const gl: Copy = {
   photos: {
     bautizo: {
       name: 'o meu bautizo 1987.jpg',
-      alt: 'Porta da igrexa dunha vila branca. Unha madriña de azul ergue un bebé con faldrón e unha guedella negra que lle tapa a fronte. O brazo de alguén cólase por diante.',
+      alt: 'Porta da igrexa dunha vila branca. Unha madriña de azul ergue un bebé con faldrón e un guedello negro que lle tapa a fronte. O brazo de alguén métese por diante.',
     },
     comunion: {
       name: 'comuñon (non queria) 1996.jpg',
-      alt: 'Banquete de comuñón. Un neno vestido de mariñeiro, con perrera negra e moi serio, mira o seu xeado mentres os maiores brindan por riba del.',
+      alt: 'Banquete de comuñón. Un neno vestido de mariñeiro, con floco negro e moi serio, mira o seu xeado mentres os maiores brindan por riba del.',
     },
     yo: {
       name: 'eu.jpg',
-      alt: 'Retrato de Manu adolescente con suadoiro negro, perrera e cara de sono, sobre fondo gris.',
+      alt: 'Retrato de Manu adolescente con suadoiro negro, floco e cara de sono, sobre fondo gris.',
     },
     valvulas: {
       name: 'as valvulas (mama para xa) 2002.jpg',
@@ -222,7 +222,7 @@ export const gl: Copy = {
     },
     playa: {
       name: 'praia outra vez 2341.jpg',
-      alt: 'Praia chea de familias. Manu, de negro e coa carapucha posta, sentado baixo un parasol cun anaco de sandía. Un dedo tapa unha esquina.',
+      alt: 'Praia chea de familias. Manu, de negro e coa carapucha posta, sentado baixo un parasol cunha tallada de sandía. Un dedo tapa unha esquina.',
     },
     fiesta: {
       name: 'festa tia tere 2987.jpg',
@@ -246,7 +246,7 @@ export const gl: Copy = {
     },
     plaza: {
       name: 'a praza, nada 4095.jpg',
-      alt: 'Praza dunha vila ao anoitecer, despois de chover. Manu, xa maior e con canas, fuma nun banco mirando ao chan. Ao seu carón, un amigo con coleta e camiseta de Alcoi lía un cigarro mentres lle fala.',
+      alt: 'Praza dunha vila ao anoitecer, despois de chover. Manu, xa maior e con canas, fuma nun banco mirando ao chan. Ao seu carón, un amigo con coleta e camiseta de Alcoi lea un cigarro mentres lle fala.',
     },
   },
   antonio: {
@@ -277,14 +277,14 @@ export const gl: Copy = {
   },
   casting: {
     tractor:
-      'Está amencendo. No retrovisor dun tractor, Paquita, cun rulo na perrera e unha chaqueta de faena enriba das lentexoulas, pinta un ollo e fai a foto á vez. Detrás hai unha galiña.',
+      'Está amencendo. No retrovisor dun tractor, Paquita, cun rolo no floco e unha chaqueta de traballo enriba das lentexoulas, píntase un ollo e faise a foto á vez. Detrás hai unha galiña.',
     azada:
-      'Unha eira cunha antena parabólica xigante ao fondo. Paquita, con top de lentexoulas, saia negra e botas de traballo, canta usando de micrófono o mango dun sacho e sinala a cámara. No chan hai unha cruz de cinta vermella e, sobre unha bala de palla, un radiocasete.',
+      'Unha eira cunha antena parabólica xigante ao fondo. Paquita, con top de lentexoulas, saia negra e botas de traballo, canta usando de micrófono o mango dun sacho e sinala a cámara. No chan hai unha cruz de cinta vermella e, sobre unha bala de palla, unha radiocasete.',
     remate:
       'A mesma eira. Paquita remata un xiro á pata coxa, xusto enriba da cruz, co sacho nunha man e dous dedos en uve xunto ao ollo.',
-    cola: 'A entrada dun auditorio municipal, nun día gris e mollado. Baixo unha pancarta de «Casting Superidol Jaén» fan cola, cos seus dorsais, un robot con perruca, un rapaz con tupé, unha señora de negro, un home con gorra e traxe branco e tres mulleres coa mesma saia rosa.',
+    cola: 'A entrada dun auditorio municipal, nun día gris e mollado. Baixo unha pancarta de «Casting Superidol Jaén» fan cola, cos seus dorsais, un robot con perruca, un rapaz con topete, unha señora de negro, un home con gorra e traxe branco e tres mulleres coa mesma saia rosa.',
     dorsal:
-      'Na mesma escalinata, Paquita pousa co dorsal 197, chaquetiña vermella, saia turquesa de lunares e botas de campo. Nunha bolsa de plástico leva unhas botas brancas de tacón. Un dedo tapa unha esquina.',
+      'Na mesma escalinata, Paquita posa co dorsal 197, chaquetiña vermella, saia turquesa de lunares e botas de campo. Nunha bolsa de plástico leva unhas botas brancas de tacón. Un dedo tapa unha esquina.',
     jurado:
       'O auditorio, visto ás agachadas desde detrás do pano. O home do traxe branco canta coa man no peito. Na mesa do xurado están unha señora de vermello co pelo cardado, un home de chaqueta morada que parece durmido e un ordenador vello cun 4 na pantalla.',
     actuacion:
@@ -301,7 +301,7 @@ export const gl: Copy = {
     },
     criatura3: {
       name: 'criatura 03.jpg',
-      alt: 'Vista desde un coche, con raias de cinta de vídeo. Xunto a unha furgoneta chea de sacos de sal, unha señora con bata rosa e a bolsa da compra regatéalle ao mono, que agarda coa man aberta.',
+      alt: 'Vista desde un coche, con raias de cinta de vídeo. Xunto a unha furgoneta chea de sacos de sal, unha señora con bata rosa e a bolsa da compra regatea co mono, que agarda coa man aberta.',
     },
     bando: {
       name: 'bando.jpg',
@@ -309,7 +309,7 @@ export const gl: Copy = {
     },
     doctor1: {
       name: 'doutor 1.jpg',
-      alt: 'Unha cova cun laboratorio de campaña. Un doutor calvo, de barba negra, está atordoado nunha cadeira de plástico, cunha bota fóra. Ao seu carón, o mono toma notas nun caderno.',
+      alt: 'Unha cova cun laboratorio de campaña. Un doutor calvo, de barba negra, está atordado nunha cadeira de plástico, cunha bota fóra. Ao seu carón, o mono toma notas nun caderno.',
     },
     doctor2: {
       name: 'doutor 2.jpg',
@@ -333,10 +333,10 @@ Día 8
 Existe. Criatura 01. Máis de dous metros, pelo por todas partes e un gorro vermello. Levou un saco de sal. Non correu.
 
 Día 11
-Seguín o regueiro de sal monte arriba ata un río. Criatura 02. Frega dúas pedras enriba dun barreño. Leva así catro horas. O dedo é meu.
+Seguín o rastro de sal monte arriba ata un río. Criatura 02. Frega dúas pedras enriba dun barreño. Leva así catro horas. O dedo é meu.
 
 Día 16
-Criatura 03. Estaba na beiravía, cunha furgoneta, vendéndolle o sal a unha señora. Ela regateáballe.
+Criatura 03. Estaba na beiravía, cunha furgoneta, vendéndolle o sal a unha señora. Ela regateaba con el.
 
 Día 17
 Falei coa señora. Di que é un mono, que se chama Glutamato e que lle compra desde hai anos, coma todas. Que se eu non o sabía.
@@ -399,7 +399,7 @@ Flipei pepiniños en Dolby Surround. Hai foto.`,
       cpu: 'Non responde',
       time: '1.985 anos',
     },
-    fringe: { name: 'perrera.dll', cpu: '50 %', time: 'media cara' },
+    fringe: { name: 'floco.dll', cpu: '50 %', time: 'media cara' },
     valves: { name: 'valvulas_fronte.sys', cpu: '1 %', time: 'estética' },
   },
   titles: {
@@ -503,7 +503,7 @@ Flipei pepiniños en Dolby Surround. Hai foto.`,
     number: 'Cupón n.º',
     credit: [
       'Isto é parte dun disco. Non mande cartos a ninguén.',
-      'Ou si, eu non son quen para dicirlle o que debe facer.',
+      'Ou si, eu non son ninguén para dicirlle o que debe facer.',
     ],
   },
   game: {
@@ -517,14 +517,14 @@ Flipei pepiniños en Dolby Surround. Hai foto.`,
     label: 'Xogo: frechas para moverse, espazo para saltar',
     loop: 'Outro verso en bucle',
     intro:
-      'O deus do tempo tente metido nun verso que non acaba. Sube ao cortijo antes de que o rebobine.',
+      'O deus do tempo meteute nun verso que non acaba. Sube ao cortijo antes de que o rebobine.',
     clocks:
       'Os reloxos son os seus mortos. Písaos: alongan o verso e deixan os ósos para que fagas unha escaleira. Se os pisas a contratempo, cando se acenden, valen o dobre.',
     keys: 'Frechas para moverte, espazo para saltar.',
     start: 'Subir ao cortijo',
     wonTitle: 'O tempo parou',
     result: (verses, time) => `Versos: ${verses}. Tempo: ${time}.`,
-    won: 'Detrás da nai de todos os reloxos hai un cable. Vai a un adaptador de carga ortopédico-universal.',
+    won: 'Detrás da nai de todos os reloxos hai un cable. Vai dar a un adaptador de carga ortopédico-universal.',
     unplug: 'Desenchufalo',
     left: 'Esquerda',
     right: 'Dereita',

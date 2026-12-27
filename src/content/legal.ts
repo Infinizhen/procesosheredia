@@ -177,8 +177,8 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
           {
             list: [
               'Datos de conexión (incluído o enderezo IP): cando visitas a web, o provedor de aloxamento (Cloudflare) rexistra datos técnicos da conexión para prestar o servizo e garantir a súa seguridade. Base xurídica: interese lexítimo (seguridade e funcionamento do sitio).',
-              `Correo electrónico: se nos escribes a ${EMAIL}, trataremos os datos da túa mensaxe coa única finalidade de responderche. Base xurídica: o teu consentimento ao contactarnos.`,
-              'Reconto de visitas (Cloudflare Web Analytics): contamos páxinas vistas e visitas con datos agregados: páxina, país, web desde a que se chega, tipo de dispositivo, navegador, sistema operativo e tempo de carga. Non usa cookies, non garda nada no teu navegador e non serve para identificarte. Usámolo só para saber canta xente entra, e podemos consultalo ata seis meses atrás. Base xurídica: interese lexítimo (coñecer o uso do sitio).',
+              `Correo electrónico: se nos escribes a ${EMAIL}, trataremos os datos da túa mensaxe coa única finalidade de responderche. Base xurídica: o teu consentimento ao contactares connosco.`,
+              'Contaxe de visitas (Cloudflare Web Analytics): contamos páxinas vistas e visitas con datos agregados: páxina, país, web desde a que se chega, tipo de dispositivo, navegador, sistema operativo e tempo de carga. Non usa cookies, non garda nada no teu navegador e non serve para identificarte. Usámolo só para saber canta xente entra, e podemos consultalo ata seis meses atrás. Base xurídica: interese lexítimo (coñecer o uso do sitio).',
             ],
           },
           'Non recompilamos datos para publicidade nin elaboración de perfís.',
@@ -187,7 +187,7 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
       {
         heading: 'Provedores e transferencias',
         body: [
-          'Aloxamento, distribución e reconto de visitas: Cloudflare. Pode implicar o tratamento de datos en servidores fóra do Espazo Económico Europeo (p. ex., os EUA) coas garantías adecuadas previstas no RXPD (cláusulas contractuais tipo / marco de privacidade de datos UE-EUA).',
+          'Aloxamento, distribución e contaxe de visitas: Cloudflare. Pode implicar o tratamento de datos en servidores fóra do Espazo Económico Europeo (p. ex., os EUA) coas garantías adecuadas previstas no RXPD (cláusulas contractuais tipo / marco de privacidade de datos UE-EUA).',
           'Reprodutor de música: se premes «Escoitar en Spotify», cárgase un reprodutor de Spotify que pode instalar as súas propias cookies (ver «Cookies»).',
         ],
       },
@@ -245,17 +245,17 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
           {
             list: [
               'Konexio-datuak (IP helbidea barne): webgunea bisitatzen duzunean, ostatatze-hornitzaileak (Cloudflare) konexioaren datu teknikoak erregistratzen ditu, zerbitzua emateko eta haren segurtasuna bermatzeko. Oinarri juridikoa: interes legitimoa (webgunearen segurtasuna eta funtzionamendua).',
-              `Posta elektronikoa: ${EMAIL} helbidera idazten badiguzu, zure mezuko datuak zuri erantzuteko bakarrik erabiliko ditugu. Oinarri juridikoa: gurekin harremanetan jartzean ematen duzun baimena.`,
+              `Posta elektronikoa: ${EMAIL} helbidera idazten badiguzu, zure mezuko datuak zuri erantzuteko bakarrik erabiliko ditugu. Oinarri juridikoa: gurekin harremanetan jartzean ematen duzun adostasuna.`,
               'Bisiten zenbaketa (Cloudflare Web Analytics): ikusitako orriak eta bisitak zenbatzen ditugu, datu agregatuekin: orria, herrialdea, zein webgunetatik iritsi zaren, gailu mota, nabigatzailea, sistema eragilea eta kargatzeko denbora. Ez du cookierik erabiltzen, ez du ezer gordetzen zure nabigatzailean eta ez du balio zu identifikatzeko. Zenbat jende sartzen den jakiteko bakarrik erabiltzen dugu, eta azken sei hilabeteetako datuak kontsulta ditzakegu. Oinarri juridikoa: interes legitimoa (webgunearen erabilera ezagutzea).',
             ],
           },
-          'Ez dugu daturik biltzen publizitaterako edo profilak egiteko.',
+          'Ez dugu daturik biltzen, ez publizitaterako, ez profilak egiteko.',
         ],
       },
       {
         heading: 'Hornitzaileak eta transferentziak',
         body: [
-          'Ostatatzea, banaketa eta bisiten zenbaketa: Cloudflare. Datuak Europako Esparru Ekonomikotik kanpoko zerbitzarietan trata daitezke (adibidez, AEBn), DBEOk aurreikusitako berme egokiekin (kontratu-klausula tipoak / EB-AEB datuen pribatutasun-esparrua).',
+          'Ostatatzea, banaketa eta bisiten zenbaketa: Cloudflare. Datuak Europako Esparru Ekonomikotik kanpoko zerbitzarietan trata daitezke (adibidez, AEBn), DBEOk aurreikusitako berme egokiekin (kontratuetarako klausula-ereduak / EB-AEB datuen pribatutasun-esparrua).',
           'Musika-erreproduzigailua: «Entzun Spotifyn» sakatzen baduzu, Spotifyren erreproduzigailu bat kargatzen da, eta horrek bere cookieak instala ditzake (ikus «Cookieak»).',
         ],
       },
@@ -268,7 +268,7 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
       {
         heading: 'Zure eskubideak',
         body: [
-          `Datuetara sartzeko, zuzentzeko, ezabatzeko, aurka egiteko, mugatzeko eta eramateko eskubideak balia ditzakezu, ${EMAIL} helbidera idatzita.`,
+          `Datuetara irispidea izateko, datuak zuzentzeko, ezerezteko, aurka egiteko, tratamendua mugatzeko eta datuak transferitzeko eskubideak balia ditzakezu, ${EMAIL} helbidera idatzita.`,
           'Zure eskubideak behar bezala errespetatu ez direla uste baduzu, erreklamazioa aurkez dezakezu Datuak Babesteko Espainiako Agentzian (AEPD), www.aepd.es.',
         ],
       },
@@ -278,7 +278,7 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
           'Cookie bat webgune batek zure nabigatzailean gordetzen duen fitxategi txiki bat da. Webgune honek ez du jarraipeneko edo analitikako cookie propiorik instalatzen: bisitak cookierik gabe zenbatzen dira.',
           {
             list: [
-              'Cookie teknikoak (Cloudflare): hornitzaileak webgunearen segurtasunerako eta funtzionamendurako ezinbestekoak diren cookieak erabil ditzake. Ez dute baimenik behar.',
+              'Cookie teknikoak (Cloudflare): hornitzaileak webgunearen segurtasunerako eta funtzionamendurako ezinbestekoak diren cookieak erabil ditzake. Ez dute adostasunik behar.',
               'Hirugarrenen cookieak (Spotify): «Entzun Spotifyn» sakatzen baduzu bakarrik kargatzen dira. Une horretan, Spotifyk bere cookieak instala ditzake, bere pribatutasun-politikaren arabera.',
             ],
           },
@@ -367,7 +367,7 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
     title: 'プライバシーとクッキー',
     updated: '最終更新日：2026年12月27日',
     intro:
-      '本サイトはアーティスト Antonio Procesos Heredia の個人サイトです。データ収集は最小限に設計されており、プロファイリングやトラッキングクッキーは使用していません。',
+      '本サイトはアーティスト Antonio Procesos Heredia の個人サイトです。収集するデータが最小限になるよう設計されており、プロファイリングやトラッキングクッキーは使用していません。',
     sections: [
       {
         heading: '管理者',
@@ -380,18 +380,18 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
         body: [
           {
             list: [
-              '接続データ（IPアドレスを含む）：サイト閲覧時、ホスティング事業者（Cloudflare）がサービスの提供と安全確保のために技術的な接続データを記録します。法的根拠：正当な利益（サイトのセキュリティと運用）。',
-              `メール：${EMAIL} にご連絡いただいた場合、返信のためにメッセージの内容のみを取り扱います。法的根拠：お問い合わせによる同意。`,
-              'アクセス数の計測（Cloudflare Web Analytics）：ページビュー数と訪問数を、集計データ（ページ、国、参照元サイト、デバイスの種類、ブラウザ、OS、読み込み時間）で計測します。クッキーは使用せず、ブラウザには何も保存せず、個人の特定にも使えません。どのくらいの方が訪れているかを知るためだけに利用し、過去6か月分まで参照できます。法的根拠：正当な利益（サイトの利用状況の把握）。',
+              '接続データ（IP アドレスを含む）：サイト閲覧時、ホスティング事業者（Cloudflare）がサービスの提供と安全確保のために技術的な接続データを記録します。法的根拠：正当な利益（サイトのセキュリティと運用）。',
+              `メール：${EMAIL} にご連絡いただいた場合、メッセージに含まれるデータは返信の目的にのみ取り扱います。法的根拠：お問い合わせをもって示されたご本人の同意。`,
+              'アクセス数の計測（Cloudflare Web Analytics）：ページビュー数と訪問数を、集計データ（ページ、国、参照元サイト、デバイスの種類、ブラウザ、OS、読み込み時間）で計測します。クッキーは使用せず、ブラウザには何も保存せず、個人の特定にも使えません。どのくらいの方が訪れているかを知るためだけに利用し、過去 6 か月分まで参照できます。法的根拠：正当な利益（サイトの利用状況の把握）。',
             ],
           },
           '広告やプロファイリングのためのデータ収集は行いません。',
         ],
       },
       {
-        heading: '提供事業者と国外移転',
+        heading: 'サービス提供事業者と EEA 域外への移転',
         body: [
-          'ホスティング、配信およびアクセス数の計測：Cloudflare。欧州経済領域（EEA）外（例：米国）のサーバーでの処理を伴う場合がありますが、GDPR が定める適切な保護措置（標準契約条項／EU・米国データプライバシーフレームワーク）に基づきます。',
+          'ホスティング、配信およびアクセス数の計測：Cloudflare。欧州経済領域（EEA）域外（米国など）のサーバーでの処理を伴う場合がありますが、GDPR が定める適切な保護措置（標準契約条項／EU・米国データプライバシーフレームワーク）に基づきます。',
           '音楽プレーヤー：「Spotify で聴く」を押すと Spotify のプレーヤーが読み込まれ、独自のクッキーが設定される場合があります（「クッキー」参照）。',
         ],
       },
@@ -402,23 +402,23 @@ export const LEGAL: Record<LocaleCode, LegalDoc> = {
         ],
       },
       {
-        heading: 'あなたの権利',
+        heading: 'ご利用の方の権利',
         body: [
-          `アクセス・訂正・削除・異議・制限・ポータビリティの各権利は、${EMAIL} への連絡により行使できます。`,
+          `アクセス、訂正、消去、取扱いの制限、データポータビリティの権利、および異議を述べる権利は、${EMAIL} への連絡により行使できます。`,
           '対応が適切でないと考える場合、スペインデータ保護庁（AEPD、www.aepd.es）に苦情を申し立てることができます。',
         ],
       },
       {
         heading: 'クッキー',
         body: [
-          'クッキーとは、サイトがブラウザに保存する小さなファイルです。本サイトは自社のトラッキング／解析クッキーを使用しません。アクセス数はクッキーなしで計測しています。',
+          'クッキーとは、サイトがブラウザに保存する小さなファイルです。本サイトは独自のトラッキング／解析クッキーを使用しません。アクセス数はクッキーなしで計測しています。',
           {
             list: [
-              '技術的クッキー（Cloudflare）：提供事業者がサイトの安全と動作に必要不可欠なクッキーを使用する場合があります。これらは同意が不要です。',
-              '第三者クッキー（Spotify）：「Spotify で聴く」を押した場合のみ読み込まれ、その際 Spotify が自社のポリシーに基づきクッキーを設定する場合があります。',
+              '必須クッキー（Cloudflare）：提供事業者がサイトの安全と動作に必要不可欠なクッキーを使用する場合があります。これらは同意が不要です。',
+              'サードパーティクッキー（Spotify）：「Spotify で聴く」を押した場合のみ読み込まれ、その際 Spotify が自社のポリシーに基づきクッキーを設定する場合があります。',
             ],
           },
-          'そのため、クッキーのバナーは表示していません。あなたの操作なしに不要なクッキーを設定することはありません。クッキーはブラウザの設定でブロック・削除できます。',
+          'そのため、クッキーのバナーは表示していません。ご利用の方の操作なしに、必須ではないクッキーを設定することはありません。クッキーはブラウザの設定でブロック・削除できます。',
         ],
       },
       {

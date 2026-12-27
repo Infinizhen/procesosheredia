@@ -1436,6 +1436,10 @@
   .coupon .coupon__title {
     font-size: 19px;
   }
+  /* "BERRESKURATZEKO" would push the stamp over the edge. */
+  .coupon .coupon__title:lang(eu) {
+    font-size: 15px;
+  }
   .coupon__foot {
     grid-template-columns: 1fr;
   }
