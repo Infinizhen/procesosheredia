@@ -66,6 +66,10 @@ describe.each(Object.entries({ ca, gl, eu, en, ja }))(
       expect(words.filter(([, text]) => !text.trim())).toEqual([])
     })
 
+    it('tells the same biography, with no paragraph of its own', () => {
+      expect(resource.bio.body).toHaveLength(es.bio.body.length)
+    })
+
     it('keeps what gets filled in', () => {
       const slots = (list: [string, string][]) =>
         list.map(([path, text]) => [path, text.match(/\{\{\w+\}\}/g)])
