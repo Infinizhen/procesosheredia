@@ -16,6 +16,8 @@ import NotFound from './routes/NotFound'
 export const routes = createRoutesFromElements(
   <>
     <Route path="/" element={<RootRedirect />} />
+    {/* The short address the videoclip shows at the end: don't retire it. */}
+    <Route path="/portones" element={<RootRedirect path="/portones" />} />
     {/* Full screen, so it sits outside LangLayout; its code loads on demand. */}
     <Route
       path="/:lang/portones"

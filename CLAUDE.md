@@ -127,6 +127,7 @@ Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - Trilingual: **es-ES**, **en-US**, **ja** (`react-i18next`; strings in `src/i18n/resources/`).
 - URLs are **prefixed**: `/es`, `/en`, `/ja` (+ `/es/releases`, `/es/releases/:slug`, `/es/bio`,
   …). Bare `/` autodetects the visitor's language and redirects; **fallback is English** (`/en`).
+  `/portones` does the same: it's the address shown at the end of the Glutamato videoclip, so keep it working.
 - Per-page `<html lang>`, accessible language switcher with `hreflang`, language driven by the
   URL — see `src/routes/LangLayout.tsx`, `src/routes/RootRedirect.tsx`, `src/i18n/`.
 
