@@ -8,8 +8,8 @@ Official website for the music artist **Antonio Procesos Heredia**.
 
 A small, fast, **trilingual** (Spanish · English · Japanese) single-page site.
 It is a **static SPA with no backend** — built for speed, accessibility, and
-machine/AI readability. There is no database, no tracking, and no non-essential
-cookies.
+machine/AI readability. There is no database, no profiling, and no non-essential
+cookies: visits are counted with Cloudflare Web Analytics, which uses none.
 
 > **Heads up:** the source code is open (MIT), but the artist's name, biography,
 > images, and visual identity are **not**. See [License](#license).
